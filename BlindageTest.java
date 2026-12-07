@@ -35,6 +35,7 @@ public class BlindageTest {
         assertEquals(5, joueur.getDexterite());
 
         // Test avec 2 de dexterite
+        joueur2.setDexterite(2);
         ((Blindage)blindage2).effet(joueur2);
         assertEquals(4, joueur2.getDexterite()); // force = 2 + 2 = 4
 

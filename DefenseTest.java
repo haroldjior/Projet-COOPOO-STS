@@ -8,8 +8,8 @@ public class DefenseTest {
     
     Carte defense = new Defense();
     Carte defense2 = new Defense();
-    Personnage joueur = new Joueur(20, 20, 0, 0, 0, 0, 0, 0);
-    Personnage joueur2 = new Joueur(20, 20, 0, 0, 2, 0, 0, 0);
+    Personnage joueur = new Joueur();
+    Personnage joueur2 = new Joueur();
 
     @Test
     void testAmelioration() {
@@ -35,6 +35,7 @@ public class DefenseTest {
         assertEquals(13, joueur.getBouclier()); // bouclier = 5 + 8
 
         // Test avec 2 de dexterité
+        joueur2.setDexterite(2);
         assertEquals(0, joueur2.getBouclier());
         ((Defense)defense2).effet(joueur2); // défense => 5 + 2 dexté
         assertEquals(7, joueur2.getBouclier()); // bouclier = 7

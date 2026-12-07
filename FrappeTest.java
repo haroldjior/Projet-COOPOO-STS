@@ -11,8 +11,8 @@ public class FrappeTest {
     Carte frappe = new Frappe();
     Carte frappe2 = new Frappe();
     Personnage ennemi = new Ennemi(50, 0);
-    Personnage joueur = new Joueur(20, 20, 0, 0, 0, 0, 0, 0);
-    Personnage joueur2 = new Joueur(20, 20, 0, 2, 0, 0, 0, 0);
+    Personnage joueur = new Joueur();
+    Personnage joueur2 = new Joueur();
 
     @Test
     void testAmelioration() {
@@ -38,6 +38,7 @@ public class FrappeTest {
         assertEquals(35, ennemi.getPv()); // pv = 44 - 9 = 35
 
         // Test avec 2 de force
+        joueur2.setForce(2);
         ((Frappe)frappe2).effet(ennemi, joueur2); // degats = 6 + 2 = 8 
         assertEquals(27, ennemi.getPv()); // pv = 35 - 8 = 27
         

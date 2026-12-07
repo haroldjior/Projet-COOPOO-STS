@@ -9,8 +9,8 @@ public class FrappeDoubleTest {
     Carte frappeDouble = new FrappeDouble();
     Carte frappeDouble2 = new FrappeDouble();
     Personnage ennemi = new Ennemi(100, 0);
-    Personnage joueur = new Joueur(20, 20, 0, 0, 0, 0, 0, 0);
-    Personnage joueur2 = new Joueur(20, 20, 0, 2, 0, 0, 0, 0);
+    Personnage joueur = new Joueur();
+    Personnage joueur2 = new Joueur();
 
 
     @Test
@@ -37,6 +37,7 @@ public class FrappeDoubleTest {
         assertEquals(70, ennemi.getPv()); // pv = 88 - 18 = 70
 
         // Test avec 2 de force
+        joueur2.setForce(2);
         ((FrappeDouble)frappeDouble2).effet(ennemi, joueur2); // degats = (6 + 2) x 2 = 16 
         assertEquals(54, ennemi.getPv()); // pv = 70 - 16 = 54
         

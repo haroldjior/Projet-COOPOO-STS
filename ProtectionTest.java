@@ -8,18 +8,18 @@ public class ProtectionTest {
 
     Carte protection = new Protection();
     Carte protection2 = new Protection();
-    Personnage joueur = new Joueur(20, 20, 0, 0, 0, 0, 0, 0);
-    Personnage joueur2 = new Joueur(20, 20, 0, 0, 2, 0, 0, 0);
+    Personnage joueur = new Joueur();
+    Personnage joueur2 = new Joueur();
 
     @Test
     void testAmelioration() {
         // sans amélioration
-        assertEquals(5, protection.getBouclier());
+        assertEquals(3, protection.getBouclier());
         assertFalse(protection.getAmelioree());
 
         // avec amelioration
         ((Protection)protection).amelioration();
-        assertEquals(8, protection.getBouclier());
+        assertEquals(5, protection.getBouclier());
         assertTrue(protection.getAmelioree());
     }
 
@@ -35,6 +35,7 @@ public class ProtectionTest {
         assertEquals(8, joueur.getBouclier()); // bouclier = 3 + 5 = 8
 
         // Test avec 2 de dexterité
+        joueur2.setDexterite(2);
         assertEquals(0, joueur2.getBouclier());
         ((Protection)protection2).effet(joueur2); // défense => 3 + 2 dexté
         assertEquals(5, joueur2.getBouclier()); // bouclier = 5

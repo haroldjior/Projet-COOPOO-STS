@@ -11,8 +11,8 @@ public class MusculationTest {
     
     Carte musculation = new Musculation();
     Carte musculation2 = new Musculation();
-    Personnage joueur = new Joueur(20, 20, 0, 0, 0, 0, 0, 0);
-    Personnage joueur2 = new Joueur(20, 20, 0, 2, 0, 0, 0, 0);
+    Personnage joueur = new Joueur();
+    Personnage joueur2 = new Joueur();
 
     @Test
     void testAmelioration() {
@@ -38,6 +38,7 @@ public class MusculationTest {
         assertEquals(5, joueur.getForce());
 
         // Test avec 2 de force
+        joueur2.setForce(2);
         ((Musculation)musculation2).effet(joueur2);
         assertEquals(4, joueur2.getForce()); // force = 2 + 2 = 4
 
