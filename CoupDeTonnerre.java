@@ -1,0 +1,55 @@
+/**
+ * Coup de Tonnerre est une des cartes disponibles dans les récompenses de cartes
+ * Attaque qui coûte 1 et qui inflige 4 dégâts et applique Vulnérable à TOUS les ennemis
+ * Améliorée : 8 dégâts
+ * 
+ * @author Ilan GUERIZEC
+ */
+import java.util.List;
+
+public class CoupDeTonnerre extends Carte {
+    
+    public CoupDeTonnerre(){
+        super();
+        this.degats = 4;
+        this.typeCarte = TypeCarte.ATTAQUE;
+        this.cible = false;
+    }
+
+    /**
+     * Version spécialisée de {@link Carte#amelioration()}
+     * @see Carte#amelioration()
+     */
+    public void amelioration(){
+        this.degats = 8;
+        this.amelioree = true;
+    }
+
+    /**
+     * Version spécialisée de {@link Carte#effet(List)}
+     * Récupère le joueur dans la liste
+     * Inflige les dégâts à tous les ennemis en prenant en compte la force du joueur
+     * Puis applique Vulnérable à tous les ennemis
+     * @see Carte#effet(List)
+     */
+    @Override 
+    public void effet(List<Personnage> personnages){
+        Personnage joueur = null;
+        for (Personnage personnage : personnages) {
+            if (personnage instanceof Joueur) {
+                joueur = personnage;
+            }
+        }
+        for (Personnage ennemi : personnages) {
+            if (ennemi instanceof Ennemi){
+                ennemi.recoitDegats(this.degats + joueur.getForce());
+                ennemi.setVulnerable(true);
+            }
+        }
+    }
+
+    @Override
+    public String toString(){
+        return("(1) === Coup de Tonnerre ===\nInfligez" + this.degats + " degats puis appliquez Vulnerable à TOUS les ennemis");
+    }
+}
