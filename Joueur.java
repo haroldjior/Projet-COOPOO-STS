@@ -125,8 +125,8 @@ public class Joueur extends Personnage {
     }
 
     public void defausserCarte(Carte carte) {
-        main.remove(carte);
         defausse.add(carte);
+        main.remove(carte);
     }
 
     public void defausserMain() {

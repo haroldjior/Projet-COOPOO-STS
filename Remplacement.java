@@ -37,7 +37,7 @@ public class Remplacement extends Carte{
     public void effet(List<Personnage> personnages){
         for (Personnage personnage : personnages) {
             if(personnage instanceof Joueur){
-                if (this.amelioree = true){
+                if (this.amelioree == true){
                     ((Joueur)personnage).piocher();
                 }
                 ((Joueur)personnage).piocher();
@@ -45,6 +45,18 @@ public class Remplacement extends Carte{
                 ((Joueur)personnage).defausserCarte(carte);
             }
         }
+    }
+    
+    public void effet(List<Personnage> personnages, int choixCarte){
+       for (Personnage personnage : personnages) {
+            if(personnage instanceof Joueur){
+                if (this.amelioree == true){
+                    ((Joueur)personnage).piocher();
+                }
+                ((Joueur)personnage).piocher();
+                ((Joueur)personnage).defausserCarte(((Joueur)personnage).getMain().get(1));
+            }
+        } 
     }
 
     @Override
