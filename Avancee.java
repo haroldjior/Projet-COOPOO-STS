@@ -29,6 +29,18 @@ public class Avancee extends Carte{
         }
     }
 
+
+    //réécriture de la méthode pour les tests sans le chois de cible
+    public void effet(List<Personnage> personnages, int simulChoix){
+        Personnage ennemi = personnages.get(simulChoix);
+        ennemi.recoitDegats(this.degats);
+        for (Personnage personnage : personnages){
+            if (personnage instanceof Joueur){
+                personnage.setBouclier(personnage.getBouclier()+this.bouclier+personnage.getDexterite());
+            }
+        }
+    }
+
     @Override 
     public String toString(){
         return ("(2) === Avancee ===\nInfligez "+ this.degats+" degats\nGagnez "+this.bouclier+ " de bouclier");

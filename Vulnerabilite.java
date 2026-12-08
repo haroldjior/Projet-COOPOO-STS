@@ -5,7 +5,7 @@ import java.util.List;
  * Compétence qui applique Vulnérable à 1 ennemi au choix
  * Améliorée : donne 3 de bouclier au joueur
  * 
- * @author Ilan GUERIZEC
+ * @author MARC BONNIN
  */
 
 public class Vulnerabilite extends Carte {
@@ -52,13 +52,20 @@ public class Vulnerabilite extends Carte {
         }
     }
 
+    public void effet(Personnage joueur, Personnage ennemi){
+        ennemi.setVulnerable(true); // application de Vulnérable
+        if (this.amelioree = true){
+            joueur.setBouclier(joueur.getBouclier() + this.bouclier + joueur.getDexterite());
+        }
+    }
+
     @Override
     public String toString(){
-        if (this.amelioree == false){
-            return("(0) === Vulnerabilite ===\nAppliquez Vulnerable");
+        if (this.amelioree = false){
+            return("(0) === Vulnerable ===\nAppliquez Vulnerable");
         }
         else{
-            return("(0) === Vulnerabilite ===\nAppliquez Vulnerable\nGagnez " + this.bouclier + " bouclier");
+            return("(0) === Vulnerable ===\\nAppliquez Vulnerable\nGagnez" + this.bouclier + "bouclier");
         }
     }
 }

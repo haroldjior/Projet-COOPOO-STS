@@ -51,9 +51,27 @@ public class Affaiblissement extends Carte{
         }
     }
 
+    //réecriture avec simulation du choix de cible pour les tests
+    public void effet(List<Personnage> personnages, int simulChoix){
+
+        // Récupère le joueur dans la liste
+        Personnage joueur = null;
+        for (Personnage personnage : personnages) {
+            if (personnage instanceof Joueur) {
+                joueur = personnage;
+            }
+        }
+
+        Personnage ennemi = personnages.get(1); // Choix de la cible
+        ennemi.setAffaibli(true); // application de Affaiblit
+        if (this.amelioree = true){
+            ennemi.recoitDegats(this.degats + joueur.getForce());
+        }
+    }
+
     @Override
     public String toString(){
-        if (this.amelioree == false){
+        if (this.amelioree = false){
             return("(0) === Affaiblissement ===\nAppliquez Affaiblit");
         }
         else{
@@ -61,3 +79,4 @@ public class Affaiblissement extends Carte{
         }
     }
 }
+

@@ -28,7 +28,7 @@ public class Percee extends Carte {
     /**
      * Version spécialisée de {@link Carte#effet(List)}
      * Récupère le joueur dans la liste
-     * Lui perdre 1 PV au joueur (passe a travers le bouclier)
+     * Fait perdre 1 PV au joueur (passe a travers le bouclier)
      * Puis inflige les dégâts à TOUS les ennemis en prenant en compte
      * la force du joueur
      * @see Carte#effet(List)
@@ -44,12 +44,12 @@ public class Percee extends Carte {
                 break;
             }
         }
-        joueur.setPv(joueur.getPv() - 1); // Fait perdre 1 pv au joueur
+        joueur.setPv(joueur.getPv() - 1); // Fait perdre 1 pv au joueur, ignore le bouclier
         
         // Inflige les dégats à tous les ennemis
         for (Personnage ennemi : personnages) {
             if (ennemi instanceof Ennemi){
-                ennemi.recoitDegats(this.degats);
+                ennemi.recoitDegats(this.degats + joueur.getForce());
             }
         }
     }
