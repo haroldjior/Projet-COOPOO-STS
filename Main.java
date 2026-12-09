@@ -32,6 +32,8 @@ public class Main {
             combat.deroulementCombat();
         }
 
-        System.out.println("***Fin du combat***");
+    
+        
+
     }
 }

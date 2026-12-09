@@ -140,12 +140,8 @@ public void deroulementCombat() {
     joueur.setPioche(joueur.getDeck());
     while (!termine) {
         for (Personnage perso : new ArrayList<>(this.tour)) {
-            if (termine) {
-                break;
-            }
-            if (!this.tour.contains(perso)) {
-                continue;
-            }
+            if (termine) break;
+            if (!this.tour.contains(perso)) continue;
             if (perso instanceof Ennemi) {
                 tourEnnemi((Ennemi) perso, getJoueur());
             } else {
@@ -174,6 +170,7 @@ public void tourEnnemi(Ennemi ennemi, Personnage joueur){
         System.out.println("Le joueur est maintenant affaibli et subira plus de dégâts.");
     }
     
+    
     checkIfDead();
     ennemi.prochaineAction();
     ennemi.remiseAZeroAffaibli();
@@ -190,36 +187,34 @@ public void tourJoueur(Joueur joueur){
             + " (PV : " + e.getPv() + ")");
     }
 }
+    
     boolean fintour = false;
-    while (fintour==false){
+    while (fintour==false && !termine){
         Carte carte = joueur.jouerCarte(joueur);
         if (carte==null){
             fintour=true;
         }else{
         carte.effet(tour);
         checkIfDead();
+    
         }
     }
     joueur.defausserMain();
     joueur.remiseAZeroAffaibli();
 }
 
+
 public void checkIfDead() {
-    for (Personnage perso : this.tour) {
-        if (joueur.getPv() <= 0) {
-            if (abandon() == false){
-                System.out.println("Vous avez été vaincu par les ennemis...");
-                this.termine = true;
-                return;
-            } else {
-                joueur.setPv(joueur.getPvMax());
-                System.out.println("Vous avez choisi de continuer le combat avec vos PV restaurés.");
-            }
+    if (joueur.getPv() <= 0) {
+        joueur.setPv(0);
+        if (!abandon()) {
+            System.out.println("Vous avez été vaincu par les ennemis...");
+            this.victoire = false;
             this.termine = true;
             return;
-        } else if (perso instanceof Ennemi && perso.getPv() <= 0) {
-            System.out.println("L'ennemi " + ((Ennemi) perso).getVersion() + " est mort !");
-            
+        } else {
+            joueur.setPv(joueur.getPvMax());
+            System.out.println("Vous avez choisi de continuer le combat avec vos PV restaurés.");
         }
     }
 
@@ -228,20 +223,27 @@ public void checkIfDead() {
         if (perso instanceof Ennemi && perso.getPv() <= 0) {
             System.out.println("L'ennemi " + ((Ennemi) perso).getVersion() + " est mort !");
             this.tour.remove(perso);
-            this.nbEnnemi--;
+            this.nbEnnemi = Math.max(0, this.nbEnnemi - 1);
         }
     }
 
-    if (this.tour.size() == 1) { 
+    if (!aEncoreDesEnnemis()) {
+        this.victoire = true;
         this.termine = true;
     }
 }
 
-public void combatGagne(){
-    if (joueur.getPv() != 0){
-        this.victoire = true;
+public void combatGagne() {
+    this.victoire = (joueur.getPv() > 0 && !aEncoreDesEnnemis());
+}
+
+public boolean aEncoreDesEnnemis() {
+    for (Personnage perso : this.tour) {
+        if (perso instanceof Ennemi && perso.getPv() > 0) {
+            return true;
+        }
     }
-    this.victoire = false;
+    return false;
 }
 
 
@@ -253,15 +255,15 @@ public void recompense (){
         Compendium compendium = new Compendium();
         Carte carteChoisie = new Carte();
 
-        System.err.println("Bravo vous avez battu les monstres de cet étage !\nVous gagnez " + getRecompense() + "pièces d'or !");
+        System.err.println("Bravo vous avez battu les monstres de cet étage !\nVous gagnez " + getRecompense() + " pièces d'or !");
         this.joueur.setArgent (this.joueur.getArgent() + this.recompense);
         
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < 3; i++) {
                     Random random = new Random();
                     int index = random.nextInt(compendium.getCartes().size());
                     listeCartes.add(compendium.getCartes().get(index));
                 }
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < 3; i++) {
             System.out.println("Carte " + (i + 1) + ": " + listeCartes.get(i).toString());
         }
 

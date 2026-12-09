@@ -44,12 +44,16 @@ public class Frappe extends Carte{
             }
         }
         ennemi.recoitDegats(this.degats + joueur.getForce());
-        System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + " dégâts à l'ennemi " + ennemi.getVersion() + ".");
+        if( ennemi instanceof Ennemi){
+        System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + " dégâts à l'ennemi " + ((Ennemi) ennemi).getVersion() + ".");
+        }
     }
 
     public void effet(Personnage ennemi, Personnage joueur){
+        if( ennemi instanceof Ennemi){
         ennemi.recoitDegats(this.degats + joueur.getForce());
-        System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + " dégâts à l'ennemi " + ennemi.getVersion() + ".");
+        System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + " dégâts à l'ennemi " + ((Ennemi) ennemi).getVersion()  + ".");
+        }
     }
 
     @Override

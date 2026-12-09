@@ -3,6 +3,6 @@
 public class EnnemiSimple extends Ennemi {
 
     public EnnemiSimple() {
-        super(50, 10);
+        super(6, 10);
     }
 }
