@@ -12,16 +12,16 @@ public class PersonnageTest {
     void testAttaquer() {
         // Crée un ennemi simple qui fait 10 de dégats
         EnnemiSimple attaquant = new EnnemiSimple();
-        // Crée un personnage cible
-        Personnage cible = new Personnage(100, 100, 0, 10, 10);
+        // Crée un joueur cible avec 80 pv
+        Joueur cible = new Joueur();
 
         // prend sa prochaine action
         attaquant.prochaineAction();
         // attaque la cible
         attaquant.attaquer(cible);
 
-        // vérifie que la cible a perdu 10 PV (100 - 10 = 90)
-        assertEquals(90, cible.getPv());
+        // vérifie que la cible a perdu 10 PV (80 - 10 = 70)
+        assertEquals(70, cible.getPv());
 
     }
 
