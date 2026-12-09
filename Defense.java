@@ -36,16 +36,21 @@ public class Defense extends Carte {
         for (Personnage personnage : personnages) {
             if (personnage instanceof Joueur){
                 personnage.setBouclier(personnage.getBouclier() + this.bouclier + personnage.getDexterite());
+                System.out.println("Vous avez gagné " + (this.bouclier + personnage.getBouclier()) + " de bouclier");
             }
         }
     }
 
     public void effet(Personnage joueur){
-        joueur.setBouclier(joueur.getBouclier() + this.bouclier + joueur.getDexterite());
+        joueur.setBouclier(joueur.getBouclier() + (this.bouclier + joueur.getDexterite()));
+        System.out.println("Vous avez gagné " + (this.bouclier + joueur.getBouclier()) + " de bouclier");
     }
 
     @Override
     public String toString(){
-        return("========================\n"+"(1) === DEFENSE ===\nGagnez " + this.bouclier + " de bouclier\n========================");
+        return "========================\n"
+        + "(1) DEFENSE\n"
+        + "Gagnez " + this.bouclier + " de bouclier"
+        + "\n========================";
     }
 }

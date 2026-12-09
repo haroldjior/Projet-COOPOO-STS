@@ -47,25 +47,37 @@ public class Vulnerabilite extends Carte {
 
         Personnage ennemi = Combat.choixCible(personnages); // Choix de la cible
         ennemi.setVulnerable(true); // application de Vulnérable
+        System.out.println("Vous avez appliqué vulnérable à l'ennemi " + ((Ennemi)ennemi).getVersion());
+
         if (this.amelioree = true){
             joueur.setBouclier(joueur.getBouclier() + this.bouclier + joueur.getDexterite());
+            System.out.println("Vous avez gagné " + this.bouclier + joueur.getDexterite() + " de bouclier");
         }
     }
 
     public void effet(Personnage joueur, Personnage ennemi){
         ennemi.setVulnerable(true); // application de Vulnérable
+        System.out.println("Vous avez appliqué vulnérable à l'ennemi " + ((Ennemi)ennemi).getVersion());
         if (this.amelioree = true){
             joueur.setBouclier(joueur.getBouclier() + this.bouclier + joueur.getDexterite());
+            System.out.println("Vous avez gagné " + this.bouclier + joueur.getDexterite() + " de bouclier");
         }
     }
 
     @Override
     public String toString(){
         if (this.amelioree = false){
-            return("========================\n"+"(0) === Vulnerabilité ===\nAppliquez Vulnérable à un ennemi\n========================");
+            return("========================\n"
+            + "(0) VULNERABILITÉ\n"
+            + "Appliquez Vulnérable à un ennemi"
+            + "\n========================");
         }
         else{
-            return("========================\n"+"(0) === Vulnerabilité ===\nAppliquez Vulnérable à un ennemi\n Gagnez 3 de bouclier \n========================");
+            return "========================\n"
+            + "(0) VULNERABILITÉ\n"
+            + "Appliquez Vulnérable à un ennemi\n"
+            + "Gagnez "+ this.bouclier + " de bouclier\n"
+            + "\n========================";
         }
     }
 }

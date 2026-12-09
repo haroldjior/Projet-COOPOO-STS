@@ -37,16 +37,21 @@ public class Blindage extends Carte {
         for (Personnage personnage : personnages) {
             if (personnage instanceof Joueur){
                 personnage.setDexterite(personnage.getDexterite() + this.dexterite);
+                System.out.println("Vous avez gagné " + this.dexterite + " de dexterité");
             }
         }
     }
 
     public void effet(Personnage joueur){
         joueur.setDexterite(joueur.getDexterite() + this.dexterite);
+        System.out.println("Vous avez gagné " + this.dexterite + " de dexterité");
     }
 
     @Override
     public String toString(){
-        return("========================\n"+"(2) === Blindage ===\nGagnez "+ this.dexterite +" de dexterite\n========================");
+        return "========================\n"
+        + "(2) BLINDAGE\n"
+        + "Gagnez "+ this.dexterite +" de dexterite\n"
+        + "========================";
     }
 }

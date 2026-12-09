@@ -38,10 +38,13 @@ public class Avancee extends Carte{
     @Override
     public void effet(List<Personnage> personnages){
         Personnage ennemi = Combat.choixCible(personnages);
-        ennemi.recoitDegats(this.degats);
+
         for (Personnage personnage : personnages){
             if (personnage instanceof Joueur){
+                ennemi.recoitDegats(this.degats + personnage.getForce());
                 personnage.setBouclier(personnage.getBouclier()+this.bouclier+personnage.getDexterite());
+                System.out.println("Vous avez infligé " + (this.degats + personnage.getForce()) + "dégâts à l'ennemi " + ((Ennemi)ennemi).getVersion());
+                System.out.println("Vous avez gagné " + (this.bouclier + personnage.getDexterite()) + "de bouclier");
             }
         }
     }
@@ -53,19 +56,22 @@ public class Avancee extends Carte{
      */
     public void effet(List<Personnage> personnages, int simulChoix){
         Personnage ennemi = personnages.get(simulChoix);
-        ennemi.recoitDegats(this.degats);
         for (Personnage personnage : personnages){
             if (personnage instanceof Joueur){
+                ennemi.recoitDegats(this.degats);
                 personnage.setBouclier(personnage.getBouclier()+this.bouclier+personnage.getDexterite());
+                System.out.println("Vous avez infligé " + (this.degats + personnage.getForce()) + "dégâts à l'ennemi " + ((Ennemi)ennemi).getVersion());
+                System.out.println("Vous avez gagné " + (this.bouclier + personnage.getDexterite()) + "de bouclier");
             }
         }
     }
 
     @Override 
     public String toString(){
-        return ("========================\n"+"(2) === Avancee ===\nInfligez "+ this.degats+" degats\nGagnez "+this.bouclier+ " de bouclier\n========================");
-    }
-
-
-    
+        return "========================\n"
+            + "(2) AVANCEE\n"
+            + "Infligez "+ this.degats+" degats\n"
+            + "Gagnez "+this.bouclier+ " de bouclier\n"
+            + "========================";
+    }    
 }

@@ -61,6 +61,9 @@ public class Remplacement extends Carte{
 
     @Override
     public String toString(){
-        return("========================\n"+"(1) === Remplacement ===\nPiochez " + this.pioche + " carte puis defaussez " + this.defausse + " carte de votre main au choix\n========================");
+        return "========================\n"
+        + "(1) REMPLACEMENT\n"
+        + "Piochez" + this.pioche + " carte(s) puis defaussez " + this.defausse + " carte(s) de votre main au choix\n"
+        + "========================";
     }
 }

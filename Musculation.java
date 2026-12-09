@@ -37,6 +37,7 @@ public class Musculation extends Carte {
         for (Personnage personnage : personnages) {
             if (personnage instanceof Joueur){
                 personnage.setForce(personnage.getForce() + this.force);
+                System.out.println("Vous avez gagné " + this.force + " de force");
                 // Ester egg ----------------------------
                 double rand = Math.random();
                 if (rand <= 0.01){
@@ -49,10 +50,14 @@ public class Musculation extends Carte {
 
     public void effet(Personnage joueur){
         joueur.setForce(joueur.getForce() + this.force);
+        System.out.println("Vous avez gagné " + this.force + " de force");
     }
 
     @Override
     public String toString(){
-        return("========================\n"+"(2) === Musculation ===\nGagnez" + this.force + " de force\n========================");
+        return "========================\n"
+        + "(2) MUSCULATION\n"
+        + "Gagnez" + this.force + " de force" 
+        + "\n========================";
     }
 }

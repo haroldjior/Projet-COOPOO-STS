@@ -44,12 +44,19 @@ public class CoupDeTonnerre extends Carte {
             if (ennemi instanceof Ennemi){
                 ennemi.recoitDegats(this.degats + joueur.getForce());
                 ennemi.setVulnerable(true);
+
+                System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + "dégâts à TOUS les ennemis");
+                System.out.println("Vous avez appliqué vulnérable à TOUS les ennemis");
             }
         }
     }
 
     @Override
     public String toString(){
-        return("========================\n"+"(1) === Coup de Tonnerre ===\nInfligez" + this.degats + " degats puis appliquez Vulnerable à TOUS les ennemis\n========================");
+        return "========================\n"
+        + "(1) COUP DE TONNERRE\n"
+        + "Infligez" + this.degats + " degats\n"
+        + "Appliquez Vulnerable à TOUS les ennemis\n"
+        + "========================";
     }
 }

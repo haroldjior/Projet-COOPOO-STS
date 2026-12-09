@@ -46,8 +46,10 @@ public class Affaiblissement extends Carte{
 
         Personnage ennemi = Combat.choixCible(personnages); // Choix de la cible
         ennemi.setAffaibli(true); // application de Affaiblit
+        System.out.println("Vous avez appliqué affaibli à l'ennemi " + ((Ennemi)ennemi).getVersion());
         if (this.amelioree = true){
             ennemi.recoitDegats(this.degats + joueur.getForce());
+            System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + " dégats à l'ennemi " + ((Ennemi)ennemi).getVersion());
         }
     }
 
@@ -64,18 +66,27 @@ public class Affaiblissement extends Carte{
 
         Personnage ennemi = personnages.get(1); // Choix de la cible
         ennemi.setAffaibli(true); // application de Affaiblit
+        System.out.println("Vous avez appliqué affaibli à l'ennemi " + ((Ennemi)ennemi).getVersion());
         if (this.amelioree = true){
             ennemi.recoitDegats(this.degats + joueur.getForce());
+            System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + " dégats à l'ennemi " + ((Ennemi)ennemi).getVersion());
         }
     }
 
     @Override
     public String toString(){
         if (this.amelioree = false){
-            return("========================\n"+"(0) === Affaiblissement ===\nAppliquez Affaiblit\\n"+ "========================");
+            return "========================\n"
+            + "(0) AFFAIBLISSEMENT\n"
+            + "Appliquez Affaiblit\n"
+            + "========================";
         }
         else{
-            return ("========================\n"+"(0) === Affaiblissement ===\nAppliquez Affaiblit\nInfligez " + this.degats + "degatsn"+ "========================");
+            return "========================\n"
+            + "(0) AFFAIBLISSEMENT\n"
+            + "Appliquez Affaiblit\n" 
+            + "Infligez " + this.degats + "degats\n"
+            + "========================";
         }
     }
 }

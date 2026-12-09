@@ -44,15 +44,22 @@ public class FrappeDouble extends Carte {
         }
         ennemi.recoitDegats(this.degats + joueur.getForce());
         ennemi.recoitDegats(this.degats + joueur.getForce());
+
+        System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + "dégâts 2 fois à l'ennemi " + ((Ennemi)ennemi).getVersion());
     }
 
     public void effet(Personnage ennemi, Personnage joueur){
         ennemi.recoitDegats(this.degats + joueur.getForce());
         ennemi.recoitDegats(this.degats + joueur.getForce());
+
+        System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + "dégâts 2 fois à l'ennemi " + ((Ennemi)ennemi).getVersion());
     }
 
     @Override
     public String toString(){
-        return("========================\n"+"(1) === Frappe Double ===\nIngligez" + this.degats + " degats 2 fois\n========================");
+        return "========================\n"
+            + "(1) FRAPPE DOUBLE\n"
+            + "Ingligez" + this.degats + " degats 2 fois\n"
+            + "========================";
     }
 }

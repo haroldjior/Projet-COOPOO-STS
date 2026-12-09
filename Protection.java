@@ -38,15 +38,20 @@ public class Protection extends Carte {
         for (Personnage personnage : personnages) {
             if (personnage instanceof Joueur)
                 personnage.setBouclier(personnage.getBouclier() + this.bouclier + personnage.getDexterite());
+                System.out.println("Vous avez gagné " + (this.bouclier + personnage.getDexterite()) + " de bouclier");
         }
     }
 
     public void effet(Personnage joueur){
         joueur.setBouclier(joueur.getBouclier() + this.bouclier + joueur.getDexterite());
+        System.out.println("Vous avez gagné " + (this.bouclier + joueur.getDexterite()) + " de bouclier");
     }
 
     @Override
     public String toString(){
-        return("========================\n"+"(0) === Protection ===\nGagnez " + this.bouclier + " de bouclier\n========================");
+        return("========================\n"
+        + "(0) PROTECTION\n"
+        + "Gagnez " + this.bouclier + " de bouclier\n"
+        +"========================");
     }
 }

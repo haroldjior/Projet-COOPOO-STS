@@ -45,17 +45,23 @@ public class Percee extends Carte {
             }
         }
         joueur.setPv(joueur.getPv() - 1); // Fait perdre 1 pv au joueur, ignore le bouclier
-        
+        System.out.println("Vous avez perdu 1 PV");
+
         // Inflige les dégats à tous les ennemis
         for (Personnage ennemi : personnages) {
             if (ennemi instanceof Ennemi){
                 ennemi.recoitDegats(this.degats + joueur.getForce());
+                System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + " dégâts à TOUS les ennemis");
             }
         }
     }
 
     @Override
     public String toString(){
-        return ("========================\n"+"(1) === Percee ===\nPerdez 1 PV\nInfligez 9 degats a TOUS les ennemis\n========================");
+        return "========================\n"
+        + "(1) PERCEE\n"
+        + "Perdez 1 PV\n"
+        + "Infligez" + this.degats + "degats a TOUS les ennemis\n"
+        + "========================";
     }
 }
