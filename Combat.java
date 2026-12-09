@@ -328,8 +328,7 @@ public void recompense (){
 
     if (this.victoire == true){
 
-        List <Carte> listeCartes = new ArrayList();
-        Compendium compendium = new Compendium();
+        List <Carte> listeCartes = new ArrayList<>();
         Carte carteChoisie = new Carte();
 
         System.err.println("Bravo vous avez battu les monstres de cet étage !\nVous gagnez " + getRecompense() + " pièces d'or !");
@@ -337,8 +336,8 @@ public void recompense (){
         
         for (int i = 0; i < 3; i++) {
                     Random random = new Random();
-                    int index = random.nextInt(compendium.getCartes().size());
-                    listeCartes.add(compendium.getCartes().get(index));
+                    int index = random.nextInt(Compendium.getCartes().size());
+                    listeCartes.add(Compendium.getCartes().get(index));
                 }
         for (int i = 0; i < 3; i++) {
             System.out.println("Carte " + (i + 1) + ": " + listeCartes.get(i).toString());

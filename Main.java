@@ -22,6 +22,7 @@ public class Main {
         // création et lancement du premier combat
         Combat combat = new Combat(joueur); // créez une salle de combat et fait entrer le joueur
         System.out.println("Un combat commence ! Nombre d'ennemis : " + combat.getNbEnnemi());
+        combat.deroulementCombat();
 
         // boucle de jeu
         while (Salle.palier != 3 && Salle.etage != 10) {
