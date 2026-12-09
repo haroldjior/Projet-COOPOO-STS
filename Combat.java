@@ -64,6 +64,10 @@ public class Combat extends Salle {
         this.recompense = recompense;
     }
 
+    public boolean getVictoire (){
+        return this.victoire;
+    }
+
 //____________________________________________________________________
 //calcule le nombre d'ennemi dans la salle en random
 
@@ -201,6 +205,7 @@ public void tourJoueur(Joueur joueur){
 }
 
 public void checkIfDead() {
+<<<<<<< HEAD
     for (Personnage perso : this.tour) {
         if (joueur.getPv() <= 0) {
             if (abandon() == false){
@@ -217,18 +222,26 @@ public void checkIfDead() {
             System.out.println("L'ennemi " + ((Ennemi) perso).getVersion() + " est mort !");
             
         }
+=======
+    if (joueur.getPv() <= 0) {
+        this.termine = true;
+        return;
+>>>>>>> 066989ac1b97491986a0ee71c7e64862164bab1a
     }
-    for (Personnage perso : this.tour){
+
+    List<Personnage> copie = new ArrayList<>(this.tour);
+    for (Personnage perso : copie) {
         if (perso instanceof Ennemi && perso.getPv() <= 0) {
+            System.out.println("L'ennemi " + ((Ennemi) perso).getVersion() + " est mort !");
             this.tour.remove(perso);
             this.nbEnnemi--;
-            break;
         }
     }
-    if (tour.size()==1){
-                this.termine=true;
-            }
+
+    if (this.tour.size() == 1) { 
+        this.termine = true;
     }
+}
 
 public void combatGagne(){
     if (joueur.getPv() != 0){
