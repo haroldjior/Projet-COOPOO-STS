@@ -61,8 +61,15 @@ public int getVersion(){
     return this.version;
 }
 
+public Action prochaineAction() {
+    indexAction = (indexAction + 1) % actions.size();
+    actionCourante = actions.get(indexAction);
+    return actionCourante;
+}
 
-    public void attaquer(Joueur cible) {
+
+
+    public void attaquer(Personnage cible) {
         switch (actionCourante) {
             case ATTAQUE:
                 cible.recoitDegats(this.degats);                  

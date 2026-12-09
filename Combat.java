@@ -134,10 +134,16 @@ public static Personnage choixCible(List<Personnage> tour) {
 
 public void deroulementCombat() {
     joueur.setPioche(joueur.getDeck());
-    while (termine==false){
-        for (Personnage perso : this.tour) {
+    while (!termine) {
+        for (Personnage perso : new ArrayList<>(this.tour)) {
+            if (termine) {
+                break;
+            }
+            if (!this.tour.contains(perso)) {
+                continue;
+            }
             if (perso instanceof Ennemi) {
-                tourEnnemi((Ennemi)perso, getJoueur());
+                tourEnnemi((Ennemi) perso, getJoueur());
             } else {
                 tourJoueur(getJoueur());
             }
@@ -150,8 +156,22 @@ public void deroulementCombat() {
 public void tourEnnemi(Ennemi ennemi, Personnage joueur){
     ennemi.remiseAZero();
     ennemi.attaquer(joueur);
+    if(ennemi.getAction() == Action.ATTAQUE){
+        System.out.println("L'ennemi " + ennemi.getVersion() + " attaque le joueur !");
+        System.out.println("Le joueur a maintenant " + joueur.getPv() + " PV.");
+    } else if (ennemi.getAction() == Action.DEFENSE){
+        System.out.println("L'ennemi " + ennemi.getVersion() + " se défend !");
+        System.out.println("L'ennemi " + ennemi.getVersion() + " a maintenant " + ennemi.getBouclier() + " de bouclier.");
+    } else if (ennemi.getAction() == Action.BONUS){
+        System.out.println("L'ennemi " + ennemi.getVersion() + " se booste !");
+        System.out.println("L'ennemi " + ennemi.getVersion() + " a maintenant " + ennemi.getForce() + " de force.");
+    } else if (ennemi.getAction() == Action.MALUS){
+        System.out.println("L'ennemi " + ennemi.getVersion() + " affaiblit le joueur !");
+        System.out.println("Le joueur est maintenant affaibli et subira plus de dégâts.");
+    }
+    
     checkIfDead();
-    ennemi.getProchaineAction();
+    ennemi.prochaineAction();
     ennemi.remiseAZeroAffaibli();
 }
 
@@ -159,6 +179,13 @@ public void tourJoueur(Joueur joueur){
     joueur.remiseAZero();
     joueur.setEnergie(joueur.getEnergieMax());
     joueur.piocherMain();
+    for (Personnage p : tour) {
+    if (p instanceof Ennemi) {
+        Ennemi e = (Ennemi) p;
+        System.out.println("Ennemi " + e.getVersion() + " prévoit : " + e.getAction()
+            + " (PV : " + e.getPv() + ")");
+    }
+}
     boolean fintour = false;
     while (fintour==false){
         Carte carte = joueur.jouerCarte(joueur);
@@ -176,6 +203,14 @@ public void tourJoueur(Joueur joueur){
 public void checkIfDead() {
     for (Personnage perso : this.tour) {
         if (joueur.getPv() <= 0) {
+            if (abandon() == false){
+                System.out.println("Vous avez été vaincu par les ennemis...");
+                this.termine = true;
+                return;
+            } else {
+                joueur.setPv(joueur.getPvMax());
+                System.out.println("Vous avez choisi de continuer le combat avec vos PV restaurés.");
+            }
             this.termine = true;
             return;
         } else if (perso instanceof Ennemi && perso.getPv() <= 0) {
@@ -237,7 +272,7 @@ public void recompense (){
 
 public boolean abandon () {
     while (true){   
-        System.err.println("Vous êtes à bout de souffle...Souhaitez tout de même continuer ? ");
+        System.err.println("Vous êtes à bout de souffle...Souhaitez vous tout de même continuer ? ");
         System.err.println("Rentrez : 1 pour continuer / 2 pour abandonner ...");
         int ent = scanner.nextInt();
         if (ent==1){
