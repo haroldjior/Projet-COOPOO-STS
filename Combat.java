@@ -268,6 +268,13 @@ public void tourJoueur(Joueur joueur){
     joueur.remiseAZeroAffaibli();
 }
 
+/**
+ * Permet de vérifier si le joueur ou un ennemi est mort
+ * Si le joueur est mort, il peut choisir d'abandonner ou de continuer le combat
+ * Si un ennemi est mort, il est retiré de la liste des personnages présents dans le combat et le nombre d'ennemis est décrémenté
+ * Si le joueur a gagné le combat, la méthode combatGagne() est appelée pour mettre à jour l'attribut victoire
+ */
+
 public void checkIfDead() {
     for (Personnage perso : this.tour) {
         if (joueur.getPv() <= 0) {
@@ -301,6 +308,10 @@ public void checkIfDead() {
     }
 }
 
+/**
+ * Permet de vérifier si le joueur a gagné le combat
+ */
+
 public void combatGagne(){
     if (joueur.getPv() != 0){
         this.victoire = true;
@@ -308,6 +319,11 @@ public void combatGagne(){
     this.victoire = false;
 }
 
+/**
+ * Permet de donner la récompense au joueur à la fin du combat
+ * Le joueur gagne de l'argent et peut choisir une carte parmi 2 cartes aléatoires
+ * Si le joueur a perdu le combat techniquement il le devrait pas avoir de récompense, mais si le joueur décide de ne pas abandonner alors il gagne qaund même les récompenses
+ */
 
 public void recompense (){
 
@@ -340,6 +356,12 @@ public void recompense (){
     }   
 
 }
+
+/**
+ * Demande au joueur si il veut abandonner, si oui le combat se termine, si non le joueur récupère tous ses points de vie mais passe le combat
+ * Il gagnera quand même les récompenses 
+ * @return true si le joueur veut continuer, false si il veut abandonner
+ */
 
 public boolean abandon () {
     while (true){   
