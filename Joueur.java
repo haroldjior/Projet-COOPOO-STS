@@ -1,3 +1,12 @@
+/**
+ * Joueur est une classe fille de personnage
+ * un joueur a 4 listes de cartes associées : une pioche, un deck (comprennant toutes ses cartes), une main avec les cartes jouables pendant le tour et une défausse
+ * le joueur a un compteur d'argent qui augmente quand il elimine un ennemi et qui lui sert à acheter dans la boutique
+ * le joueur a un compteur d'énergie qui lui permet de jouer ses cartes
+ * 
+ * @author Thomas MAYORAL
+ */
+
 // Thomas
 
 import java.util.ArrayList;
@@ -72,6 +81,9 @@ public class Joueur extends Personnage {
         return main;
     }
 
+    /**
+     * crée le deck au début de la partie avec 5 frappes et 4 défenses
+     */
     public void creationDeck(){
         for (int i = 0; i < 5; i++) {
             ajouterCarteDeck(new Frappe());
@@ -92,6 +104,10 @@ public class Joueur extends Personnage {
         deck.remove(carte);
     }   
 
+    /**
+     * pioche une carte aléatoire de la liste pioche
+     * recréé une pioche à partir de la défausse mélangée si la pioche est vide
+     */
     public void piocher(){
         if (!pioche.isEmpty()) {
             Random random = new Random();
@@ -118,27 +134,45 @@ public class Joueur extends Personnage {
         }
     }
 
+
+    /**
+     * crée la main du joueur, doit être utilisée au début du tour
+     */
     public void piocherMain() {
         for (int i = 0; i < 5; i++) {
             piocher();
         }
     }
 
+    /**
+     * permet de faire passer une carte de la main à la défausse
+     * @param carte
+     */
     public void defausserCarte(Carte carte) {
         defausse.add(carte);
         main.remove(carte);
     }
 
+    /**
+     * permet de défausser toute la main, à utiliser à la fin du tour
+     */
     public void defausserMain() {
         defausse.addAll(main);
         main.clear();
     }
 
-
+    /**
+     * affiche toute la main du joueur et lui demande de choisir une carte à jouer ou de finir son tour
+     * vérifie que le joueur possède assez d'énergie pour jouer la carte
+     * soustrait l'énergie si la carte est jouée
+     * défausse la carte jouée
+     * @param joueur
+     * @return carte
+     */
     public Carte jouerCarte(Joueur joueur) {
         List<Carte> main = joueur.getMain();
         for (int i = 0; i < main.size(); i++) {
-            System.out.println((i + 1) + " - " + main.get(i).toString());
+            System.out.println((i + 1) + " -\n " + main.get(i).toString());
         }
         System.out.println("Choisissez une carte à jouer, ou entrez 0 pour passer votre tour :");
         while (true) {

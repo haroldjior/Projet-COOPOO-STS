@@ -53,6 +53,6 @@ public class Musculation extends Carte {
 
     @Override
     public String toString(){
-        return("(2) === Musculation ===\nGagnez" + this.force + " de force");
+        return("========================\n"+"(2) === Musculation ===\nGagnez" + this.force + " de force\n========================");
     }
 }

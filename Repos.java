@@ -2,10 +2,9 @@
 public class Repos extends Salle{
     private int soin;
 
-
-    public Repos(int p_soin){
+    public Repos(){
         super();
-        this.soin = p_soin;
+        this.soin = 20;
     }
 
     public int getSoin(){
@@ -23,7 +22,7 @@ public class Repos extends Salle{
         else{
             joueur.pv = joueur.pvMax;
         }
-
+        System.out.println("Vous avez récupéré " + this.soin + " PV. Votre vie actuelle est de " + joueur.pv + " PV.");
     }
 
 }

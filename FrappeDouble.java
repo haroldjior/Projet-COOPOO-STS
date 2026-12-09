@@ -53,6 +53,6 @@ public class FrappeDouble extends Carte {
 
     @Override
     public String toString(){
-        return("(1) === Frappe Double ===\nIngligez" + this.degats + " degats 2 fois");
+        return("========================\n"+"(1) === Frappe Double ===\nIngligez" + this.degats + " degats 2 fois\n========================");
     }
 }

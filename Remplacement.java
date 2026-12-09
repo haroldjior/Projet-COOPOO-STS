@@ -3,7 +3,7 @@
  * Compétence qui coûte 1 et qui permet au joueur de piocher 1 carte et défausser 1 carte de sa main
  * Améliorée : pioche 2 cartes
  * 
- * @author Marc BONNIN
+ * @author Ilan GUERIZEC
  */
 import java.util.List;
 
@@ -61,6 +61,6 @@ public class Remplacement extends Carte{
 
     @Override
     public String toString(){
-        return("(1) === Remplacement ===\nPiochez " + this.pioche + " carte puis defaussez " + this.defausse + " carte de votre main au choix");
+        return("========================\n"+"(1) === Remplacement ===\nPiochez " + this.pioche + " carte puis defaussez " + this.defausse + " carte de votre main au choix\n========================");
     }
 }
