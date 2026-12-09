@@ -3,7 +3,7 @@
  * Compétence qui coûte 1 et qui applique Affaiblit à 1 ennemi au choix
  * Améliorée : inflige 3 dégâts à l'ennemi choisit
  * 
- * @author Ilan GUERIZEC
+ * @author Marc BONNIN
 */
 
 import java.util.List;

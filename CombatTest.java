@@ -1,24 +1,4 @@
 import org.junit.jupiter.api.Test;
-<<<<<<< HEAD
-
-public class CombatTest {
-
-    Combat combat = new Combat(); 
-    System
-
-    @Test
-    void testAjoutEnnemiBoss() {
-
-    }
-
-    @Test
-    void testAjoutEnnemiElite() {
-
-    }
-
-    @Test
-    void testAjoutEnnemiSimple() {
-=======
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -111,7 +91,6 @@ public class CombatTest {
 
     @Test
     void testDeroulementCombat() {
->>>>>>> 066989ac1b97491986a0ee71c7e64862164bab1a
 
     }
 
@@ -121,24 +100,6 @@ public class CombatTest {
     }
 
     @Test
-<<<<<<< HEAD
-    void testGetNbEnnemi() {
-
-    }
-
-    @Test
-    void testGetTermine() {
-
-    }
-
-    @Test
-    void testGetTour() {
-
-    }
-
-    @Test
-=======
->>>>>>> 066989ac1b97491986a0ee71c7e64862164bab1a
     void testRandomEnnemiType() {
 
     }
@@ -149,9 +110,6 @@ public class CombatTest {
     }
 
     @Test
-<<<<<<< HEAD
-    void testSetNbEnnemi() {
-=======
     void testRecompense() {
 
     }
@@ -168,7 +126,6 @@ public class CombatTest {
 
     @Test
     void testTourJoueur() {
->>>>>>> 066989ac1b97491986a0ee71c7e64862164bab1a
 
     }
 }

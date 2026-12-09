@@ -3,7 +3,7 @@
  * Attaque qui coûte 1 et qui fait perdre 1 PV au joueur puis inflige 9 dégâts à TOUS les ennemis
  * Améliorée : 12 dégâts
  * 
- * @author Ilan GUERIZEC
+ * @author Marc BONNIN
  */
 import java.util.List;
 

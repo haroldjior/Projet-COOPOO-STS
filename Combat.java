@@ -1,3 +1,13 @@
+/**
+ * Classe fille de salle
+ * Permet de gérer le combat entre le joueur et les ennemis
+ * Chaque combat est généré aléatoirement selon l'étage du joueur
+ * Le joueur sort du combat soit en battant tous les ennemis, soit en perdant tous ses points de vie, soit en abandonnant le combat
+ * A la fin du combat, le joueur gagne une récompense en fonction des ennemis battus
+ * 
+ * @author Nathan MENANTEAU-PION
+ */
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner; 
@@ -5,14 +15,20 @@ import java.util.Random;
 
 public class Combat extends Salle {
     private int nbEnnemi ;
-    private boolean termine = false;
-    private List <Personnage> tour ;
-    private Joueur joueur;
-    private int recompense ;
+    private boolean termine = false; // true si le combat est terminé, false sinon
+    private List <Personnage> tour ; // liste des personnages présents dans le combat, le joueur et les ennemis
+    private Joueur joueur; //joueur qui participe au combat
+    private int recompense ;// récompense en pièces que le joueur gagne à la fin du combat
     static  Scanner scanner = new Scanner(System.in);
-    private boolean victoire = false;
+    private boolean victoire = false; // true si le joueur a gagné le combat, false sinon, permet de donner une récompense ou non
 
 
+    /**
+     * Permet de générer un combat aléatoire selon l'étage du joueur
+     * Le combat est généré avec un nombre d'ennemis aléatoire, et selon l'étage du joueur, le type d'ennemi est choisi aléatoirement
+     * La récompense est calculé en fonction du type d'ennemi et du nombre d'ennemis
+     * @param joueur
+     */
     public Combat (Joueur joueur){
         super();
         this.joueur = joueur;
@@ -68,14 +84,21 @@ public class Combat extends Salle {
         return this.victoire;
     }
 
-//____________________________________________________________________
-//calcule le nombre d'ennemi dans la salle en random
 
+/**
+ * Permet de générer un nombre aléatoire d'ennemis pour cette salle
+ * @return un nombre aléatoire d'ennemis entre 1 et 3
+ */
     public static int randomNbEnnemi() {
     double r = Math.random();
     int randomNum = (int) (r * (4 - 1)) + 1;
     return randomNum;
     }
+
+    /**
+     * Permet de générer un type d'ennemi aléatoire pour cette salle
+     * @return un nombre aléatoire entre 1 et 100
+     */
 
     public static int randomEnnemiType() {
     double r = Math.random();
@@ -88,10 +111,11 @@ public class Combat extends Salle {
         this.nbEnnemi = randomNbEnnemi();
     }
 
-//____________________________________________________________________
 
-//type d'ennemi ajouté
-
+    /**
+     * Permet d'ajouter un ennemi simple à la liste des personnages présents dans le combat
+     * Ajout un nombre d'ennemi simple correspondant à l'attribut NbEnnemi
+     */
     public void ajoutEnnemiSimple(){
         for (int i = 0; i < nbEnnemi ; i++){
             this.tour.add(new EnnemiSimple());
@@ -99,17 +123,31 @@ public class Combat extends Salle {
         }
     }
 
+    /**
+     * Permet d'ajouter un ennemi élite à la liste des personnages présents dans le combat
+     */
+
     public void ajoutEnnemiElite(){
             this.tour.add(new EnnemiElite());
     }
+
+    /**
+     * Permet d'ajouter un ennemi boss à la liste des personnages présents dans le combat
+     */
 
     public void ajoutEnnemiBoss(){
             this.tour.add(new EnnemiBoss());
     }
 
-
-//____________________________________________________________________
-
+    /**
+     * Permet de choisir une cible parmi les ennemis présents dans le combat
+     * La méthode affiche la liste des ennemis présents dans le combat et demande à l'utilisateur
+     * de rentrer l'identifiant de l'ennemi qu'il souhaite attaquer
+     * La méthode vérifie que l'identifiant rentré correspond à un ennemi présent dans le combat et retourne l'ennemi correspondant
+     * Si l'identifiant rentré ne correspond à aucun ennemi présent dans le combat, la méthode affiche un message d'erreur et redemande à l'utilisateur de rentrer un identifiant valide
+     * @param tour étantla liste des personnages présent dans le combat
+     * @return l'ennemi choisi par l'utilisateur
+     */
 public static Personnage choixCible(List<Personnage> tour) {
 
     while (true) {
@@ -135,10 +173,17 @@ public static Personnage choixCible(List<Personnage> tour) {
     }
 }
 
+/**
+ * Permet de dérouler le combat entre le joueur et les ennemis
+ * Le combat se déroule en tour de rôle, le joueur joue en premier, puis les ennemis jouent à tour de rôle
+ * Au début du combat il y a un appel pour définir le deck du joueur
+ * Le combat se termine lorsque le joueur a perdu tous ses points de vie, ou lorsque tous les ennemis ont été vaincus, ou lorsque le joueur décide d'abandonner le combat
+ * A la fin du combat, le joueur récupère les récompenses
+ */
 
 public void deroulementCombat() {
     joueur.setPioche(joueur.getDeck());
-    while (!termine) {
+     while (!termine) {
         for (Personnage perso : new ArrayList<>(this.tour)) {
             if (termine) break;
             if (!this.tour.contains(perso)) continue;
@@ -153,9 +198,18 @@ public void deroulementCombat() {
     recompense();
 }
 
+/**
+ * Permet de réaliser le tour de l'ennemi
+ * En premier l'ennemi efface ses malus sauf affaibli
+ * Ensuite il attaque le joueur, si le joueur est tué il peut décider d'abandonner ou de continuer le combat
+ * Ensuite l'ennemi charge sa prochaine action et il y a remise a zero si il est affaibli, car affaibli réduit les dégats qu'il peut mettre
+ * @param ennemi qui est l'ennemi qui doit jouer
+ * @param joueur qui est la cible de l'ennemi pour l'attaque 
+ */
+
 public void tourEnnemi(Ennemi ennemi, Personnage joueur){
     ennemi.remiseAZero();
-    ennemi.attaquer(joueur);
+    ennemi.attaquer(joueur);  
     if(ennemi.getAction() == Action.ATTAQUE){
         System.out.println("L'ennemi " + ennemi.getVersion() + " attaque le joueur !");
         System.out.println("Le joueur a maintenant " + joueur.getPv() + " PV.");
@@ -169,17 +223,27 @@ public void tourEnnemi(Ennemi ennemi, Personnage joueur){
         System.out.println("L'ennemi " + ennemi.getVersion() + " affaiblit le joueur !");
         System.out.println("Le joueur est maintenant affaibli et subira plus de dégâts.");
     }
-    
-    
+
     checkIfDead();
     ennemi.prochaineAction();
     ennemi.remiseAZeroAffaibli();
 }
 
+/**
+ * Permet de réaliser le tour du joueur 
+ * En premier le joueur à une remise à zero des malus mais pas pour affaiblie car il réduit les dégat infligé par le joueur
+ * Son énergie est remise à zéro
+ * Sa main est mise à jour 
+ * Ensuite il y a une boucle jusqu'à que le joueur choisisse de finir son tour
+ * Il y a une vérification à chaque fois que le joueur joue une carte pour voir si un ennemi est mort 
+ * ensuite il perd les cartes restente dans sa main
+ * @param joueur qui rentre dans le combat
+ */
+
 public void tourJoueur(Joueur joueur){
     joueur.remiseAZero();
     joueur.setEnergie(joueur.getEnergieMax());
-    joueur.piocherMain();
+    joueur.piocherMain();    
     for (Personnage p : tour) {
     if (p instanceof Ennemi) {
         Ennemi e = (Ennemi) p;

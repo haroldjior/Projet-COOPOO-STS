@@ -3,7 +3,7 @@
  * Compétence qui coûte 1 et qui permet au joueur de piocher 1 carte et défausser 1 carte de sa main
  * Améliorée : pioche 2 cartes
  * 
- * @author Ilan GUERIZEC
+ * @author Marc BONNIN
  */
 import java.util.List;
 
