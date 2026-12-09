@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
 
 public class BoutiqueTest {
 
+    Compendium compendium = new Compendium();
+
     // Sauvegarde de l'entrée standard d'origine pour la restaurer après chaque test
     private final InputStream systemInOriginal = System.in;
 
@@ -30,7 +32,8 @@ public class BoutiqueTest {
     @Test
     void testAchatReussi() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(80, 80, 0, 0, 0, 3, 3, 100); // 100 pièces
+        Joueur joueur = new Joueur(); // 100 pièces
+        joueur.setArgent(100);
 
         // Simule le choix de la 1ère carte de l'étal
         simulerSaisieUtilisateur("1");
@@ -46,8 +49,8 @@ public class BoutiqueTest {
     @Test
     void testAchatPasAssezDArgent() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(80, 80, 0, 0, 0, 3, 3, 20); // 20 pièces (< 50)
-
+        Joueur joueur = new Joueur(); // 20 pièces (< 50)
+        joueur.setArgent(20);
         simulerSaisieUtilisateur("1");
         boutique.achat(joueur);
 
@@ -59,7 +62,8 @@ public class BoutiqueTest {
     @Test
     void testRetirerCarteReussi() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(80, 80, 0, 0, 0, 3, 3, 100); // 100 pièces
+        Joueur joueur = new Joueur(); // 100 pièces
+        joueur.setArgent(100);
         Carte frappe = new Frappe();
         Carte defense = new Defense();
         joueur.ajouterCarteDeck(frappe);
@@ -78,7 +82,8 @@ public class BoutiqueTest {
     @Test
     void testRetirerCartePasAssezDArgent() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(80, 80, 0, 0, 0, 3, 3, 30); // 30 pièces (< 50)
+        Joueur joueur = new Joueur(); // 30 pièces (< 50)
+        joueur.setArgent(30);
         Carte frappe = new Frappe();
         joueur.ajouterCarteDeck(frappe);
 
@@ -92,7 +97,8 @@ public class BoutiqueTest {
     @Test
     void testAmeliorerCarteReussi() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(80, 80, 0, 0, 0, 3, 3, 100); // 100 pièces
+        Joueur joueur = new Joueur(); // 100 pièces
+        joueur.setArgent(100);
         Carte frappe = new Frappe(); // 6 dégâts de base, 9 une fois améliorée
         joueur.ajouterCarteDeck(frappe);
 
@@ -110,7 +116,8 @@ public class BoutiqueTest {
     @Test
     void testAmeliorerCartePasAssezDArgent() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(80, 80, 0, 0, 0, 3, 3, 10); // 10 pièces (< 50)
+        Joueur joueur = new Joueur(); // 10 pièces (< 50)
+        joueur.setArgent(10);;
         Carte frappe = new Frappe();
         joueur.ajouterCarteDeck(frappe);
 
