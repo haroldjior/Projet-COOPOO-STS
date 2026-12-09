@@ -138,7 +138,7 @@ public class Joueur extends Personnage {
     public Carte jouerCarte(Joueur joueur) {
         List<Carte> main = joueur.getMain();
         for (int i = 0; i < main.size(); i++) {
-            System.out.println((i + 1) + " - " + main.get(i).toString());
+            System.out.println((i + 1) + " -\n " + main.get(i).toString());
         }
         System.out.println("Choisissez une carte à jouer, ou entrez 0 pour passer votre tour :");
         while (true) {

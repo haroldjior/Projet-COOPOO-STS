@@ -47,6 +47,6 @@ public class Protection extends Carte {
 
     @Override
     public String toString(){
-        return("(0) === Protection ===\nGagnez " + this.bouclier + " de bouclier");
+        return("========================\n"+"(0) === Protection ===\nGagnez " + this.bouclier + " de bouclier\n========================");
     }
 }

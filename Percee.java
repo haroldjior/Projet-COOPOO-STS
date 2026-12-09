@@ -56,6 +56,6 @@ public class Percee extends Carte {
 
     @Override
     public String toString(){
-        return ("(1) === Percee ===\nPerdez 1 PV\nInfligez 9 degats a TOUS les ennemis");
+        return ("========================\n"+"(1) === Percee ===\nPerdez 1 PV\nInfligez 9 degats a TOUS les ennemis\n========================");
     }
 }

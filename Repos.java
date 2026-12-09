@@ -22,7 +22,7 @@ public class Repos extends Salle{
         else{
             joueur.pv = joueur.pvMax;
         }
-
+        System.out.println("Vous avez récupéré " + this.soin + " PV. Votre vie actuelle est de " + joueur.pv + " PV.");
     }
 
 }

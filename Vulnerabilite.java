@@ -62,10 +62,10 @@ public class Vulnerabilite extends Carte {
     @Override
     public String toString(){
         if (this.amelioree = false){
-            return("(0) === Vulnerable === ");
+            return("========================\n"+"(0) === Vulnerable === \n========================");
         }
         else{
-            return("(0) === Vulnerable === " );
+            return("========================\n"+"(0) === Vulnerable === \n========================");
         }
     }
 }

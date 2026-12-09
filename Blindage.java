@@ -47,6 +47,6 @@ public class Blindage extends Carte {
 
     @Override
     public String toString(){
-        return("(2) === Blindage ===\nGagnez "+ this.dexterite +" de dexterite");
+        return("========================\n"+"(2) === Blindage ===\nGagnez "+ this.dexterite +" de dexterite\n========================");
     }
 }

@@ -15,7 +15,7 @@ public class Main {
         //affichage du deck
         System.out.println("Voici la composition du deck :");
         for (Carte carte  : joueur.getDeck()) {
-            System.out.println("Carte : " + carte.toString());
+            System.out.println("Carte : \n" + carte.toString());
         }
         
 
@@ -33,11 +33,19 @@ public class Main {
         }
 
         //appelle la boutique apres le combat
-        System.out.println("*****************************************************");
-        Boutique boutique = new Boutique();
-        boutique.afficherBoutique(joueur);
-
-    
+        System.out.println("=======================================================");
+        Salle salle = new Salle();
+        salle = salle.choixSalle(joueur);
+        if(salle instanceof Boutique){
+            Boutique boutique = (Boutique) salle;
+            boutique.afficherBoutique(joueur);
+        }else if(salle instanceof Repos){
+            Repos repos = (Repos) salle;
+            repos.gainVie(joueur);
+        }else if(salle instanceof Combat){
+            Combat combat2 = (Combat) salle;
+            combat2.deroulementCombat();
+        }
 
     }
 }
