@@ -2,10 +2,9 @@
 public class Repos extends Salle{
     private int soin;
 
-
-    public Repos(int p_soin){
+    public Repos(){
         super();
-        this.soin = p_soin;
+        this.soin = 20;
     }
 
     public int getSoin(){
