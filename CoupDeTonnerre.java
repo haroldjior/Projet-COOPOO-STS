@@ -3,7 +3,7 @@
  * Attaque qui coûte 1 et qui inflige 4 dégâts et applique Vulnérable à TOUS les ennemis
  * Améliorée : 8 dégâts
  * 
- * @author Ilan GUERIZEC
+ * @author Marc BONNIN
  */
 import java.util.List;
 
