@@ -40,11 +40,11 @@ public class Boutique extends Salle {
             System.out.println("=== Boutique ===\nPrix de l'action : 50 pièces\nPièces restantes : " + joueur.getArgent());
             System.out.println();
             if (acheter == false) {
-                System.out.println("Cartes disponilbes à l'achat :");
+                /*System.out.println("Cartes disponilbes à l'achat :");
                 for (Carte carte : etale) {
                     System.out.println(carte.toString());
                     System.out.println();
-                }
+                    }*/
                 System.out.println("1 : Acheter une carte");
             }
             if (retirer == false) {
@@ -110,7 +110,7 @@ public class Boutique extends Salle {
         }
     }   
 
-    public void retirerCarte(Joueur joueur) { // joueru choisi une carte de son deck a retirer et sousrat le prix de la carte a son nombre de piece
+    public void retirerCarte(Joueur joueur) { // joueur choisi une carte de son deck a retirer et sousrat le prix de la carte a son nombre de piece
         if (joueur.getArgent() < PRIX_CARTE){
             System.out.println("Pas assez de pièces");
             return;
@@ -128,6 +128,7 @@ public class Boutique extends Salle {
             carteAAmeliorer.amelioration();
             joueur.setArgent(joueur.getArgent() - PRIX_CARTE);
             this.ameliorer = true;
+            System.out.println("La carte à été améliorée : " + carteAAmeliorer.toString());
         } else {
             System.out.println("Pas assez de pièces");
             
