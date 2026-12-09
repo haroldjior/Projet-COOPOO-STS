@@ -221,7 +221,7 @@ public void tourEnnemi(Ennemi ennemi, Personnage joueur){
         System.out.println("L'ennemi " + ennemi.getVersion() + " a maintenant " + ennemi.getForce() + " de force.");
     } else if (ennemi.getAction() == Action.MALUS){
         System.out.println("L'ennemi " + ennemi.getVersion() + " affaiblit le joueur !");
-        System.out.println("Le joueur est maintenant affaibli et subira plus de dégâts.");
+        System.out.println("Le joueur est maintenant affaibli et inflige moins de dégâts !");
     }
 
     checkIfDead();
