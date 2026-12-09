@@ -72,10 +72,10 @@ public class Affaiblissement extends Carte{
     @Override
     public String toString(){
         if (this.amelioree = false){
-            return("(0) === Affaiblissement ===\nAppliquez Affaiblit");
+            return("========================\n"+"(0) === Affaiblissement ===\nAppliquez Affaiblit\\n"+ "========================");
         }
         else{
-            return ("(0) === Affaiblissement ===\nAppliquez Affaiblit\nInfligez " + this.degats + "degats");
+            return ("========================\n"+"(0) === Affaiblissement ===\nAppliquez Affaiblit\nInfligez " + this.degats + "degatsn"+ "========================");
         }
     }
 }

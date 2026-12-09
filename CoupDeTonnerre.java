@@ -50,6 +50,6 @@ public class CoupDeTonnerre extends Carte {
 
     @Override
     public String toString(){
-        return("(1) === Coup de Tonnerre ===\nInfligez" + this.degats + " degats puis appliquez Vulnerable à TOUS les ennemis");
+        return("========================\n"+"(1) === Coup de Tonnerre ===\nInfligez" + this.degats + " degats puis appliquez Vulnerable à TOUS les ennemis\n========================");
     }
 }

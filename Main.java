@@ -16,7 +16,7 @@ public class Main {
         //affichage du deck
         System.out.println("Voici la composition du deck :");
         for (Carte carte  : joueur.getDeck()) {
-            System.out.println("Carte : " + carte.toString());
+            System.out.println("Carte : \n" + carte.toString());
         }
 
         // création et lancement du premier combat

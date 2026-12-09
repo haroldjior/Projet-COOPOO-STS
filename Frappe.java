@@ -60,6 +60,9 @@ public class Frappe extends Carte{
 
     @Override
     public String toString(){
-        return("(1) === FRAPPE ===\nInfligez " + this.degats +" degats");
+        return "========================\n"
+         + "(1) FRAPPE\n"
+         + "Inflige " + this.degats + " degats\n"
+         + "========================";
     }
 }
