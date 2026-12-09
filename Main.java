@@ -1,43 +1,41 @@
 public class Main {
     public static void main(String[] args) {
+
+        // =============================================
+        // Création de tout ce qui est nécessaire
+        Compendium compendium = new Compendium(); // création du compendium
+        System.out.println("Le compendium est créé!" );
+        Joueur joueur = new Joueur(); // création du joueur
+        // =============================================
+
+        // Début de la partie
         System.out.println("=====================================================");
         System.out.println("**************Début de la partie*********************");
-
-        // création du compendium
-        Compendium compendium = new Compendium();
-        System.out.println("Le compendium est créé!" );
-
-
-        // création du joueur 
-        Joueur joueur = new Joueur();
+        // affichage du joueur
         System.out.println("Joueur créé avec " + joueur.getPv() + " PV et " + joueur.getEnergie() + " d'énergie.");
-
         //affichage du deck
         System.out.println("Voici la composition du deck :");
         for (Carte carte  : joueur.getDeck()) {
             System.out.println("Carte : " + carte.toString());
         }
-        
 
-        // création et lancement d'un premier combat
+        // création et lancement du premier combat
         Combat combat = new Combat(joueur); // créez une salle de combat et fait entrer le joueur
         System.out.println("Un combat commence ! Nombre d'ennemis : " + combat.getNbEnnemi());
 
-        //creationde de la main du joueur avec 5 cartes
-         
-
-
-        // boucle de jeu (tant que le combat n'est pas fini et que le joueur a des PV)
-        while (!combat.getTermine() && joueur.getPv() > 0) { // s'execute tant que c'est différent de Termine
-            combat.deroulementCombat();
+        // boucle de jeu
+        while (Salle.palier != 3 && Salle.etage != 10) {
+            Salle salle = new Salle(); 
+            salle.choixSalle(joueur);
+            if (salle instanceof Combat) {
+                ((Combat)salle).deroulementCombat();
+            }
+            else if (salle instanceof Boutique) {
+                ((Boutique)salle).afficherBoutique(joueur);
+            }
+            else if (salle instanceof Repos){
+                ((Repos)salle).gainVie(joueur);
+            }
         }
-
-        //appelle la boutique apres le combat
-        System.out.println("*****************************************************");
-        Boutique boutique = new Boutique();
-        boutique.afficherBoutique(joueur);
-
-    
-
     }
 }
