@@ -32,8 +32,12 @@ public class Main {
             combat.deroulementCombat();
         }
 
+        //appelle la boutique apres le combat
+        System.out.println("*****************************************************");
+        Boutique boutique = new Boutique();
+        boutique.afficherBoutique(joueur);
+
     
-        
 
     }
 }
