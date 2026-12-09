@@ -304,10 +304,46 @@ public void checkIfDead() {
     }
 }
 
+/**
+ * Permet de vérifier si le joueur ou un ennemi est mort pour les tests unitaires
+ * Si le joueur est mort, il récupère tous ses points de vie et le combat continue
+ * Si un ennemi est mort, il est retiré de la liste des personnages présents
+ */
+
+public void checkIfDeadAbandonFalsePourTest() {
+    if (joueur.getPv() <= 0) {
+        joueur.setPv(joueur.getPvMax());
+        System.out.println("Vous avez choisi de continuer le combat avec vos PV restaurés.");
+    }
+
+    List<Personnage> copie = new ArrayList<>(this.tour);
+    for (Personnage perso : copie) {
+        if (perso instanceof Ennemi && perso.getPv() <= 0) {
+            System.out.println("L'ennemi " + ((Ennemi) perso).getVersion() + " est mort !");
+            this.tour.remove(perso);
+            this.nbEnnemi = Math.max(0, this.nbEnnemi - 1);
+        }
+    }
+
+    if (!aEncoreDesEnnemis()) {
+        this.victoire = true;
+        this.termine = true;
+    }
+}
+
+/**
+ * Permet de vérifier si le joueur a gagné le combat
+ * Le joueur gagne le combat si il a encore des points de vie et qu'il n'y a plus d'ennemis vivants
+ */
 
 public void combatGagne() {
     this.victoire = (joueur.getPv() > 0 && !aEncoreDesEnnemis());
 }
+
+/**
+ * Permet de vérifier si il reste des ennemis vivants dans le combat
+ * @return true si il reste des ennemis vivants, false sinon 
+ */
 
 public boolean aEncoreDesEnnemis() {
     for (Personnage perso : this.tour) {

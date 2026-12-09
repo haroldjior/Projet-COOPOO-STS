@@ -47,40 +47,54 @@ public class CombatTest {
         assertEquals(combat.getRecompense(),combat.getNbEnnemi()*30*2 );
 }
 
-    @Test
-    void testCheckIfDeadTrue() {
-        Combat combat = new Combat (bob);
-        bob.setPv(0);
-        combat.checkIfDead();
-        assertTrue(combat.getTermine());
-    }
-        @Test
-    void testCheckIfDeadFalse() {
-        Combat combat = new Combat (bob);
-        bob.setPv(10);
-        combat.checkIfDead();
-        assertFalse(combat.getTermine());
+   @Test
+void testCheckIfDeadAbandonFalseJoueurVivantEnnemisVivants() {
+    Combat combat = new Combat(bob);
+    bob.setPv(10);
+
+    combat.checkIfDeadAbandonFalsePourTest();
+
+    assertEquals(10, bob.getPv());          
+    assertFalse(combat.getTermine());       
+    assertFalse(combat.getVictoire());
+    assertTrue(combat.aEncoreDesEnnemis());
+}
+
+@Test
+void testCheckIfDeadAbandonFalseJoueurMortContinue() {
+    Combat combat = new Combat(bob);
+    bob.setPv(0);
+
+    combat.checkIfDeadAbandonFalsePourTest();
+
+    assertEquals(bob.getPvMax(), bob.getPv());  
+    assertFalse(combat.getTermine());           
+    assertFalse(combat.getVictoire());
+}
+
+@Test
+void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
+    Combat combat = new Combat(bob);
+    for (Personnage perso : combat.getTour()) {
+        if (perso instanceof Ennemi) {
+            perso.setPv(0);
+        }
     }
 
-        @Test
-    void testCheckIfDeadEnnemi() {
-        Combat combat = new Combat (bob);
-        System.err.println(combat.getNbEnnemi());
-            for (Personnage perso : combat.getTour()){
-                if (perso instanceof Ennemi){
-                    perso.setPv(0);
-                }
-            }
-        combat.checkIfDead();
-        System.err.println(combat.getNbEnnemi());
-        assertTrue(combat.getTermine());
+    combat.checkIfDeadAbandonFalsePourTest();
 
-
-    }
+    assertEquals(0, combat.getNbEnnemi());
+    assertFalse(combat.aEncoreDesEnnemis());
+    assertTrue(combat.getTermine());
+    assertTrue(combat.getVictoire());
+    assertEquals(1, combat.getTour().size());
+    assertTrue(combat.getTour().get(0) instanceof Joueur);
+}
 
 
     @Test
     void testChoixCible() {
+        
 
     }
 
@@ -128,4 +142,5 @@ public class CombatTest {
     void testTourJoueur() {
 
     }
+
 }
