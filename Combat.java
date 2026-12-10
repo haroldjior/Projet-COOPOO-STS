@@ -85,32 +85,29 @@ public class Combat extends Salle {
     }
 
 
-/**
- * Permet de générer un nombre aléatoire d'ennemis pour cette salle
- * @return un nombre aléatoire d'ennemis entre 1 et 3
- */
+    /**
+     * Permet de générer un nombre aléatoire d'ennemis pour cette salle
+     * @return un nombre aléatoire d'ennemis entre 1 et 3
+     */
     public static int randomNbEnnemi() {
-    double r = Math.random();
-    int randomNum = (int) (r * (4 - 1)) + 1;
-    return randomNum;
+        double r = Math.random();
+        int randomNum = (int) (r * (4 - 1)) + 1;
+        return randomNum;
     }
 
     /**
      * Permet de générer un type d'ennemi aléatoire pour cette salle
      * @return un nombre aléatoire entre 1 et 100
      */
-
     public static int randomEnnemiType() {
-    double r = Math.random();
-    int randomNum = (int) (r * (101 - 1)) + 1;
-    return randomNum;
+        double r = Math.random();
+        int randomNum = (int) (r * (101 - 1)) + 1;
+        return randomNum;
     }
-
 
     public void setNbEnnemi(){
         this.nbEnnemi = randomNbEnnemi();
     }
-
 
     /**
      * Permet d'ajouter un ennemi simple à la liste des personnages présents dans le combat
@@ -126,17 +123,15 @@ public class Combat extends Salle {
     /**
      * Permet d'ajouter un ennemi élite à la liste des personnages présents dans le combat
      */
-
     public void ajoutEnnemiElite(){
-            this.tour.add(new EnnemiElite());
+        this.tour.add(new EnnemiElite());
     }
 
     /**
      * Permet d'ajouter un ennemi boss à la liste des personnages présents dans le combat
      */
-
     public void ajoutEnnemiBoss(){
-            this.tour.add(new EnnemiBoss());
+        this.tour.add(new EnnemiBoss());
     }
 
     /**
@@ -148,89 +143,86 @@ public class Combat extends Salle {
      * @param tour étantla liste des personnages présent dans le combat
      * @return l'ennemi choisi par l'utilisateur
      */
-public static Personnage choixCible(List<Personnage> tour) {
-
-    while (true) {
-        for (Personnage perso : tour) {
-            if (perso instanceof Ennemi) {
-                Ennemi ennemi = (Ennemi) perso;
-                System.out.println("Pour attaquer " + ennemi.getVersion() + " rentrez son identifiant ");
+    public static Personnage choixCible(List<Personnage> tour) {
+        while (true) {
+            for (Personnage perso : tour) {
+                if (perso instanceof Ennemi) {
+                    Ennemi ennemi = (Ennemi) perso;
+                    System.out.println("Pour attaquer " + ennemi.getVersion() + " rentrez son identifiant ");
+                }
             }
+
+            System.out.println("Qui souhaitez vous attaquer : ");
+            int ent = scanner.nextInt();
+
+            for (Personnage perso : tour) {
+                if (perso instanceof Ennemi) {
+                    Ennemi ennemi = (Ennemi) perso;
+                    if (ent == ennemi.getVersion()) {
+                        return ennemi;
+                    }
+                }
+            }
+            System.out.println("Identifiant invalide, réessayez.");
         }
+    }
 
-        System.out.println("Qui souhaitez vous attaquer : ");
-        int ent = scanner.nextInt();
-
-        for (Personnage perso : tour) {
-            if (perso instanceof Ennemi) {
-                Ennemi ennemi = (Ennemi) perso;
-                if (ent == ennemi.getVersion()) {
-                    return ennemi;
+    /**
+     * Permet de dérouler le combat entre le joueur et les ennemis
+     * Le combat se déroule en tour de rôle, le joueur joue en premier, puis les ennemis jouent à tour de rôle
+     * Au début du combat il y a un appel pour définir le deck du joueur
+     * Le combat se termine lorsque le joueur a perdu tous ses points de vie, ou lorsque tous les ennemis ont été vaincus, ou lorsque le joueur décide d'abandonner le combat
+     * A la fin du combat, le joueur récupère les récompenses
+     */
+    public void deroulementCombat() {
+        int numTour = 0;
+        joueur.setPioche(joueur.getDeck());
+        while (!termine) {
+            numTour++;
+            System.out.println("### TOUR " + numTour + " ###\n");
+            for (Personnage perso : new ArrayList<>(this.tour)) {
+                if (termine) break;
+                if (!this.tour.contains(perso)) continue;
+                if (perso instanceof Ennemi) {
+                    tourEnnemi((Ennemi) perso, getJoueur());
+                } else {
+                    tourJoueur(getJoueur());
                 }
             }
         }
-        System.out.println("Identifiant invalide, réessayez.");
+        combatGagne();
+        recompense();
     }
-}
 
-/**
- * Permet de dérouler le combat entre le joueur et les ennemis
- * Le combat se déroule en tour de rôle, le joueur joue en premier, puis les ennemis jouent à tour de rôle
- * Au début du combat il y a un appel pour définir le deck du joueur
- * Le combat se termine lorsque le joueur a perdu tous ses points de vie, ou lorsque tous les ennemis ont été vaincus, ou lorsque le joueur décide d'abandonner le combat
- * A la fin du combat, le joueur récupère les récompenses
- */
-
-public void deroulementCombat() {
-    int numTour = 0;
-    joueur.setPioche(joueur.getDeck());
-     while (!termine) {
-        numTour++;
-        System.out.println("### TOUR " + numTour + " ###\n");
-        for (Personnage perso : new ArrayList<>(this.tour)) {
-            if (termine) break;
-            if (!this.tour.contains(perso)) continue;
-            if (perso instanceof Ennemi) {
-                tourEnnemi((Ennemi) perso, getJoueur());
-            } else {
-                tourJoueur(getJoueur());
-            }
+    /**
+     * Permet de réaliser le tour de l'ennemi
+     * En premier l'ennemi efface ses malus sauf affaibli
+     * Ensuite il attaque le joueur, si le joueur est tué il peut décider d'abandonner ou de continuer le combat
+     * Ensuite l'ennemi charge sa prochaine action et il y a remise a zero si il est affaibli, car affaibli réduit les dégats qu'il peut mettre
+     * @param ennemi qui est l'ennemi qui doit jouer
+     * @param joueur qui est la cible de l'ennemi pour l'attaque 
+     */
+    public void tourEnnemi(Ennemi ennemi, Personnage joueur){
+        ennemi.remiseAZero();
+        ennemi.attaquer(joueur);  
+        if(ennemi.getAction() == Action.ATTAQUE){
+            System.out.println("L'ennemi " + ennemi.getVersion() + " attaque le joueur !");
+            System.out.println("Le joueur a maintenant " + joueur.getPv() + " PV\n");
+        } else if (ennemi.getAction() == Action.DEFENSE){
+            System.out.println("L'ennemi " + ennemi.getVersion() + " se défend !");
+            System.out.println("L'ennemi " + ennemi.getVersion() + " a maintenant " + ennemi.getBouclier() + " de bouclier\n");
+        } else if (ennemi.getAction() == Action.BONUS){
+            System.out.println("L'ennemi " + ennemi.getVersion() + " se booste !");
+            System.out.println("L'ennemi " + ennemi.getVersion() + " a maintenant " + ennemi.getForce() + " de force\n");
+        } else if (ennemi.getAction() == Action.MALUS){
+            System.out.println("L'ennemi " + ennemi.getVersion() + " affaiblit le joueur !");
+            System.out.println("Le joueur est maintenant affaibli et inflige moins de dégâts !\n");
         }
+
+        checkIfDead();
+        ennemi.prochaineAction();
+        ennemi.remiseAZeroAffaibli();
     }
-    combatGagne();
-    recompense();
-}
-
-/**
- * Permet de réaliser le tour de l'ennemi
- * En premier l'ennemi efface ses malus sauf affaibli
- * Ensuite il attaque le joueur, si le joueur est tué il peut décider d'abandonner ou de continuer le combat
- * Ensuite l'ennemi charge sa prochaine action et il y a remise a zero si il est affaibli, car affaibli réduit les dégats qu'il peut mettre
- * @param ennemi qui est l'ennemi qui doit jouer
- * @param joueur qui est la cible de l'ennemi pour l'attaque 
- */
-
-public void tourEnnemi(Ennemi ennemi, Personnage joueur){
-    ennemi.remiseAZero();
-    ennemi.attaquer(joueur);  
-    if(ennemi.getAction() == Action.ATTAQUE){
-        System.out.println("L'ennemi " + ennemi.getVersion() + " attaque le joueur !");
-        System.out.println("Le joueur a maintenant " + joueur.getPv() + " PV\n");
-    } else if (ennemi.getAction() == Action.DEFENSE){
-        System.out.println("L'ennemi " + ennemi.getVersion() + " se défend !");
-        System.out.println("L'ennemi " + ennemi.getVersion() + " a maintenant " + ennemi.getBouclier() + " de bouclier\n");
-    } else if (ennemi.getAction() == Action.BONUS){
-        System.out.println("L'ennemi " + ennemi.getVersion() + " se booste !");
-        System.out.println("L'ennemi " + ennemi.getVersion() + " a maintenant " + ennemi.getForce() + " de force\n");
-    } else if (ennemi.getAction() == Action.MALUS){
-        System.out.println("L'ennemi " + ennemi.getVersion() + " affaiblit le joueur !");
-        System.out.println("Le joueur est maintenant affaibli et inflige moins de dégâts !\n");
-    }
-
-    checkIfDead();
-    ennemi.prochaineAction();
-    ennemi.remiseAZeroAffaibli();
-}
 
     /**
      * Permet de réaliser le tour du joueur 
@@ -269,153 +261,141 @@ public void tourEnnemi(Ennemi ennemi, Personnage joueur){
         joueur.remiseAZeroAffaibli();
 }
 
-/**
- * Permet de vérifier si le joueur ou un ennemi est mort
- * Si le joueur est mort, il peut choisir d'abandonner ou de continuer le combat
- * Si un ennemi est mort, il est retiré de la liste des personnages présents dans le combat et le nombre d'ennemis est décrémenté
- * Si le joueur a gagné le combat, la méthode combatGagne() est appelée pour mettre à jour l'attribut victoire
- */
+    /**
+     * Permet de vérifier si le joueur ou un ennemi est mort
+     * Si le joueur est mort, il peut choisir d'abandonner ou de continuer le combat
+     * Si un ennemi est mort, il est retiré de la liste des personnages présents dans le combat et le nombre d'ennemis est décrémenté
+     * Si le joueur a gagné le combat, la méthode combatGagne() est appelée pour mettre à jour l'attribut victoire
+     */
+    public void checkIfDead() {
+        if (joueur.getPv() <= 0) {
+            joueur.setPv(0);
+            if (!abandon()) {
+                System.out.println("Vous avez été vaincu par les ennemis...");
+                this.victoire = false;
+                this.termine = true;
+                return;
+            } else {
+                joueur.setPv(joueur.getPvMax());
+                System.out.println("Vous avez choisi de continuer le combat avec vos PV restaurés.");
+            }
+        }
 
+        List<Personnage> copie = new ArrayList<>(this.tour);
+        for (Personnage perso : copie) {
+            if (perso instanceof Ennemi && perso.getPv() <= 0) {
+                System.out.println("L'ennemi " + ((Ennemi) perso).getVersion() + " est mort !");
+                this.tour.remove(perso);
+                this.nbEnnemi = Math.max(0, this.nbEnnemi - 1);
+            }
+        }
 
-public void checkIfDead() {
-    if (joueur.getPv() <= 0) {
-        joueur.setPv(0);
-        if (!abandon()) {
-            System.out.println("Vous avez été vaincu par les ennemis...");
-            this.victoire = false;
+        if (!aEncoreDesEnnemis()) {
+            this.victoire = true;
             this.termine = true;
-            return;
-        } else {
+        }
+    }
+
+    /**
+     * Permet de vérifier si le joueur ou un ennemi est mort pour les tests unitaires
+     * Si le joueur est mort, il récupère tous ses points de vie et le combat continue
+     * Si un ennemi est mort, il est retiré de la liste des personnages présents
+     */
+    public void checkIfDeadAbandonFalsePourTest() {
+        if (joueur.getPv() <= 0) {
             joueur.setPv(joueur.getPvMax());
             System.out.println("Vous avez choisi de continuer le combat avec vos PV restaurés.");
         }
-    }
 
-    List<Personnage> copie = new ArrayList<>(this.tour);
-    for (Personnage perso : copie) {
-        if (perso instanceof Ennemi && perso.getPv() <= 0) {
-            System.out.println("L'ennemi " + ((Ennemi) perso).getVersion() + " est mort !");
-            this.tour.remove(perso);
-            this.nbEnnemi = Math.max(0, this.nbEnnemi - 1);
+        List<Personnage> copie = new ArrayList<>(this.tour);
+        for (Personnage perso : copie) {
+            if (perso instanceof Ennemi && perso.getPv() <= 0) {
+                System.out.println("L'ennemi " + ((Ennemi) perso).getVersion() + " est mort !");
+                this.tour.remove(perso);
+                this.nbEnnemi = Math.max(0, this.nbEnnemi - 1);
+            }
+        }
+
+        if (!aEncoreDesEnnemis()) {
+            this.victoire = true;
+            this.termine = true;
         }
     }
 
-    if (!aEncoreDesEnnemis()) {
-        this.victoire = true;
-        this.termine = true;
-    }
-}
-
-/**
- * Permet de vérifier si le joueur ou un ennemi est mort pour les tests unitaires
- * Si le joueur est mort, il récupère tous ses points de vie et le combat continue
- * Si un ennemi est mort, il est retiré de la liste des personnages présents
- */
-
-public void checkIfDeadAbandonFalsePourTest() {
-    if (joueur.getPv() <= 0) {
-        joueur.setPv(joueur.getPvMax());
-        System.out.println("Vous avez choisi de continuer le combat avec vos PV restaurés.");
+    /**
+     * Permet de vérifier si le joueur a gagné le combat
+     * Le joueur gagne le combat si il a encore des points de vie et qu'il n'y a plus d'ennemis vivants
+     */
+    public void combatGagne() {
+        this.victoire = (joueur.getPv() > 0 && !aEncoreDesEnnemis());
     }
 
-    List<Personnage> copie = new ArrayList<>(this.tour);
-    for (Personnage perso : copie) {
-        if (perso instanceof Ennemi && perso.getPv() <= 0) {
-            System.out.println("L'ennemi " + ((Ennemi) perso).getVersion() + " est mort !");
-            this.tour.remove(perso);
-            this.nbEnnemi = Math.max(0, this.nbEnnemi - 1);
+    /**
+     * Permet de vérifier si il reste des ennemis vivants dans le combat
+     * @return true si il reste des ennemis vivants, false sinon 
+     */
+    public boolean aEncoreDesEnnemis() {
+        for (Personnage perso : this.tour) {
+            if (perso instanceof Ennemi && perso.getPv() > 0) {
+                return true;
+            }
         }
+        return false;
     }
 
-    if (!aEncoreDesEnnemis()) {
-        this.victoire = true;
-        this.termine = true;
-    }
-}
+    /**
+     * Permet de donner la récompense au joueur à la fin du combat
+     * Le joueur gagne de l'argent et peut choisir une carte parmi 2 cartes aléatoires
+     * Si le joueur a perdu le combat techniquement il le devrait pas avoir de récompense, mais si le joueur décide de ne pas abandonner alors il gagne qaund même les récompenses
+     */
+    public void recompense (){
+        if (this.victoire == true){
+            List <Carte> listeCartes = new ArrayList<>();
+            Carte carteChoisie = new Carte();
 
-/**
- * Permet de vérifier si le joueur a gagné le combat
- * Le joueur gagne le combat si il a encore des points de vie et qu'il n'y a plus d'ennemis vivants
- */
+            System.err.println("Bravo vous avez battu les monstres de cet étage !\nVous gagnez " + getRecompense() + " pièces d'or !");
+            this.joueur.setArgent (this.joueur.getArgent() + this.recompense);
+            
+            for (int i = 0; i < 3; i++) {
+                Random random = new Random();
+                int index = random.nextInt(Compendium.getCartes().size());
+                listeCartes.add(Compendium.getCartes().get(index));
+            }
+            for (int i = 0; i < 3; i++) {
+                System.out.println("Carte " + (i + 1) + ": " + listeCartes.get(i).toString());
+            }
 
-public void combatGagne() {
-    this.victoire = (joueur.getPv() > 0 && !aEncoreDesEnnemis());
-}
+            Carte selection = carteChoisie.choixCarte(listeCartes, "choisir");
 
-/**
- * Permet de vérifier si il reste des ennemis vivants dans le combat
- * @return true si il reste des ennemis vivants, false sinon 
- */
-
-public boolean aEncoreDesEnnemis() {
-    for (Personnage perso : this.tour) {
-        if (perso instanceof Ennemi && perso.getPv() > 0) {
-            return true;
-        }
-    }
-    return false;
-}
-
-/**
- * Permet de donner la récompense au joueur à la fin du combat
- * Le joueur gagne de l'argent et peut choisir une carte parmi 2 cartes aléatoires
- * Si le joueur a perdu le combat techniquement il le devrait pas avoir de récompense, mais si le joueur décide de ne pas abandonner alors il gagne qaund même les récompenses
- */
-
-public void recompense (){
-
-    if (this.victoire == true){
-
-        List <Carte> listeCartes = new ArrayList<>();
-        Carte carteChoisie = new Carte();
-
-        System.err.println("Bravo vous avez battu les monstres de cet étage !\nVous gagnez " + getRecompense() + " pièces d'or !");
-        this.joueur.setArgent (this.joueur.getArgent() + this.recompense);
-        
-        for (int i = 0; i < 3; i++) {
-                    Random random = new Random();
-                    int index = random.nextInt(Compendium.getCartes().size());
-                    listeCartes.add(Compendium.getCartes().get(index));
-                }
-        for (int i = 0; i < 3; i++) {
-            System.out.println("Carte " + (i + 1) + ": " + listeCartes.get(i).toString());
-        }
-
-        Carte selection = carteChoisie.choixCarte(listeCartes, "choisir");
-
-        if (selection != null) {
+            if (selection != null) {
                 joueur.ajouterCarteDeck(selection);
                 System.out.println("Vous avez choisi la carte: " + selection.toString());
-        } else {
-            System.out.println("Aucune carte sélectionnée.");
-        }
-    }   
-
-}
-
-/**
- * Demande au joueur si il veut abandonner, si oui le combat se termine, si non le joueur récupère tous ses points de vie mais passe le combat
- * Il gagnera quand même les récompenses 
- * @return true si le joueur veut continuer, false si il veut abandonner
- */
-
-public boolean abandon () {
-    while (true){   
-        System.err.println("Vous êtes à bout de souffle...Souhaitez vous tout de même continuer ? ");
-        System.err.println("Rentrez : 1 pour continuer / 2 pour abandonner ...");
-        int ent = scanner.nextInt();
-        if (ent==1){
-            joueur.setPv(joueur.getPvMax());
-            return true;
-        }
-        else if(ent == 2){
-            return false;
-        }
-        else {
-            System.err.println("Valeur invalide, veuillez resaisir votre choix");
-        }
+            } else {
+                System.out.println("Aucune carte sélectionnée.");
+            }
+        }   
     }
 
-}
-
+    /**
+     * Demande au joueur si il veut abandonner, si oui le combat se termine, si non le joueur récupère tous ses points de vie mais passe le combat
+     * Il gagnera quand même les récompenses 
+     * @return true si le joueur veut continuer, false si il veut abandonner
+     */
+    public boolean abandon () {
+        while (true){   
+            System.err.println("Vous êtes à bout de souffle...Souhaitez vous tout de même continuer ? ");
+            System.err.println("Rentrez : 1 pour continuer / 2 pour abandonner ...");
+            int ent = scanner.nextInt();
+            if (ent==1){
+                joueur.setPv(joueur.getPvMax());
+                return true;
+            }
+            else if(ent == 2){
+                return false;
+            }
+            else {
+                System.err.println("Valeur invalide, veuillez resaisir votre choix");
+            }
+        }
+    }
 }
