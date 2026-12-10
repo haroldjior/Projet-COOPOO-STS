@@ -182,8 +182,11 @@ public static Personnage choixCible(List<Personnage> tour) {
  */
 
 public void deroulementCombat() {
+    int numTour = 0;
     joueur.setPioche(joueur.getDeck());
      while (!termine) {
+        numTour++;
+        System.out.println("### TOUR " + numTour + " ###\n");
         for (Personnage perso : new ArrayList<>(this.tour)) {
             if (termine) break;
             if (!this.tour.contains(perso)) continue;
@@ -212,16 +215,16 @@ public void tourEnnemi(Ennemi ennemi, Personnage joueur){
     ennemi.attaquer(joueur);  
     if(ennemi.getAction() == Action.ATTAQUE){
         System.out.println("L'ennemi " + ennemi.getVersion() + " attaque le joueur !");
-        System.out.println("Le joueur a maintenant " + joueur.getPv() + " PV.");
+        System.out.println("Le joueur a maintenant " + joueur.getPv() + " PV\n");
     } else if (ennemi.getAction() == Action.DEFENSE){
         System.out.println("L'ennemi " + ennemi.getVersion() + " se défend !");
-        System.out.println("L'ennemi " + ennemi.getVersion() + " a maintenant " + ennemi.getBouclier() + " de bouclier.");
+        System.out.println("L'ennemi " + ennemi.getVersion() + " a maintenant " + ennemi.getBouclier() + " de bouclier\n");
     } else if (ennemi.getAction() == Action.BONUS){
         System.out.println("L'ennemi " + ennemi.getVersion() + " se booste !");
-        System.out.println("L'ennemi " + ennemi.getVersion() + " a maintenant " + ennemi.getForce() + " de force.");
+        System.out.println("L'ennemi " + ennemi.getVersion() + " a maintenant " + ennemi.getForce() + " de force\n");
     } else if (ennemi.getAction() == Action.MALUS){
         System.out.println("L'ennemi " + ennemi.getVersion() + " affaiblit le joueur !");
-        System.out.println("Le joueur est maintenant affaibli et inflige moins de dégâts !");
+        System.out.println("Le joueur est maintenant affaibli et inflige moins de dégâts !\n");
     }
 
     checkIfDead();
@@ -229,52 +232,41 @@ public void tourEnnemi(Ennemi ennemi, Personnage joueur){
     ennemi.remiseAZeroAffaibli();
 }
 
-/**
- * Permet de réaliser le tour du joueur 
- * En premier le joueur à une remise à zero des malus mais pas pour affaiblie car il réduit les dégat infligé par le joueur
- * Son énergie est remise à zéro
- * Sa main est mise à jour 
- * Ensuite il y a une boucle jusqu'à que le joueur choisisse de finir son tour
- * Il y a une vérification à chaque fois que le joueur joue une carte pour voir si un ennemi est mort 
- * ensuite il perd les cartes restente dans sa main
- * @param joueur qui rentre dans le combat
- */
+    /**
+     * Permet de réaliser le tour du joueur 
+     * En premier le joueur à une remise à zero des malus mais pas pour affaiblie car il réduit les dégat infligé par le joueur
+     * Son énergie est remise à zéro
+     * Sa main est mise à jour 
+     * Ensuite il y a une boucle jusqu'à que le joueur choisisse de finir son tour
+     * Il y a une vérification à chaque fois que le joueur joue une carte pour voir si un ennemi est mort 
+     * ensuite il perd les cartes restente dans sa main
+     * @param joueur qui rentre dans le combat
+     */
+    public void tourJoueur(Joueur joueur){
+        joueur.remiseAZero();
+        joueur.setEnergie(joueur.getEnergieMax());
+        joueur.piocherMain();    
+        
+        boolean fintour = false;
+        while (fintour==false && !termine){
 
-public void tourJoueur(Joueur joueur){
-    joueur.remiseAZero();
-    joueur.setEnergie(joueur.getEnergieMax());
-    joueur.piocherMain();    
-    for (Personnage p : tour) {
-    if (p instanceof Ennemi) {
-        Ennemi e = (Ennemi) p;
-        if (e.getAction() == Action.ATTAQUE){
-            System.out.println("Ennemi " + e.getVersion() + " prévoit d'infliger "
-            + e.getDegats() + " dégâts au joueur");
+            // Affichage des informations du combat
+            for (Personnage p : tour) {
+                System.out.println(p.toString());
+            }
+            System.out.println("# Main du joueur #");
+
+            joueur.afficherMain();
+            Carte carte = joueur.jouerCarte(joueur);
+            if (carte==null){
+                fintour=true;
+            }else{
+            carte.effet(tour);
+            checkIfDead();
+            }
         }
-        else if (e.getAction() == Action.DEFENSE) {
-            System.out.println("Ennemi " + e.getVersion() + " prévoit de gagner "
-            + e.getBouclier() + " de bouclier");
-        }
-        else if (e.getAction() == Action.BONUS) {
-            System.out.println("Ennemi " + e.getVersion() + " prévoit d'infliger "
-            + (e.getDegats() + Ennemi.getBonusDegats()) + " dégâts au joueur");
-        }
-    }
-}
-    
-    boolean fintour = false;
-    while (fintour==false && !termine){
-        Carte carte = joueur.jouerCarte(joueur);
-        if (carte==null){
-            fintour=true;
-        }else{
-        carte.effet(tour);
-        checkIfDead();
-    
-        }
-    }
-    joueur.defausserMain();
-    joueur.remiseAZeroAffaibli();
+        joueur.defausserMain();
+        joueur.remiseAZeroAffaibli();
 }
 
 /**

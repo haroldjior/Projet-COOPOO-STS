@@ -8,7 +8,7 @@ public class Ennemi extends Personnage {
     protected List <Action> actions = new ArrayList<>();
     protected int degats;
     private Action actionCourante;
-    private static int COMMON_COUNTER = 0; 
+    private static int COMMON_COUNTER = 1; 
     private int version;
     private int indexAction = 0;
     private static final int BONUS_DEGATS = 2;
@@ -50,6 +50,10 @@ public class Ennemi extends Personnage {
         return BONUS_DEGATS;
     }
 
+    public static int getBouclierDefense(){
+        return BOUCLIER_DEFENSE;
+    }
+
     public void setDegats (int d){
         this.degats = d;
     
@@ -84,7 +88,7 @@ public Action prochaineAction() {
                 break;
 
             case BONUS:
-                cible.recoitDegats(this.degats + BONUS_DEGATS);
+                setForce(getForce() + BONUS_DEGATS);
                 break;
 
             case MALUS:
@@ -92,5 +96,38 @@ public Action prochaineAction() {
                 break;
         }
     
+    }
+
+
+    // Ilan
+    @Override
+    public String toString(){
+        String string = 
+            "# Ennemi " + getVersion() + " #\n"
+            + getPv() + "/" + getPvMax() + " PV\n"
+            + "Bouclier : " + getBouclier() + "\n";
+        if (getAction() == Action.ATTAQUE){
+            string = string 
+                + "Prochaine action : inflige " + getDegats() + " dégâts au joueur\n";    
+        }
+        else if (getAction() == Action.DEFENSE) {
+            string = string
+                + "Prochaine action : gagne " + getBouclierDefense() + " de bouclier\n";
+        }
+        else if (getAction() == Action.BONUS){
+            string = string
+                + "Prochaine action : gagne " + getBonusDegats() + " de force\n";
+        }
+        else if (getAction() == Action.MALUS) {
+            string = string
+                + "Prochaine action : applique affaibli au joueur\n";
+        }
+        string = string
+                + "Force : " + getForce()
+                + "Dexterité " + getDexterite() + "\n"
+                + "Vulnérable : " + getVulnerable() + "\n"
+                + "Affaiblit : " + getAffaibli() + "\n";
+
+        return string;
     }
 }

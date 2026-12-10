@@ -89,8 +89,8 @@ public class Personnage{
         this.pv = Math.max(0, this.pv - degatsSubis);
     } else {
         this.bouclier = this.bouclier-p_degats;
-        System.out.println("bloqué");
-        System.out.print("bouclier restant : "+this.bouclier);
+        System.out.println("Bloqué");
+        System.out.println("Bouclier restant : "+this.bouclier);
     }
 }
 

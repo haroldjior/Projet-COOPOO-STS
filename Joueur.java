@@ -161,6 +161,12 @@ public class Joueur extends Personnage {
         main.clear();
     }
 
+    public void afficherMain(){
+        for (Carte carte : main) {
+            System.out.println((main.indexOf(carte) + 1) + " -\n" + carte.toString());
+        }
+    }
+
     /**
      * affiche toute la main du joueur et lui demande de choisir une carte à jouer ou de finir son tour
      * vérifie que le joueur possède assez d'énergie pour jouer la carte
@@ -171,9 +177,7 @@ public class Joueur extends Personnage {
      */
     public Carte jouerCarte(Joueur joueur) {
         List<Carte> main = joueur.getMain();
-        for (int i = 0; i < main.size(); i++) {
-            System.out.println((i + 1) + " -\n " + main.get(i).toString());
-        }
+        
         System.out.println("Choisissez une carte à jouer, ou entrez 0 pour passer votre tour :");
         while (true) {
             int choix = scanner.nextInt();
@@ -191,6 +195,19 @@ public class Joueur extends Personnage {
                 return carte;
             }
         }
+    }
+
+    @Override
+    public String toString(){
+        return
+            "# Joueur #\n"
+            + getPv() + "/" + getPvMax() + " PV\n"
+            + "Bouclier : " + getBouclier() + "\n"
+            + "Energie : " + getEnergie() + "/" + getEnergieMax() + "\n"
+            + "Force : " + getForce() + "\n"
+            + "Dexterité " + getDexterite() + "\n"
+            + "Vulnérable : " + getVulnerable() + "\n"
+            + "Affaiblit : " + getAffaibli() + "\n";
     }
 }
 
