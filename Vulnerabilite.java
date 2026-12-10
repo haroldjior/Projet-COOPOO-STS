@@ -66,18 +66,18 @@ public class Vulnerabilite extends Carte {
 
     @Override
     public String toString(){
-        if (this.amelioree = false){
-            return("========================\n"
+        if (this.amelioree == false){
+            return "========================\n"
             + "(0) VULNERABILITÉ\n"
-            + "Appliquez Vulnérable à un ennemi"
-            + "\n========================");
+            + "Appliquez Vulnérable à un ennemi\n"
+            + "========================";
         }
         else{
             return "========================\n"
             + "(0) VULNERABILITÉ\n"
             + "Appliquez Vulnérable à un ennemi\n"
             + "Gagnez "+ this.bouclier + " de bouclier\n"
-            + "\n========================";
+            + "========================";
         }
     }
 }
