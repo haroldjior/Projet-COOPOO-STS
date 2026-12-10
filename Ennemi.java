@@ -92,7 +92,7 @@ public Action prochaineAction() {
                 break;
 
             case MALUS:
-                cible.setVulnerable(true);                         
+                cible.setAffaibli(true);
                 break;
         }
     
@@ -123,7 +123,7 @@ public Action prochaineAction() {
                 + "Prochaine action : applique affaibli au joueur\n";
         }
         string = string
-                + "Force : " + getForce()
+                + "Force : " + getForce() + "\n"
                 + "Dexterité " + getDexterite() + "\n"
                 + "Vulnérable : " + getVulnerable() + "\n"
                 + "Affaiblit : " + getAffaibli() + "\n";

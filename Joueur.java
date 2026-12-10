@@ -168,7 +168,7 @@ public class Joueur extends Personnage {
     }
 
     /**
-     * affiche toute la main du joueur et lui demande de choisir une carte à jouer ou de finir son tour
+     * demande au joueur de choisir une carte à jouer ou de finir son tour
      * vérifie que le joueur possède assez d'énergie pour jouer la carte
      * soustrait l'énergie si la carte est jouée
      * défausse la carte jouée
