@@ -46,6 +46,10 @@ public class Ennemi extends Personnage {
         return degats;
     }
 
+    public static int getBonusDegats(){
+        return BONUS_DEGATS;
+    }
+
     public void setDegats (int d){
         this.degats = d;
     
@@ -80,7 +84,7 @@ public Action prochaineAction() {
                 break;
 
             case BONUS:
-                cible.recoitDegats(this.degats + BONUS_DEGATS);   
+                cible.recoitDegats(this.degats + BONUS_DEGATS);
                 break;
 
             case MALUS:

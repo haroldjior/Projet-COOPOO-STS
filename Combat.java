@@ -247,8 +247,18 @@ public void tourJoueur(Joueur joueur){
     for (Personnage p : tour) {
     if (p instanceof Ennemi) {
         Ennemi e = (Ennemi) p;
-        System.out.println("Ennemi " + e.getVersion() + " prévoit : " + e.getAction()
-            + " (PV : " + e.getPv() + ")");
+        if (e.getAction() == Action.ATTAQUE){
+            System.out.println("Ennemi " + e.getVersion() + " prévoit d'infliger "
+            + e.getDegats() + " dégâts au joueur");
+        }
+        else if (e.getAction() == Action.DEFENSE) {
+            System.out.println("Ennemi " + e.getVersion() + " prévoit de gagner "
+            + e.getBouclier() + " de bouclier");
+        }
+        else if (e.getAction() == Action.BONUS) {
+            System.out.println("Ennemi " + e.getVersion() + " prévoit d'infliger "
+            + (e.getDegats() + Ennemi.getBonusDegats()) + " dégâts au joueur");
+        }
     }
 }
     
