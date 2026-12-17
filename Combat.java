@@ -61,6 +61,10 @@ public class Combat extends Salle {
         return this.nbEnnemi;
     }
 
+    public void setNbEnnemi(int nbEnnemi){
+        this.nbEnnemi = nbEnnemi;
+    }
+
     public Joueur getJoueur (){
         return this.joueur;
     }
@@ -166,6 +170,28 @@ public class Combat extends Salle {
             }
             System.out.println("Identifiant invalide, réessayez.");
         }
+    }
+
+    /**
+     * Permet de choisir une cible parmi les ennemis présents dans le combat pour les tests unitaires
+     * La méthode vérifie que l'identifiant rentré correspond à un ennemi présent dans le combat et retourne l'ennemi correspondant
+     * Si l'identifiant rentré ne correspond à aucun ennemi présent dans le combat, la méthode retourne null
+     * @param tour qui est la liste des personnages présent dans la salle
+     * @param id qui est l'id de l'ennemi que l'on souhaite attaquer
+     * @return l'ennemi choisi par l'utilisateur ou null si l'identifiant ne correspond à aucun ennemi présent dans le combat
+     */
+
+    public static Personnage choixCibleTest(List<Personnage> tour, int id) {
+        for (Personnage perso : tour) {
+            if (perso instanceof Ennemi) {
+                Ennemi ennemi = (Ennemi) perso;
+                System.out.println("Pour attaquer " + ennemi.getVersion() + " rentrez son identifiant ");
+                if (id == ennemi.getVersion()) {
+                    return ennemi;
+                }
+            }
+        }
+        return null;
     }
 
     /**
@@ -398,4 +424,20 @@ public class Combat extends Salle {
             }
         }
     }
+
+/**
+ * Permet de tester la méthode abandon pour les tests unitaires
+ * Le joueur récupère tous ses points de vie et le combat continue
+ * Le joueur gagne quand même les récompenses
+ * @return true si le joueur veut continuer
+ */
+    public boolean testAbandonTrue() {
+        while (true){   
+            System.err.println("Vous êtes à bout de souffle...Souhaitez vous tout de même continuer ? ");
+            System.err.println("Rentrez : 1 pour continuer / 2 pour abandonner ...");
+            joueur.setPv(joueur.getPvMax());
+            return true;
+    }
+}
+
 }

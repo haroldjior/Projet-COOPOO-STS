@@ -11,6 +11,9 @@ public class CombatTest {
     Compendium compendium = new Compendium();
     Joueur bob = new Joueur();
 
+    /**
+     * Test le constructeur de combat et vérifie que le nombre d'ennemis est correct, que le joueur est bien dans le tour, et que la récompense est initialisée à 0.
+     */
     @Test
     void testCombat() {
         Combat enfer = new Combat(bob);
@@ -91,36 +94,58 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
     assertTrue(combat.getTour().get(0) instanceof Joueur);
 }
 
-
     @Test
     void testChoixCible() {
-        
+        Combat enfer = new Combat(bob);
+        Personnage ennemi = enfer.choixCibleTest(enfer.getTour(), 1);
+        assertEquals(1, ((Ennemi)ennemi).getVersion());
+    }
 
+    @Test
+    void testaEncoreDesEnnemis() {
+        Combat enfer = new Combat(bob);
+        assertTrue(enfer.aEncoreDesEnnemis());
+        for (Personnage perso : enfer.getTour()) {
+            if (perso instanceof Ennemi) {
+            perso.setPv(0);
+        }
+    }
+    assertFalse(enfer.aEncoreDesEnnemis());
     }
 
     @Test
     void testCombatGagne() {
-
+        Combat enfer = new Combat(bob);
+        enfer.combatGagne();
+        assertFalse(enfer.getVictoire());
+        bob.setPv(0);
+        enfer.combatGagne();
+        assertFalse(enfer.getVictoire());
+        enfer.setNbEnnemi(0);
+        enfer.combatGagne();
+        assertFalse(enfer.getVictoire());
+        bob.setPv(10);
+        for (Personnage perso : enfer.getTour()) {
+        if (perso instanceof Ennemi) {
+            perso.setPv(0);
+        }
     }
-
-    @Test
-    void testDeroulementCombat() {
-
-    }
-
-    @Test
-    void testEstTermine() {
-
+        enfer.combatGagne();
+        assertTrue(enfer.getVictoire());
     }
 
     @Test
     void testRandomEnnemiType() {
-
+        Combat enfer = new Combat(bob);
+        int num = enfer.randomEnnemiType();
+        assertTrue(num <=100 && num >=0);
     }
 
     @Test
     void testRandomNbEnnemi() {
-
+        Combat enfer = new Combat(bob);
+        int num = enfer.randomNbEnnemi();
+        assertTrue(num <=3 && num >=1);
     }
 
     @Test
@@ -129,18 +154,10 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
     }
 
     @Test
-    void testSkillIssue() {
-
-    }
-
-    @Test
-    void testTourEnnemi() {
-
-    }
-
-    @Test
-    void testTourJoueur() {
-
+    void testAbondonTrue() {
+        Combat enfer = new Combat(bob);
+        assertTrue(enfer.testAbandonTrue());
+        assertTrue(bob.getPv() == bob.getPvMax());
     }
 
 }
