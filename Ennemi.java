@@ -25,6 +25,17 @@ public class Ennemi extends Personnage {
         COMMON_COUNTER = COMMON_COUNTER +1;
     }
 
+        //version du constructeur pour les tests avec une liste d'actions dans un ordre connu
+       public Ennemi(int p_pvMax, int p_degats, List<Action> actions) {
+        super(p_pvMax);
+        this.degats = p_degats;
+        this.indexAction = 0;
+        this.actions = actions;
+        this.actionCourante = this.actions.get(0);
+        this.version = COMMON_COUNTER ;
+        COMMON_COUNTER = COMMON_COUNTER +1;
+    }
+
     public List<Action> creationListeAction(List<Action> listeActions){
         listeActions.add(Action.ATTAQUE);
         listeActions.add(Action.DEFENSE);
@@ -33,6 +44,18 @@ public class Ennemi extends Personnage {
         Collections.shuffle(listeActions);
         return listeActions;
     }
+
+    //créé une liste sans mélange pour pouvoir faire les test en sachant quelle action est la prochaine
+    public List<Action> setListeActionPourTests(List<Action> listeActions){
+        listeActions.clear();
+        listeActions.add(Action.ATTAQUE);
+        listeActions.add(Action.DEFENSE);
+        listeActions.add(Action.BONUS);
+        listeActions.add(Action.MALUS);
+        this.indexAction = 0;
+        this.actionCourante = listeActions.get(0);
+        return listeActions;
+}
 
     public Action getAction(){
         actionCourante = actions.get(indexAction);
