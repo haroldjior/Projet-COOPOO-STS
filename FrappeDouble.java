@@ -58,7 +58,8 @@ public class FrappeDouble extends Carte {
     @Override
     public String toString(){
         return "========================\n"
-            + "(1) FRAPPE DOUBLE\n"
+            + "FRAPPE DOUBLE\n"
+            + "Coûte 1 d'énergie\n"
             + "Ingligez" + this.degats + " degats 2 fois\n"
             + "========================";
     }

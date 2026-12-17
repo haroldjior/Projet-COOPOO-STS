@@ -59,7 +59,8 @@ public class Percee extends Carte {
     @Override
     public String toString(){
         return "========================\n"
-        + "(1) PERCEE\n"
+        + "PERCEE\n"
+        + "Coûte 1 d'énergie\n"
         + "Perdez 1 PV\n"
         + "Infligez" + this.degats + "degats a TOUS les ennemis\n"
         + "========================";

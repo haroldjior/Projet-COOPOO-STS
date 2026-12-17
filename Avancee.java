@@ -69,7 +69,8 @@ public class Avancee extends Carte{
     @Override 
     public String toString(){
         return "========================\n"
-            + "(2) AVANCEE\n"
+            +"AVANCEE\n"
+            + "Coûte 2 d'énergie\n"
             + "Infligez "+ this.degats+" degats\n"
             + "Gagnez "+this.bouclier+ " de bouclier\n"
             + "========================";

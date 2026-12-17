@@ -41,6 +41,8 @@ public class Boutique extends Salle {
         
         int saisie = 0;
         while (saisie != 4) {
+            System.out.println("palier " + Salle.palier + "!\n");
+            System.out.println("étage " + Salle.etage + "!\n");
             System.out.println("=== Boutique ===\nPrix de l'action : 50 pièces\nPièces restantes : " + joueur.getArgent());
             System.out.println();
             if (acheter == false) {

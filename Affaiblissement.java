@@ -77,13 +77,15 @@ public class Affaiblissement extends Carte{
     public String toString(){
         if (this.amelioree = false){
             return "========================\n"
-            + "(0) AFFAIBLISSEMENT\n"
+            + "AFFAIBLISSEMENT\n"
+            + "Coûte 0 d'énergie\n" 
             + "Appliquez Affaiblit\n"
             + "========================";
         }
         else{
             return "========================\n"
-            + "(0) AFFAIBLISSEMENT\n"
+            + "AFFAIBLISSEMENT\n"
+            + "Coûte 0 d'énergie\n"
             + "Appliquez Affaiblit\n" 
             + "Infligez " + this.degats + "degats\n"
             + "========================";

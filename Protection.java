@@ -50,7 +50,8 @@ public class Protection extends Carte {
     @Override
     public String toString(){
         return("========================\n"
-        + "(0) PROTECTION\n"
+        + "PROTECTION\n"
+        + "Coûte 0 d'énergie\n"
         + "Gagnez " + this.bouclier + " de bouclier\n"
         +"========================");
     }

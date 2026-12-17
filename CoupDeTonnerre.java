@@ -54,7 +54,8 @@ public class CoupDeTonnerre extends Carte {
     @Override
     public String toString(){
         return "========================\n"
-        + "(1) COUP DE TONNERRE\n"
+        + "COUP DE TONNERRE\n"
+        + "Coûte 1 d'énergie\n"
         + "Infligez" + this.degats + " degats\n"
         + "Appliquez Vulnerable à TOUS les ennemis\n"
         + "========================";

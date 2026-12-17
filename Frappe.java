@@ -61,7 +61,8 @@ public class Frappe extends Carte{
     @Override
     public String toString(){
         return "========================\n"
-         + "(1) FRAPPE\n"
+         + "FRAPPE\n"
+         + "Coûte 1 d'énergie\n"
          + "Inflige " + this.degats + " degats\n"
          + "========================";
     }
