@@ -7,8 +7,6 @@
  * @author Thomas MAYORAL
  */
 
-// Thomas
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -66,7 +64,9 @@ public class Joueur extends Personnage {
     }
 
     public void setPioche (List <Carte> pioche){
-        this.pioche = pioche;
+        for (Carte carte : pioche) {
+            this.pioche.add(carte);
+        }
     }
 
     public List<Carte> getDeck() {
@@ -165,6 +165,14 @@ public class Joueur extends Personnage {
         for (Carte carte : main) {
             System.out.println((main.indexOf(carte) + 1) + " -\n" + carte.toString());
         }
+    }
+
+    public void viderPioche(){
+        pioche.clear();
+    }
+
+    public void viderDefausse(){
+        defausse.clear();
     }
 
     /**

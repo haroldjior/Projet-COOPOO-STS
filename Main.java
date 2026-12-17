@@ -27,9 +27,9 @@ public class Main {
         combat.deroulementCombat();
 
         // boucle de jeu
-        while (Salle.palier != 3 && Salle.etage != 10) {
+        while (Salle.palier < 3) {
             Salle salle = new Salle(); 
-            salle.choixSalle(joueur);
+            salle = salle.choixSalle(joueur);
             if (salle instanceof Combat) {
                 ((Combat)salle).deroulementCombat();
             }

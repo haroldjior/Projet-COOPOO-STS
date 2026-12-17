@@ -1,5 +1,9 @@
 //Acélie et Thomas et Ilan
 
+/**
+ * 
+ */
+
 import java.util.List;
 import java.util.Random;
 import java.util.ArrayList;
@@ -87,7 +91,7 @@ public class Boutique extends Salle {
                 case 4:
                     break;
                 default:
-                    System.out.println("Saisie invalide");
+                    System.out.println("Saisie invalide\n");
             }
         }
     }
@@ -103,16 +107,16 @@ public class Boutique extends Salle {
                 System.out.println("Vous avez acheté la carte: \n" + selection.toString());
                 this.acheter = true;
             } else {
-                System.out.println("Vous n'avez pas assez de pièces pour acheter cette carte.");
+                System.out.println("Vous n'avez pas assez de pièces pour acheter cette carte.\n");
             }
         } else {
-            System.out.println("Aucune carte sélectionnée.");
+            System.out.println("Aucune carte sélectionnée.\n");
         }
     }   
 
     public void retirerCarte(Joueur joueur) { // joueur choisi une carte de son deck a retirer et sousrat le prix de la carte a son nombre de piece
         if (joueur.getArgent() < PRIX_CARTE){
-            System.out.println("Pas assez de pièces");
+            System.out.println("Pas assez de pièces\n");
             return;
        }
 
@@ -128,9 +132,9 @@ public class Boutique extends Salle {
             carteAAmeliorer.amelioration();
             joueur.setArgent(joueur.getArgent() - PRIX_CARTE);
             this.ameliorer = true;
-            System.out.println("La carte à été améliorée : " + carteAAmeliorer.toString());
+            System.out.println("La carte à été améliorée :\n" + carteAAmeliorer.toString());
         } else {
-            System.out.println("Pas assez de pièces");
+            System.out.println("Pas assez de pièces\n");
             
         }
     }

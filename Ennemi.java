@@ -1,4 +1,4 @@
-// Acélie, Marc et Bélinda
+// Acélie, Marc, Bélinda et Ilan
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Collections;
@@ -8,7 +8,7 @@ public class Ennemi extends Personnage {
     protected List <Action> actions = new ArrayList<>();
     protected int degats;
     private Action actionCourante;
-    private static int COMMON_COUNTER = 1; 
+    public static int COMMON_COUNTER = 1; 
     private int version;
     private int indexAction = 0;
     private static final int BONUS_DEGATS = 2;
@@ -25,8 +25,6 @@ public class Ennemi extends Personnage {
         COMMON_COUNTER = COMMON_COUNTER +1;
     }
 
-    // ----------------------------------------------------
-    // Ilan
     public List<Action> creationListeAction(List<Action> listeActions){
         listeActions.add(Action.ATTAQUE);
         listeActions.add(Action.DEFENSE);
@@ -35,7 +33,6 @@ public class Ennemi extends Personnage {
         Collections.shuffle(listeActions);
         return listeActions;
     }
-    // ----------------------------------------------------
 
     public Action getAction(){
         actionCourante = actions.get(indexAction);
@@ -59,23 +56,21 @@ public class Ennemi extends Personnage {
     
     }
 
-public Action getProchaineAction() {
 
-    int indexTmp = (indexAction+1) % actions.size();
-    return actions.get(indexTmp);
+    public Action getProchaineAction() {
+        int indexTmp = (indexAction+1) % actions.size();
+        return actions.get(indexTmp);
+        }
+
+    public int getVersion(){
+        return this.version;
     }
 
-public int getVersion(){
-    return this.version;
-}
-
-public Action prochaineAction() {
-    indexAction = (indexAction + 1) % actions.size();
-    actionCourante = actions.get(indexAction);
-    return actionCourante;
-}
-
-
+    public Action prochaineAction() {
+        indexAction = (indexAction + 1) % actions.size();
+        actionCourante = actions.get(indexAction);
+        return actionCourante;
+    }
 
     public void attaquer(Personnage cible) {
         switch (actionCourante) {
@@ -98,8 +93,6 @@ public Action prochaineAction() {
     
     }
 
-
-    // Ilan
     @Override
     public String toString(){
         String string = 

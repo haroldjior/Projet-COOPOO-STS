@@ -34,6 +34,7 @@ public class Combat extends Salle {
         this.joueur = joueur;
         this.tour = new ArrayList<>();
         this.tour.add(joueur);
+        Ennemi.COMMON_COUNTER = 1;
         if (etage == 10 ) {
             ajoutEnnemiBoss();
             setRecompense(100);
@@ -49,8 +50,8 @@ public class Combat extends Salle {
         }else{
             this.nbEnnemi=randomNbEnnemi();
             ajoutEnnemiSimple();
-         }
         }
+    }
 
     public List<Personnage> getTour(){
         return this.tour;
@@ -176,6 +177,8 @@ public class Combat extends Salle {
      */
     public void deroulementCombat() {
         int numTour = 0;
+        joueur.viderDefausse();
+        joueur.viderPioche();
         joueur.setPioche(joueur.getDeck());
         while (!termine) {
             numTour++;
@@ -361,15 +364,12 @@ public class Combat extends Salle {
                 int index = random.nextInt(Compendium.getCartes().size());
                 listeCartes.add(Compendium.getCartes().get(index));
             }
-            for (int i = 0; i < 3; i++) {
-                System.out.println("Carte " + (i + 1) + ": " + listeCartes.get(i).toString());
-            }
 
-            Carte selection = carteChoisie.choixCarte(listeCartes, "choisir");
+            Carte selection = carteChoisie.choixCarte(listeCartes, "ajouter à votre deck : ");
 
             if (selection != null) {
                 joueur.ajouterCarteDeck(selection);
-                System.out.println("Vous avez choisi la carte: " + selection.toString());
+                System.out.println("Vous avez choisi la carte:\n " + selection.toString());
             } else {
                 System.out.println("Aucune carte sélectionnée.");
             }

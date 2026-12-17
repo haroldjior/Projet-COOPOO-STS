@@ -8,13 +8,11 @@
 import java.util.Scanner;
 
 public class Salle {
-    protected static int palier;
-    protected static int etage;
+    protected static int palier = 0;
+    protected static int etage = 0;
     private Scanner scanner = new Scanner(System.in);
 
     public Salle(){
-        palier = 0;
-        etage = 0;
     }
 
     public int getPalier(){
@@ -62,16 +60,16 @@ public class Salle {
                     
                     switch (choix) {
                         case 1:
-                            Salle combat = new Combat(joueur);
                             setEtage(Salle.etage + 1);
+                            Salle combat = new Combat(joueur);
                             return combat;
                         case 2:
-                            Salle boutique = new Boutique();
                             setEtage(Salle.etage + 1);
+                            Salle boutique = new Boutique();
                             return boutique;
                         case 3:
-                            Salle repos = new Repos();
                             setEtage(Salle.etage + 1);
+                            Salle repos = new Repos();
                             return repos;
                         default:
                             return null;

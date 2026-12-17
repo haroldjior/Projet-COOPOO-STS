@@ -74,12 +74,12 @@ public class Carte {
 
         while (true){
             for (Carte carte : listeCarte) {
-                System.out.println(Integer.toString(listeCarte.indexOf(carte) + 1) + " : " + carte.toString());
+                System.out.println(Integer.toString(listeCarte.indexOf(carte) + 1) + " :\n " + carte.toString());
                 System.out.println();
             }
             System.out.println("Selectionnez une carte a " + action + " :");
             int saisie = scanner.nextInt();
-            if (saisie - 1 <= listeCarte.size()){
+            if (saisie <= listeCarte.size()){
                 return(listeCarte.get(saisie - 1));
             }
             System.out.println("Aucune carte ne correspond à ce numero");
