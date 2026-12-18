@@ -199,11 +199,11 @@ public class Ennemi extends Personnage {
             + "Bouclier : " + getBouclier() + "\n";
         if (getAction() == Action.ATTAQUE){
             string = string 
-                + "Prochaine action : inflige " + getDegats() + " dégâts au joueur\n";    
+                + "Prochaine action : inflige " + (getDegats() + getForce()) + " dégâts au joueur\n";    
         }
         else if (getAction() == Action.DEFENSE) {
             string = string
-                + "Prochaine action : gagne " + getBouclierDefense() + " de bouclier\n";
+                + "Prochaine action : gagne " + (getBouclierDefense() + getDexterite()) + " de bouclier\n";
         }
         else if (getAction() == Action.BONUS){
             string = string
