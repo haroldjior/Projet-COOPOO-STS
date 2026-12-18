@@ -28,8 +28,9 @@ public class FrappeDouble extends Carte {
     /**
      * Version spécialisée de {@link Carte#effet(List)}
      * Le joueur choisit une cible
-     * Récupèr le joueur dans la liste puis inflige les dégâts à l'ennemi 
+     * Récupère le joueur dans la liste puis inflige les dégâts 2 fois à l'ennemi 
      * en prenant en compte la force du joueur
+     * (chaque coup est réduit de 25 % si le joueur est affaibli)
      * @see Carte#effet(List)
      */
     @Override
@@ -42,24 +43,38 @@ public class FrappeDouble extends Carte {
                 break;
             }
         }
-        ennemi.recoitDegats(this.degats + joueur.getForce());
-        ennemi.recoitDegats(this.degats + joueur.getForce());
 
-        System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + "dégâts 2 fois à l'ennemi " + ((Ennemi)ennemi).getVersion());
+        int degatsParCoup = this.degats + joueur.getForce();
+        if (joueur.getAffaibli()){
+            degatsParCoup = (int) Math.round(degatsParCoup * 0.75);
+        }
+
+        ennemi.recoitDegats(degatsParCoup);
+        ennemi.recoitDegats(degatsParCoup);
+
+        System.out.println("Vous avez infligé " + degatsParCoup + " dégâts 2 fois à l'ennemi "
+            + ((Ennemi) ennemi).getVersion() + ".");
     }
 
     public void effet(Personnage ennemi, Personnage joueur){
-        ennemi.recoitDegats(this.degats + joueur.getForce());
-        ennemi.recoitDegats(this.degats + joueur.getForce());
+        int degatsParCoup = this.degats + joueur.getForce();
+        if (joueur.getAffaibli()){
+            degatsParCoup = (int) Math.round(degatsParCoup * 0.75);
+        }
 
-        System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + "dégâts 2 fois à l'ennemi " + ((Ennemi)ennemi).getVersion());
+        ennemi.recoitDegats(degatsParCoup);
+        ennemi.recoitDegats(degatsParCoup);
+
+        System.out.println("Vous avez infligé " + degatsParCoup + " dégâts 2 fois à l'ennemi "
+            + ((Ennemi) ennemi).getVersion() + ".");
     }
 
     @Override
     public String toString(){
         return "========================\n"
-            + "(1) FRAPPE DOUBLE\n"
-            + "Ingligez" + this.degats + " degats 2 fois\n"
+            + "FRAPPE DOUBLE\n"
+            + "Coûte 1 d'énergie\n"
+            + "Infligez " + this.degats + " degats 2 fois\n"
             + "========================";
     }
 }

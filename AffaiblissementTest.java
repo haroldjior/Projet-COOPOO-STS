@@ -9,17 +9,14 @@ import org.junit.jupiter.api.Test;
 
 public class AffaiblissementTest{
     Affaiblissement affaiblissement = new Affaiblissement();
-    Joueur joueur = new Joueur();
-    Ennemi ennemi = new Ennemi(50, 10);
-
 
     @Test
     void testAmelioration(){
-        //sans amélioration
+        // sans amélioration
         assertEquals(0, affaiblissement.getDegats());
         assertFalse(affaiblissement.amelioree);
 
-        //avec amélioration
+        // avec amélioration
         affaiblissement.amelioration();
         assertEquals(3, affaiblissement.getDegats());
         assertTrue(affaiblissement.amelioree);
@@ -29,19 +26,45 @@ public class AffaiblissementTest{
     void testEffet(){
         affaiblissement = new Affaiblissement();
         Joueur joueur = new Joueur();
-        Ennemi ennemi = new Ennemi(50,10);
+        Ennemi ennemi = new Ennemi(50, 10);
         List<Personnage> personnages = new ArrayList<>();
-        personnages.add(joueur); //ajout en position 0
-        personnages.add(ennemi); //ajout en position 1
-        affaiblissement.effet(personnages,1); //simulation de ciblage de l'ennemi
+        personnages.add(joueur); // position 0
+        personnages.add(ennemi); // position 1
+
+        // Version de base : applique Affaiblit sans dégâts
+        affaiblissement.effet(personnages, 1);
         assertEquals(50, ennemi.getPv());
         assertTrue(ennemi.getAffaibli());
-        affaiblissement.amelioration(); //test avec la version améliorée qui inflige des dégâts
-        joueur.setForce(3); //test avec un ennemi avec 3 de force
-        affaiblissement.effet(personnages,1);
-        assertEquals(44, ennemi.getPv());
 
+        // Version améliorée sans force : 3 dégâts
+        affaiblissement.amelioration();
+        affaiblissement.effet(personnages, 1);
+        assertEquals(47, ennemi.getPv()); // 50 - 3
+
+        // Version améliorée avec 3 de force : 3 + 3 = 6 dégâts
+        joueur.setForce(3);
+        affaiblissement.effet(personnages, 1);
+        assertEquals(41, ennemi.getPv()); // 47 - 6
     }
 
+    @Test
+    void testEffetJoueurAffaibli(){
+        affaiblissement = new Affaiblissement();
+        affaiblissement.amelioration();
+        Joueur joueur = new Joueur();
+        Ennemi ennemi = new Ennemi(50, 10);
+        List<Personnage> personnages = new ArrayList<>();
+        personnages.add(joueur);
+        personnages.add(ennemi);
+        joueur.setAffaibli(true);
 
+        // Joueur affaibli sans force : 3 * 0,75 = 2,25 arrondi à 2
+        affaiblissement.effet(personnages, 1);
+        assertEquals(48, ennemi.getPv()); // 50 - 2
+
+        // Joueur affaibli avec 2 de force : (3 + 2) * 0,75 = 3,75 arrondi à 4
+        joueur.setForce(2);
+        affaiblissement.effet(personnages, 1);
+        assertEquals(44, ennemi.getPv()); // 48 - 4
+    }
 }

@@ -50,7 +50,8 @@ public class Blindage extends Carte {
     @Override
     public String toString(){
         return "========================\n"
-        + "(2) BLINDAGE\n"
+        +"BLINDAGE\n"
+        + "Coûte 2 d'énergie\n"
         + "Gagnez "+ this.dexterite +" de dexterite\n"
         + "========================";
     }

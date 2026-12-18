@@ -153,7 +153,7 @@ public class Combat extends Salle {
             for (Personnage perso : tour) {
                 if (perso instanceof Ennemi) {
                     Ennemi ennemi = (Ennemi) perso;
-                    System.out.println("Pour attaquer " + ennemi.getVersion() + " rentrez son identifiant ");
+                    System.out.println("Pour attaquer l'ennemi  " + ennemi.getVersion() + " rentrez : " + ennemi.getVersion());
                 }
             }
 
@@ -202,12 +202,17 @@ public class Combat extends Salle {
      * A la fin du combat, le joueur récupère les récompenses
      */
     public void deroulementCombat() {
+        
+        System.out.println("----------LE COMBAT COMMENCE----------  !\n");
         int numTour = 0;
         joueur.viderDefausse();
         joueur.viderPioche();
         joueur.setPioche(joueur.getDeck());
+        
         while (!termine) {
             numTour++;
+            System.out.println("palier " + Salle.palier + "!\n");
+            System.out.println("étage " + Salle.etage + "!\n");
             System.out.println("### TOUR " + numTour + " ###\n");
             for (Personnage perso : new ArrayList<>(this.tour)) {
                 if (termine) break;
@@ -219,6 +224,7 @@ public class Combat extends Salle {
                 }
             }
         }
+        System.out.println("----------LE COMBAT EST TERMINE !!!!!----------  !\n");
         combatGagne();
         recompense();
     }

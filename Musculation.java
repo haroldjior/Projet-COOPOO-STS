@@ -56,7 +56,8 @@ public class Musculation extends Carte {
     @Override
     public String toString(){
         return "========================\n"
-        + "(2) MUSCULATION\n"
+        + "MUSCULATION\n"
+        + "Coûte 2 d'énergie\n"
         + "Gagnez" + this.force + " de force" 
         + "\n========================";
     }

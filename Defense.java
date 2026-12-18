@@ -49,7 +49,8 @@ public class Defense extends Carte {
     @Override
     public String toString(){
         return "========================\n"
-        + "(1) DEFENSE\n"
+        + "DEFENSE\n"
+        + "Coûte 1 d'énergie\n"
         + "Gagnez " + this.bouclier + " de bouclier"
         + "\n========================";
     }

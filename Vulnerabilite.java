@@ -68,13 +68,15 @@ public class Vulnerabilite extends Carte {
     public String toString(){
         if (this.amelioree == false){
             return "========================\n"
-            + "(0) VULNERABILITÉ\n"
+            + "VULNERABILITÉ\n"
+            + "Coûte 0 d'énergie\n"
             + "Appliquez Vulnérable à un ennemi\n"
             + "========================";
         }
         else{
             return "========================\n"
-            + "(0) VULNERABILITÉ\n"
+            + "VULNERABILITÉ\n"
+            + "Coûte 0 d'énergie\n"
             + "Appliquez Vulnérable à un ennemi\n"
             + "Gagnez "+ this.bouclier + " de bouclier\n"
             + "========================";

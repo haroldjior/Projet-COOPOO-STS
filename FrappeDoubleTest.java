@@ -45,4 +45,23 @@ public class FrappeDoubleTest {
         ((FrappeDouble)frappeDouble2).effet(ennemi, joueur2); // degats = (9 + 2) x 2 = 22
         assertEquals(32, ennemi.getPv()); // pv = 54 - 22 = 32 
     }
+
+        @Test
+    void testEffetJoueurAffaibli() {
+        joueur.setAffaibli(true);
+
+        // Affaibli sans force : 6 * 0,75 = 4,5 arrondi à 5 par coup, x 2
+        ((FrappeDouble)frappeDouble).effet(ennemi, joueur);
+        assertEquals(90, ennemi.getPv()); // 100 - 10
+
+        // Affaibli avec 2 de force : (6 + 2) * 0,75 = 6 par coup, x 2
+        joueur.setForce(2);
+        ((FrappeDouble)frappeDouble).effet(ennemi, joueur);
+        assertEquals(78, ennemi.getPv()); // 90 - 12
+
+        // Version améliorée, affaibli avec 2 de force : (9 + 2) * 0,75 = 8,25 arrondi à 8 par coup, x 2
+        ((FrappeDouble)frappeDouble).amelioration();
+        ((FrappeDouble)frappeDouble).effet(ennemi, joueur);
+        assertEquals(62, ennemi.getPv()); // 78 - 16
+    }
 }

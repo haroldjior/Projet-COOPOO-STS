@@ -28,7 +28,8 @@ public class CoupDeTonnerre extends Carte {
     /**
      * Version spécialisée de {@link Carte#effet(List)}
      * Récupère le joueur dans la liste
-     * Inflige les dégâts à tous les ennemis en prenant en compte la force du joueur
+     * Inflige les dégâts à tous les ennemis en prenant en compte la force du joueur,
+     * réduits de 25 % si le joueur est affaibli
      * Puis applique Vulnérable à tous les ennemis
      * @see Carte#effet(List)
      */
@@ -38,24 +39,35 @@ public class CoupDeTonnerre extends Carte {
         for (Personnage personnage : personnages) {
             if (personnage instanceof Joueur) {
                 joueur = personnage;
+                break;
             }
         }
+        if (joueur == null){
+            return;
+        }
+
+        int degatsInfliges = this.degats + joueur.getForce();
+        if (joueur.getAffaibli()){
+            degatsInfliges = (int) Math.round(degatsInfliges * 0.75);
+        }
+
         for (Personnage ennemi : personnages) {
             if (ennemi instanceof Ennemi){
-                ennemi.recoitDegats(this.degats + joueur.getForce());
+                ennemi.recoitDegats(degatsInfliges);
                 ennemi.setVulnerable(true);
-
-                System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + "dégâts à TOUS les ennemis");
-                System.out.println("Vous avez appliqué vulnérable à TOUS les ennemis");
             }
         }
+
+        System.out.println("Vous avez infligé " + degatsInfliges + " dégâts à TOUS les ennemis.");
+        System.out.println("Vous avez appliqué vulnérable à TOUS les ennemis.");
     }
 
     @Override
     public String toString(){
         return "========================\n"
-        + "(1) COUP DE TONNERRE\n"
-        + "Infligez" + this.degats + " degats\n"
+        + "COUP DE TONNERRE\n"
+        + "Coûte 1 d'énergie\n"
+        + "Infligez " + this.degats + " degats\n"
         + "Appliquez Vulnerable à TOUS les ennemis\n"
         + "========================";
     }

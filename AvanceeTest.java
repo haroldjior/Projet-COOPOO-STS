@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 
 public class AvanceeTest {
 
-
     @Test
     void testConstructeur() {
         Avancee avancee = new Avancee();
@@ -51,10 +50,10 @@ public class AvanceeTest {
         Avancee avancee = new Avancee();
         avancee.amelioration();
 
-        Joueur joueur = new Joueur(); // déjà 5 de bouclier et 3 de dextérité
+        Joueur joueur = new Joueur();
         joueur.setBouclier(5);
         joueur.setDexterite(3);
-        Ennemi ennemi = new Ennemi(50,10); // 50 PV
+        Ennemi ennemi = new Ennemi(50,10);
         List<Personnage> personnages = new ArrayList<>();
         personnages.add(joueur);
         personnages.add(ennemi);
@@ -64,10 +63,50 @@ public class AvanceeTest {
     }
 
     @Test
+    void testEffetAvecForce() {
+        Avancee avancee = new Avancee();
+        Joueur joueur = new Joueur();
+        joueur.setForce(2);
+        Ennemi ennemi = new Ennemi(50,10);
+        List<Personnage> personnages = new ArrayList<>();
+        personnages.add(joueur);
+        personnages.add(ennemi);
+        avancee.effet(personnages,1);
+        assertEquals(38, ennemi.getPv()); // 50 - (10 + 2)
+    }
+
+    @Test
+    void testEffetJoueurAffaibli() {
+        Avancee avancee = new Avancee();
+        Joueur joueur = new Joueur();
+        joueur.setAffaibli(true);
+        Ennemi ennemi = new Ennemi(50,10);
+        List<Personnage> personnages = new ArrayList<>();
+        personnages.add(joueur);
+        personnages.add(ennemi);
+
+        // Affaibli sans force : 10 * 0,75 = 7,5 arrondi au supérieur à 8
+        avancee.effet(personnages,1);
+        assertEquals(42, ennemi.getPv()); // 50 - 8
+        assertEquals(10, joueur.getBouclier()); // le bouclier n'est pas réduit
+
+        // Affaibli avec 2 de force : (10 + 2) * 0,75 = 9
+        joueur.setForce(2);
+        avancee.effet(personnages,1);
+        assertEquals(33, ennemi.getPv()); // 42 - 9
+
+        // Version améliorée, affaibli avec 1 de force : (15 + 1) * 0,75 = 12
+        avancee.amelioration();
+        joueur.setForce(1);
+        avancee.effet(personnages,1);
+        assertEquals(21, ennemi.getPv()); // 33 - 12
+    }
+
+    @Test
     void testToString() {
         Avancee avancee = new Avancee();
         String texteBase = avancee.toString();
-        assertTrue(texteBase.contains("Avancee"));
+        assertTrue(texteBase.contains("AVANCEE"));
         assertTrue(texteBase.contains("10"));
 
         avancee.amelioration();

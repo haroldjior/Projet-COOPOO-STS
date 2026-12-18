@@ -30,7 +30,7 @@ public class Percee extends Carte {
      * Récupère le joueur dans la liste
      * Fait perdre 1 PV au joueur (passe a travers le bouclier)
      * Puis inflige les dégâts à TOUS les ennemis en prenant en compte
-     * la force du joueur
+     * la force du joueur, réduits de 25 % si le joueur est affaibli
      * @see Carte#effet(List)
      */
     @Override
@@ -44,24 +44,35 @@ public class Percee extends Carte {
                 break;
             }
         }
+        if (joueur == null){
+            return;
+        }
+
         joueur.setPv(joueur.getPv() - 1); // Fait perdre 1 pv au joueur, ignore le bouclier
-        System.out.println("Vous avez perdu 1 PV");
+        System.out.println("Vous avez perdu 1 PV.");
+
+        // Calcul des dégâts en prenant en compte la force et l'affaiblissement
+        int degatsInfliges = this.degats + joueur.getForce();
+        if (joueur.getAffaibli()){
+            degatsInfliges = (int) Math.round(degatsInfliges * 0.75);
+        }
 
         // Inflige les dégats à tous les ennemis
         for (Personnage ennemi : personnages) {
             if (ennemi instanceof Ennemi){
-                ennemi.recoitDegats(this.degats + joueur.getForce());
-                System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + " dégâts à TOUS les ennemis");
+                ennemi.recoitDegats(degatsInfliges);
             }
         }
+        System.out.println("Vous avez infligé " + degatsInfliges + " dégâts à TOUS les ennemis.");
     }
 
     @Override
     public String toString(){
         return "========================\n"
-        + "(1) PERCEE\n"
+        + "PERCEE\n"
+        + "Coûte 1 d'énergie\n"
         + "Perdez 1 PV\n"
-        + "Infligez" + this.degats + "degats a TOUS les ennemis\n"
+        + "Infligez " + this.degats + " degats a TOUS les ennemis\n"
         + "========================";
     }
 }
