@@ -403,6 +403,25 @@ public class Combat extends Salle {
     }
 
     /**
+     * Permet de donner la récompense au joueur à la fin du combat pour les tests unitaires
+     */
+     public void recompenseTest() {
+        if (this.victoire == true) {
+            List<Carte> listeCartes = new ArrayList<>();
+
+            this.joueur.setArgent(this.joueur.getArgent() + this.recompense);
+
+            for (int i = 0; i < 3; i++) {
+                Random random = new Random();
+                int index = random.nextInt(Compendium.getCartes().size());
+                listeCartes.add(Compendium.getCartes().get(index));
+            }
+
+            joueur.ajouterCarteDeck(listeCartes.get(0));
+        }
+    }
+
+    /**
      * Demande au joueur si il veut abandonner, si oui le combat se termine, si non le joueur récupère tous ses points de vie mais passe le combat
      * Il gagnera quand même les récompenses 
      * @return true si le joueur veut continuer, false si il veut abandonner

@@ -148,9 +148,70 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
         assertTrue(num <=3 && num >=1);
     }
 
-    @Test
-    void testRecompense() {
+        @Test
+    void testRecompenseSansVictoire() {
+        Combat enfer = new Combat(bob);
+        enfer.setRecompense(100);
+        assertFalse(enfer.getVictoire());
 
+        int argentAvant = bob.getArgent();
+        int tailleDeckAvant = bob.getDeck().size();
+
+        enfer.recompense();
+
+        assertEquals(argentAvant, bob.getArgent());
+        assertEquals(tailleDeckAvant, bob.getDeck().size());
+    }
+
+    @Test
+    void testRecompenseJoueurMort() {
+        Combat enfer = new Combat(bob);
+        enfer.setRecompense(100);
+
+        // tous les ennemis sont morts mais le joueur aussi : pas de victoire
+        for (Personnage perso : enfer.getTour()) {
+            if (perso instanceof Ennemi) {
+                perso.setPv(0);
+            }
+        }
+        bob.setPv(0);
+        enfer.combatGagne();
+        assertFalse(enfer.getVictoire());
+
+        int argentAvant = bob.getArgent();
+        int tailleDeckAvant = bob.getDeck().size();
+
+        enfer.recompense();
+
+        assertEquals(argentAvant, bob.getArgent());
+        assertEquals(tailleDeckAvant, bob.getDeck().size());
+    }
+
+        @Test
+    void testRecompenseVictoire() {
+        Combat enfer = new Combat(bob);
+        enfer.setRecompense(100);
+
+        // on tue tous les ennemis pour que le joueur gagne
+        for (Personnage perso : enfer.getTour()) {
+            if (perso instanceof Ennemi) {
+                perso.setPv(0);
+            }
+        }
+        enfer.combatGagne();
+        assertTrue(enfer.getVictoire());
+
+        int argentAvant = bob.getArgent();
+        int tailleDeckAvant = bob.getDeck().size();
+
+        enfer.recompenseTest();
+
+        // le joueur a reçu l'argent et une carte
+        assertEquals(argentAvant + 100, bob.getArgent());
+        assertEquals(tailleDeckAvant + 1, bob.getDeck().size());
+        // la carte ajoutée vient bien du compendium
+        Carte ajoutee = bob.getDeck().get(bob.getDeck().size() - 1);
+        assertTrue(Compendium.getCartes().contains(ajoutee));
     }
 
     @Test
