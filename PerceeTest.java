@@ -71,4 +71,37 @@ public class PerceeTest{
 
     }
 
+        @Test 
+    void testEffetJoueurAffaibli(){
+        remplirListePersonnages();
+        joueur.setAffaibli(true);
+        ((Percee)percee).effet(listePersonnages);
+        assertEquals(79, joueur.getPv());
+        assertEquals(53, ennemi1.getPv()); // 60 - 9*0,75 = 60 - (6,75 arrondi à 7)
+        assertEquals(54, ennemi2.getPv()); // 61 - 7
+    }
+
+    @Test 
+    void testEffetJoueurAffaibliAvecForce(){
+        remplirListePersonnages();
+        joueur.setAffaibli(true);
+        joueur.setForce(2);
+        ((Percee)percee).effet(listePersonnages);
+        assertEquals(79, joueur.getPv());
+        assertEquals(52, ennemi1.getPv()); // 60 - (9+2)*0,75 = 60 - (8,25 arrondi à 8)
+        assertEquals(53, ennemi2.getPv()); // 61 - 8
+    }
+
+    @Test 
+    void testEffetAmelioreJoueurAffaibliAvecForce(){
+        remplirListePersonnages();
+        ((Percee)percee).amelioration();
+        joueur.setAffaibli(true);
+        joueur.setForce(2);
+        ((Percee)percee).effet(listePersonnages);
+        assertEquals(79, joueur.getPv());
+        assertEquals(49, ennemi1.getPv()); // 60 - (12+2)*0,75 = 60 - (10,5 arrondi à 11)
+        assertEquals(50, ennemi2.getPv()); // 61 - 11
+    }
+
 }

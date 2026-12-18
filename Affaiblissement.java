@@ -1,7 +1,7 @@
 /**
  * Affaiblissement est une des cartes disponibles dans les récompenses de cartes
- * Compétence qui coûte 1 et qui applique Affaiblit à 1 ennemi au choix
- * Améliorée : inflige 3 dégâts à l'ennemi choisit
+ * Compétence qui coûte 0 et qui applique Affaiblit à 1 ennemi au choix
+ * Améliorée : inflige 3 dégâts à l'ennemi choisi
  * 
  * @author Marc BONNIN
 */
@@ -28,54 +28,49 @@ public class Affaiblissement extends Carte{
 
     /**
      * Version spécialisée de {@link Carte#effet(List)}
-     * Récupère le joueur dans la liste
-     * Lui perdre 1 PV au joueur (passe a travers le bouclier)
-     * Puis inflige les dégâts à TOUS les ennemis en prenant en compte
-     * la force du joueur
+     * Le joueur choisit une cible, qui reçoit Affaiblit.
+     * Si la carte est améliorée, inflige aussi des dégâts en prenant en compte
+     * la force du joueur, réduits de 25 % si le joueur est affaibli.
      * @see Carte#effet(List)
      */
+    @Override
     public void effet(List<Personnage> personnages){
-
-        // Récupère le joueur dans la liste
-        Personnage joueur = null;
-        for (Personnage personnage : personnages) {
-            if (personnage instanceof Joueur) {
-                joueur = personnage;
-            }
-        }
-
-        Personnage ennemi = Combat.choixCible(personnages); // Choix de la cible
-        ennemi.setAffaibli(true); // application de Affaiblit
-        System.out.println("Vous avez appliqué affaibli à l'ennemi " + ((Ennemi)ennemi).getVersion());
-        if (this.amelioree = true){
-            ennemi.recoitDegats(this.degats + joueur.getForce());
-            System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + " dégats à l'ennemi " + ((Ennemi)ennemi).getVersion());
-        }
+        Personnage ennemi = Combat.choixCible(personnages);
+        appliquer(ennemi, recupereJoueur(personnages));
     }
 
-    //réecriture avec simulation du choix de cible pour les tests
+    // réécriture avec simulation du choix de cible pour les tests
     public void effet(List<Personnage> personnages, int simulChoix){
+        appliquer(personnages.get(simulChoix), recupereJoueur(personnages));
+    }
 
-        // Récupère le joueur dans la liste
-        Personnage joueur = null;
+    private static Personnage recupereJoueur(List<Personnage> personnages){
         for (Personnage personnage : personnages) {
             if (personnage instanceof Joueur) {
-                joueur = personnage;
+                return personnage;
             }
         }
+        return null;
+    }
 
-        Personnage ennemi = personnages.get(1); // Choix de la cible
-        ennemi.setAffaibli(true); // application de Affaiblit
-        System.out.println("Vous avez appliqué affaibli à l'ennemi " + ((Ennemi)ennemi).getVersion());
-        if (this.amelioree = true){
-            ennemi.recoitDegats(this.degats + joueur.getForce());
-            System.out.println("Vous avez infligé " + (this.degats + joueur.getForce()) + " dégats à l'ennemi " + ((Ennemi)ennemi).getVersion());
+    private void appliquer(Personnage ennemi, Personnage joueur){
+        ennemi.setAffaibli(true);
+        System.out.println("Vous avez appliqué affaibli à l'ennemi " + ((Ennemi) ennemi).getVersion() + ".");
+
+        if (this.amelioree){
+            int degatsInfliges = this.degats + joueur.getForce();
+            if (joueur.getAffaibli()){
+                degatsInfliges = (int) Math.round(degatsInfliges * 0.75);
+            }
+            ennemi.recoitDegats(degatsInfliges);
+            System.out.println("Vous avez infligé " + degatsInfliges + " dégâts à l'ennemi "
+                + ((Ennemi) ennemi).getVersion() + ".");
         }
     }
 
     @Override
     public String toString(){
-        if (this.amelioree = false){
+        if (!this.amelioree){
             return "========================\n"
             + "AFFAIBLISSEMENT\n"
             + "Coûte 0 d'énergie\n" 
@@ -87,9 +82,8 @@ public class Affaiblissement extends Carte{
             + "AFFAIBLISSEMENT\n"
             + "Coûte 0 d'énergie\n"
             + "Appliquez Affaiblit\n" 
-            + "Infligez " + this.degats + "degats\n"
+            + "Infligez " + this.degats + " degats\n"
             + "========================";
         }
     }
 }
-

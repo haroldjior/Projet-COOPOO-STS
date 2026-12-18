@@ -82,4 +82,37 @@ public class CoupDeTonnerreTest{
         ((Frappe)frappe).effet(ennemi2,joueurFort);
         assertEquals(ennemi2.getPv(), 43); // (55 - ((6+2)*1.5) = 43)
     }
+
+        @Test 
+    void testEffetJoueurAffaibli(){
+        remplirListePersonnages();
+        joueur.setAffaibli(true);
+        ((CoupDeTonnerre)coupDeTonnere).effet(listePersonnages);
+        assertEquals(57, ennemi1.getPv()); // 60 - 4*0,75 = 60 - 3
+        assertEquals(58, ennemi2.getPv()); // 61 - 3
+        assertTrue(ennemi1.getVulnerable());
+        assertTrue(ennemi2.getVulnerable());
+    }
+
+    @Test 
+    void testEffetJoueurAffaibliAvecForce(){
+        remplirListePersonnages();
+        joueur.setAffaibli(true);
+        joueur.setForce(2);
+        ((CoupDeTonnerre)coupDeTonnere).effet(listePersonnages);
+        assertEquals(55, ennemi1.getPv()); // 60 - (4+2)*0,75 = 60 - (4,5 arrondi à 5)
+        assertEquals(56, ennemi2.getPv()); // 61 - 5
+        assertTrue(ennemi1.getVulnerable());
+        assertTrue(ennemi2.getVulnerable());
+    }
+
+    @Test 
+    void testEffetAmelioreJoueurAffaibli(){
+        remplirListePersonnages();
+        ((CoupDeTonnerre)coupDeTonnere).amelioration();
+        joueur.setAffaibli(true);
+        ((CoupDeTonnerre)coupDeTonnere).effet(listePersonnages);
+        assertEquals(54, ennemi1.getPv()); // 60 - 8*0,75 = 60 - 6
+        assertEquals(55, ennemi2.getPv()); // 61 - 6
+    }
 }
