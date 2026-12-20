@@ -2,6 +2,8 @@
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertNotNull;
+
 
 import org.junit.jupiter.api.Test;
 
@@ -118,12 +120,17 @@ public class BoutiqueTest {
     }
 
 
-    @Test
+@Test
     void testCreationEtale() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur();
-        joueur.setArgent(30);
-        
+
+        // le constructeur appelle creationEtale() : 3 cartes
+        assertEquals(3, boutique.getEtale().size());
+
+        // chaque carte est une copie d'une carte du compendium (même classe)
+        for (Carte carte : boutique.getEtale()) {
+            assertNotNull(carte);
+        }
     }
 
 }
