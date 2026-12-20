@@ -163,7 +163,11 @@ public class Ennemi extends Personnage {
     public void attaquer(Personnage cible) {
         switch (actionCourante) {
             case ATTAQUE:
-                cible.recoitDegats(this.degats);                  
+                int degatsReels = this.degats;
+                if (this.getAffaibli()==true){
+                    degatsReels = (int) Math.round(degatsReels*0.75);
+                }
+                cible.recoitDegats(degatsReels);                  
                 break;
 
             case DEFENSE:
@@ -195,11 +199,11 @@ public class Ennemi extends Personnage {
             + "Bouclier : " + getBouclier() + "\n";
         if (getAction() == Action.ATTAQUE){
             string = string 
-                + "Prochaine action : inflige " + getDegats() + " dégâts au joueur\n";    
+                + "Prochaine action : inflige " + (getDegats() + getForce()) + " dégâts au joueur\n";    
         }
         else if (getAction() == Action.DEFENSE) {
             string = string
-                + "Prochaine action : gagne " + getBouclierDefense() + " de bouclier\n";
+                + "Prochaine action : gagne " + (getBouclierDefense() + getDexterite()) + " de bouclier\n";
         }
         else if (getAction() == Action.BONUS){
             string = string

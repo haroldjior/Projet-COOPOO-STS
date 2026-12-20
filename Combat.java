@@ -10,7 +10,6 @@
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner; 
 import java.util.Random;
 
 public class Combat extends Salle {
@@ -19,7 +18,6 @@ public class Combat extends Salle {
     private List <Personnage> tour ; // liste des personnages présents dans le combat, le joueur et les ennemis
     private Joueur joueur; //joueur qui participe au combat
     private int recompense ;// récompense en pièces que le joueur gagne à la fin du combat
-    static  Scanner scanner = new Scanner(System.in);
     private boolean victoire = false; // true si le joueur a gagné le combat, false sinon, permet de donner une récompense ou non
 
 
@@ -157,8 +155,8 @@ public class Combat extends Salle {
                 }
             }
 
-            System.out.println("Qui souhaitez vous attaquer : ");
-            int ent = scanner.nextInt();
+            System.out.println("Choisissez un ennemi à attaquer\n");
+            int ent = Salle.saisieEntier();
 
             for (Personnage perso : tour) {
                 if (perso instanceof Ennemi) {
@@ -400,7 +398,7 @@ public class Combat extends Salle {
             Carte selection = carteChoisie.choixCarte(listeCartes, "ajouter à votre deck : ");
 
             if (selection != null) {
-                joueur.ajouterCarteDeck(selection);
+                joueur.ajouterCarteDeck(selection.copier());
                 System.out.println("Vous avez choisi la carte:\n " + selection.toString());
             } else {
                 System.out.println("Aucune carte sélectionnée.");
@@ -436,7 +434,7 @@ public class Combat extends Salle {
         while (true){   
             System.err.println("Vous êtes à bout de souffle...Souhaitez vous tout de même continuer ? ");
             System.err.println("Rentrez : 1 pour continuer / 2 pour abandonner ...");
-            int ent = scanner.nextInt();
+            int ent = Salle.saisieEntier();
             if (ent==1){
                 joueur.setPv(joueur.getPvMax());
                 return true;

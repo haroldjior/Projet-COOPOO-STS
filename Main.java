@@ -27,7 +27,7 @@ public class Main {
         combat.deroulementCombat();
 
         // boucle de jeu
-        while (Salle.palier < 3) {
+        while (Salle.palier < 3 && joueur.getPv() > 0) {
             Salle salle = new Salle(); 
             salle = salle.choixSalle(joueur);
             if (salle instanceof Combat) {

@@ -41,7 +41,7 @@ public class Boutique extends Salle {
         for (int i = 0; i < NB_CARTES_ETALE; i++) {
             Random random = new Random();
             int index = random.nextInt(Compendium.getCartes().size());
-            etale.add(Compendium.getCartes().get(index));
+            etale.add(Compendium.getCartes().get(index).copier());
         }
     }
 

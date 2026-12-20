@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class Salle {
     protected static int palier = 0;
     protected static int etage = 0;
-    private Scanner scanner = new Scanner(System.in);
+    private static Scanner scanner = new Scanner(System.in);
 
     public Salle(){
     }
@@ -29,6 +29,19 @@ public class Salle {
 
     public void setEtage(int p_etage) {
         etage = p_etage;
+    }
+
+    public static int saisieEntier(){
+        while (true) {
+            System.out.print("Votre choix :");
+            String saisie = scanner.nextLine().trim();
+            try {
+                return Integer.parseInt(saisie);
+            }
+            catch (NumberFormatException e){
+                System.out.println("Saisie invalide, entrer un nombre entier");
+            }
+        }
     }
 
     /**
@@ -50,11 +63,9 @@ public class Salle {
                 System.out.println("Prochaine salle : ");
                 System.out.println("1 : Combat");
                 System.out.println("2 : Boutique");
-                System.out.println("3 : Repos");
-                System.out.println("");
-                System.out.print("Votre choix : ");
+                System.out.println("3 : Repos\n");
 
-                int choix = scanner.nextInt();
+                int choix = saisieEntier();
 
                 if (choix == 1 || choix == 2 || choix == 3) {
                     
@@ -76,7 +87,7 @@ public class Salle {
                     }
                 }
             }
-            System.out.println("Choix invalide !");
+            System.out.println("Choix invalide ! Veuillez entrer un entier entre 1 et 3\n");
         }
     }
 }

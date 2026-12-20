@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-import java.util.Scanner;
 
 public class Joueur extends Personnage {
     private int argent;
@@ -21,7 +20,6 @@ public class Joueur extends Personnage {
     private List <Carte> deck;
     private List <Carte> defausse;
     private List <Carte> main;
-    Scanner scanner = new Scanner(System.in);
 
     public Joueur() {
         super(80);
@@ -186,9 +184,9 @@ public class Joueur extends Personnage {
     public Carte jouerCarte(Joueur joueur) {
         List<Carte> main = joueur.getMain();
         
-        System.out.println("Choisissez une carte à jouer, ou entrez 0 pour passer votre tour :");
+        System.out.println("Choisissez une carte à jouer, ou entrez 0 pour passer votre tour\n");
         while (true) {
-            int choix = scanner.nextInt();
+            int choix = Salle.saisieEntier();
             if (choix == 0) {
                 return null;
             }
