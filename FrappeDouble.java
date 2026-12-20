@@ -3,7 +3,7 @@
  * Attaque qui coûte 1 et qui inflige 6 dégâts 2 fois à 1 ennemi au choix
  * Améliorée : 9 dégâts 2 fois
  * 
- * @author Ilan GUERIZEC
+ * @author Ilan GUERIZEC (Tour le fichier)
  */
 import java.util.List;
 

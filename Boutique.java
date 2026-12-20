@@ -42,8 +42,8 @@ public class Boutique extends Salle {
     /**
      * Permet d'afficher la boutique et de gérer les actions du joueur
      * @param joueur
+     * @author Ilan GUERIZEC
      */
-
     public void afficherBoutique(Joueur joueur){
         
         int saisie = 0;

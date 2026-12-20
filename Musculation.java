@@ -3,7 +3,7 @@
  * Pouvoir qui coûte 2 et donne 2 de force au joueur
  * Améliorée : 3 de force
  * 
- * @author Ilan GUERIZEC
+ * @author Ilan GUERIZEC (tout le fichier)
  */
 import java.util.List;
 
@@ -58,7 +58,7 @@ public class Musculation extends Carte {
         return "========================\n"
         + "MUSCULATION\n"
         + "Coûte 2 d'énergie\n"
-        + "Gagnez" + this.force + " de force" 
+        + "Gagnez " + this.force + " de force" 
         + "\n========================";
     }
 }

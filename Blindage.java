@@ -3,7 +3,7 @@
  * Pouvoir qui coûte 2 et qui donne 2 de dextérité au joueur
  * Améliorée : 3 de dextérité
  * 
- * @author Ilan GUERIZEC
+ * @author Ilan GUERIZEC (Tout le fichier)
  */
 import java.util.List;
 

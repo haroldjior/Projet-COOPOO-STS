@@ -1,12 +1,11 @@
-import java.util.List;
-
 /**
  * Vulnerabilité est une des cartes disponibles dans les récompenses de cartes
  * Compétence qui applique Vulnérable à 1 ennemi au choix
  * Améliorée : donne 3 de bouclier au joueur
  * 
  * @author MARC BONNIN
- */
+*/
+import java.util.List;
 
 public class Vulnerabilite extends Carte {
     

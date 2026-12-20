@@ -3,7 +3,7 @@
  * Compétence qui coûte 0 et qui donne 3 de bouclier au joueur
  * Améliorée : 5 de bouclier
  * 
- * @author Ilan GUERIZEC
+ * @author Ilan GUERIZEC (Tout le fichier)
  */
 
 import java.util.List;

@@ -5,7 +5,7 @@
  * un booleen cible, et un booleen amelioree
  * Chaque carte peut redéfinir ou non les attributs degats, bouclier, force, dexterite, pioche, defausse selon le type de carte
  * 
- * @author Ilan GUERIZEC
+ * @author Ilan GUERIZEC (Tour le fichier)
  * 
 */
 

@@ -1,3 +1,10 @@
+/**
+ * Fichier principal du jeu, représente le dourelemnt complet d'une partie
+ * 
+ * @author Bélinda
+ * @auhtor Ilan GUERIZEC
+ */
+
 public class Main {
     public static void main(String[] args) {
 
@@ -26,7 +33,7 @@ public class Main {
         
         combat.deroulementCombat();
 
-        // boucle de jeu
+        // boucle de jeu, créer par Ilan GUERIZEC
         while (Salle.palier <= 3 && joueur.getPv() > 0) {
             Salle salle = new Salle(); 
             salle = salle.choixSalle(joueur);

@@ -31,6 +31,11 @@ public class Salle {
         etage = p_etage;
     }
 
+    /**
+     * Permet la saisie sécurisée d'un entier
+     * @return l'entier choisit
+     * @author Ilan GUERIZEC
+     */
     public static int saisieEntier(){
         while (true) {
             System.out.print("Votre choix :");
@@ -48,6 +53,7 @@ public class Salle {
      * Affiche un menu pour la selection de la prochaine Salle
      * @param joueur le joueur
      * @return une nouvelle instance de la salle choisit
+     * @author Ilan GUERIZEC
      */
     public Salle choixSalle(Joueur joueur){
 

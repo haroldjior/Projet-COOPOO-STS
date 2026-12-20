@@ -5,6 +5,7 @@
  * le joueur a un compteur d'énergie qui lui permet de jouer ses cartes
  * 
  * @author Thomas MAYORAL
+ * @author Ilan GUERIZEC
  */
 
 import java.util.ArrayList;
@@ -81,6 +82,7 @@ public class Joueur extends Personnage {
 
     /**
      * crée le deck au début de la partie avec 5 frappes et 4 défenses
+     * @author Ilan GUERIZEC
      */
     public void creationDeck(){
         for (int i = 0; i < 5; i++) {
@@ -203,6 +205,12 @@ public class Joueur extends Personnage {
         }
     }
 
+    /** 
+     * Retourne une représentation textuelle du joueur, incluant ses points de vie, son bouclier,
+     * son energie, sa force, sa dextérité, sa vulnérabilité et son état d'affaiblissement.
+     * @return une chaîne de caractères représentant le joueur
+     * @author Ilan GUERIZEC
+     */
     @Override
     public String toString(){
         return

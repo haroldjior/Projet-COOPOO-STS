@@ -3,7 +3,7 @@
  * Attaque qui coûte 1 energie et qui inflige 6 dégâts à 1 ennemi au choix
  * Améliorée : 9 dégâts
  * 
- * @author Ilan GUERIZEC
+ * @author Ilan GUERIZEC (Tout le fichier)
  */
 
 import java.util.List;
