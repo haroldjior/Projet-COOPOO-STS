@@ -189,6 +189,7 @@ public class Ennemi extends Personnage {
      * Retourne une représentation textuelle de l'ennemi, incluant ses points de vie, son bouclier,
      * sa prochaine action, sa force, sa dextérité, sa vulnérabilité et son état d'affaiblissement.
      * @return une chaîne de caractères représentant l'ennemi
+     * @author Nathan MENANTEAU-PION
      */
     @Override
     public String toString(){

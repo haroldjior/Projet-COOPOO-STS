@@ -203,6 +203,10 @@ public class Joueur extends Personnage {
         }
     }
 
+    /** 
+     * @return une représentation textuelle du joueur, incluant ses points de vie, son bouclier, son énergie, sa force, sa dextérité, sa vulnérabilité et son état d'affaiblissement.
+     * @author Nathan MENANTEAU-PION
+     */
     @Override
     public String toString(){
         return

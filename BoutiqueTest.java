@@ -20,7 +20,7 @@ public class BoutiqueTest {
         int tailleDeckAvant = joueur.getDeck().size();
         Carte carte = boutique.getEtale().get(0);
 
-        boutique.acheterCartePourTestAchat(joueur, carte);
+        boutique.achat(joueur, carte);
 
         assertEquals(tailleDeckAvant + 1, joueur.getDeck().size());
         assertTrue(joueur.getDeck().contains(carte));
@@ -35,7 +35,7 @@ public class BoutiqueTest {
         int tailleDeckAvant = joueur.getDeck().size();
         Carte carte = boutique.getEtale().get(0);
 
-        boutique.acheterCartePourTestAchat(joueur, carte);
+        boutique.achat(joueur, carte);
 
         assertEquals(tailleDeckAvant, joueur.getDeck().size());
         assertFalse(joueur.getDeck().contains(carte));
@@ -49,7 +49,7 @@ public class BoutiqueTest {
         joueur.setArgent(100);
         int tailleDeckAvant = joueur.getDeck().size();
 
-        boutique.acheterCartePourTestAchat(joueur, null); // le joueur a choisi « 0 : Retour »
+        boutique.achat(joueur, null); // le joueur a choisi « 0 : Retour »
 
         assertEquals(tailleDeckAvant, joueur.getDeck().size());
         assertEquals(100, joueur.getArgent());
@@ -79,7 +79,7 @@ public class BoutiqueTest {
         joueur.ajouterCarteDeck(frappe);
         assertFalse(frappe.getAmelioree());
 
-        boutique.appliquerAmeliorationPourTest(joueur, frappe);
+        boutique.ameliorerCarte(joueur, frappe);
 
         assertTrue(frappe.getAmelioree());
         assertEquals(9, frappe.getDegats());
@@ -112,7 +112,7 @@ public class BoutiqueTest {
         joueur.ajouterCarteDeck(frappe);
         int tailleDeckAvant = joueur.getDeck().size();
 
-        boutique.appliquerRetraitPourTest(joueur, frappe);
+        boutique.retirerCarte(joueur, frappe);
 
         assertEquals(tailleDeckAvant - 1, joueur.getDeck().size());
         assertFalse(joueur.getDeck().contains(frappe));
