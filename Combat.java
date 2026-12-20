@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Random;
 
 public class Combat extends Salle {
-    private int nbEnnemi ;
+    private int nbEnnemi;
     private boolean termine = false; // true si le combat est terminé, false sinon
     private List <Personnage> tour ; // liste des personnages présents dans le combat, le joueur et les ennemis
     private Joueur joueur; //joueur qui participe au combat
@@ -69,10 +69,6 @@ public class Combat extends Salle {
 
     public boolean getTermine(){
         return this.termine;
-    }
-
-    public void estTermine (){
-        this.termine = false;
     }
 
     public int getRecompense(){

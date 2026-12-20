@@ -43,7 +43,7 @@ public class Defense extends Carte {
 
     public void effet(Personnage joueur){
         joueur.setBouclier(joueur.getBouclier() + (this.bouclier + joueur.getDexterite()));
-        System.out.println("Vous avez gagné " + (this.bouclier + joueur.getBouclier()) + " de bouclier");
+        System.out.println("Vous avez gagné " + (this.bouclier + joueur.getDexterite()) + " de bouclier");
     }
 
     @Override

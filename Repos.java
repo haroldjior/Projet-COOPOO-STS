@@ -16,15 +16,17 @@ public class Repos extends Salle{
     }
 
     public void gainVie(Joueur joueur) {
-        if (joueur.pvMax > joueur.pv+this.soin){
-            joueur.pv = joueur.pv+this.soin;
-        }
-        else{
-            joueur.pv = joueur.pvMax;
-        }
         System.out.println("palier " + Salle.palier + "!\n");
         System.out.println("étage " + Salle.etage + "!\n");
-        System.out.println("Vous avez récupéré " + this.soin + " PV. Votre vie actuelle est de " + joueur.pv + " PV.");
+        if (joueur.pvMax > joueur.pv+this.soin){
+            joueur.pv = joueur.pv+this.soin;
+            System.out.println("Vous avez récupéré " + this.soin + " PV. Votre vie actuelle est de " + joueur.pv + " PV.");
+        }
+        else{
+            int pvRecuperes = joueur.getPvMax() - joueur.getPv();
+            joueur.pv = joueur.pvMax;
+            System.out.println("Vous avez récupéré " + pvRecuperes + " PV. Votre vie actuelle est de " + joueur.pv + " PV.");
+        }
     }
 
 }
