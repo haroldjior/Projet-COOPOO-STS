@@ -1,8 +1,4 @@
-//Acélie et Thomas et Ilan
-
-/**
- * 
- */
+//Acélie et Thomas et Ilan et Nathan
 
 import java.util.List;
 import java.util.Random;
@@ -133,7 +129,7 @@ public class Boutique extends Salle {
         }
     }   
 
-    
+
     /**
      * Applique l'achat d'une carte déjà choisie (séparé de la saisie pour pouvoir être testé)
      * Ajoute la carte au deck et soustrait le prix si le joueur a assez de pièces
