@@ -81,17 +81,22 @@ public class Carte {
      * @return la carte choisit parmis la liste
      */
     public Carte choixCarte(List<Carte> listeCarte, String action){
-
-        while (true){
-            for (Carte carte : listeCarte) {
-                System.out.println(Integer.toString(listeCarte.indexOf(carte) + 1) + " :\n " + carte.toString() + "\n");
+        if (listeCarte.size() != 0){
+            while (true){
+                for (Carte carte : listeCarte) {
+                    System.out.println(Integer.toString(listeCarte.indexOf(carte) + 1) + " :\n " + carte.toString() + "\n");
+                }
+                System.out.println("Selectionnez une carte a " + action + "\n");
+                int saisie = Salle.saisieEntier();
+                if (saisie > 0 && saisie <= listeCarte.size()){
+                    return(listeCarte.get(saisie - 1));
+                }
+                System.out.println("Aucune carte ne correspond à ce numero");
             }
-            System.out.println("Selectionnez une carte a " + action + "\n");
-            int saisie = Salle.saisieEntier();
-            if (saisie > 0 && saisie <= listeCarte.size()){
-                return(listeCarte.get(saisie - 1));
-            }
-            System.out.println("Aucune carte ne correspond à ce numero");
+        }
+        else{
+            System.out.println("La liste de carte est vide\n");
+            return null;
         }
     }
 

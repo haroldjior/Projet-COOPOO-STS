@@ -49,9 +49,9 @@ public class Vulnerabilite extends Carte {
         ennemi.setVulnerable(true); // application de Vulnérable
         System.out.println("Vous avez appliqué vulnérable à l'ennemi " + ((Ennemi)ennemi).getVersion());
 
-        if (this.amelioree = true){
+        if (this.amelioree == true){
             joueur.setBouclier(joueur.getBouclier() + this.bouclier + joueur.getDexterite());
-            System.out.println("Vous avez gagné " + this.bouclier + joueur.getDexterite() + " de bouclier");
+            System.out.println("Vous avez gagné " + (this.bouclier + joueur.getDexterite()) + " de bouclier");
         }
     }
 

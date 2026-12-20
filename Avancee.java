@@ -16,6 +16,7 @@ public class Avancee extends Carte{
         this.bouclier = 10;
         this.typeCarte = TypeCarte.ATTAQUE;
         this.energie = 2;
+        this.cible = true;
     }
 
     /**

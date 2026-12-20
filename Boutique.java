@@ -210,7 +210,7 @@ public class Boutique extends Salle {
                     cartesNonAmeliorees.add(carte);
                 }
             }
-            Carte carteAAmeliorer = cartesNonAmeliorees.get(0).choixCarte(joueur.getDeck(), "ameliorer");
+            Carte carteAAmeliorer = cartesNonAmeliorees.get(0).choixCarte(cartesNonAmeliorees, "ameliorer");
             carteAAmeliorer.amelioration();
             joueur.setArgent(joueur.getArgent() - PRIX_CARTE);
             this.ameliorer = true;

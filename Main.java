@@ -27,7 +27,7 @@ public class Main {
         combat.deroulementCombat();
 
         // boucle de jeu
-        while (Salle.palier < 3 && joueur.getPv() > 0) {
+        while (Salle.palier <= 3 && joueur.getPv() > 0) {
             Salle salle = new Salle(); 
             salle = salle.choixSalle(joueur);
             if (salle instanceof Combat) {
@@ -38,6 +38,11 @@ public class Main {
             }
             else if (salle instanceof Repos){
                 ((Repos)salle).gainVie(joueur);
+            }
+
+            if (Salle.etage == 10){
+                salle.setEtage(0);
+                salle.setPalier(Salle.palier + 1);
             }
         }
     }
