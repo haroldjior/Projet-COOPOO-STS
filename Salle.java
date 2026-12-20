@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class Salle {
     protected static int palier = 0;
     protected static int etage = 0;
-    private Scanner scanner = new Scanner(System.in);
+    private static Scanner scanner = new Scanner(System.in);
 
     public Salle(){
     }
@@ -29,6 +29,19 @@ public class Salle {
 
     public void setEtage(int p_etage) {
         etage = p_etage;
+    }
+
+    public static int saisieEntier(String message){
+        while (true) {
+            System.out.print(message);
+            String saisie = scanner.nextLine().trim();
+            try {
+                return Integer.parseInt(saisie);
+            }
+            catch (NumberFormatException e){
+                System.out.println("Saisie invalide, entrer un nombre entier");
+            }
+        }
     }
 
     /**
