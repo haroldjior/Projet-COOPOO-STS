@@ -31,9 +31,9 @@ public class Salle {
         etage = p_etage;
     }
 
-    public static int saisieEntier(String message){
+    public static int saisieEntier(){
         while (true) {
-            System.out.print(message);
+            System.out.print("Votre choix :");
             String saisie = scanner.nextLine().trim();
             try {
                 return Integer.parseInt(saisie);
@@ -63,11 +63,9 @@ public class Salle {
                 System.out.println("Prochaine salle : ");
                 System.out.println("1 : Combat");
                 System.out.println("2 : Boutique");
-                System.out.println("3 : Repos");
-                System.out.println("");
-                System.out.print("Votre choix : ");
+                System.out.println("3 : Repos\n");
 
-                int choix = scanner.nextInt();
+                int choix = saisieEntier();
 
                 if (choix == 1 || choix == 2 || choix == 3) {
                     
@@ -89,7 +87,7 @@ public class Salle {
                     }
                 }
             }
-            System.out.println("Choix invalide !");
+            System.out.println("Choix invalide ! Veuillez entrer un entier entre 1 et 3\n");
         }
     }
 }
