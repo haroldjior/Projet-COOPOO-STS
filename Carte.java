@@ -31,24 +31,27 @@ public class Carte {
         this.id = UUID.randomUUID();
     }
 
+    // Getter
     public UUID getID(){ return this.id; };
     public int getDegats(){ return this.degats; };
-    public void setDegats(int degats){ this.degats = degats; };
     public int getBouclier(){ return this.bouclier; };
-    public void setBouclier(int bouclier){ this.bouclier = bouclier; };
     public int getForce(){ return this.force; };
-    public void setForce(int force){this.force = force; };
     public int getDexterite(){ return this.dexterite; };
-    public void setDexterite(int dexterite){this.dexterite = dexterite; };
     public int getPioche(){ return this.pioche; };
-    public void setPioche(int pioche){ this.pioche = pioche; };
     public int getDefausse(){ return this.defausse; };
-    public void setDefausse(int defausse){ this.defausse = defausse; };
     public int getEnergie(){ return this.energie; };
-    public void setEnergie(int energie){this.energie = energie; };
     public TypeCarte getTypeCarte(){ return this.typeCarte; };
     public boolean getCible(){ return this.cible; };
     public boolean getAmelioree(){ return this.amelioree; };
+
+    // Setter
+    public void setDegats(int degats){ this.degats = degats; };
+    public void setBouclier(int bouclier){ this.bouclier = bouclier; };
+    public void setForce(int force){this.force = force; };
+    public void setDexterite(int dexterite){this.dexterite = dexterite; };
+    public void setPioche(int pioche){ this.pioche = pioche; };
+    public void setDefausse(int defausse){ this.defausse = defausse; };
+    public void setEnergie(int energie){this.energie = energie; };
 
     /**
      * Permet d'améliorer une carte
@@ -74,8 +77,7 @@ public class Carte {
 
         while (true){
             for (Carte carte : listeCarte) {
-                System.out.println(Integer.toString(listeCarte.indexOf(carte) + 1) + " :\n " + carte.toString());
-                System.out.println();
+                System.out.println(Integer.toString(listeCarte.indexOf(carte) + 1) + " :\n " + carte.toString() + "\n");
             }
             System.out.println("Selectionnez une carte a " + action + " :");
             int saisie = scanner.nextInt();
@@ -84,5 +86,16 @@ public class Carte {
             }
             System.out.println("Aucune carte ne correspond à ce numero");
         }
+    }
+
+    /**
+     * Verison de test de la méthode {@link Carte#choixCarte(List, String)}
+     * @param listeCarte la liste de carte parmis laquelle choisir
+     * @param action une chaine de caractere qui permet l'affichage
+     * @param choix un entier qui permet la simulation de la saisie
+     * @return la carte choisit
+     */
+    public Carte choixCarte(List<Carte> listeCarte, String action, int choix){
+        return (listeCarte.get(choix - 1));
     }
 }
