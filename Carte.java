@@ -11,7 +11,6 @@
 
 import java.util.List;
 import java.util.UUID;
-import java.util.Scanner;
 
 public class Carte {
     private final UUID id;
@@ -25,7 +24,6 @@ public class Carte {
     protected TypeCarte typeCarte;
     protected boolean cible; // true si la carte nécessite une cible, false sinon
     protected boolean amelioree = false; // true si la carte est amelioree, false sinon
-    Scanner scanner = new Scanner(System.in);
 
     public Carte(){
         this.id = UUID.randomUUID();
@@ -79,8 +77,8 @@ public class Carte {
             for (Carte carte : listeCarte) {
                 System.out.println(Integer.toString(listeCarte.indexOf(carte) + 1) + " :\n " + carte.toString() + "\n");
             }
-            System.out.println("Selectionnez une carte a " + action + " :");
-            int saisie = scanner.nextInt();
+            System.out.println("Selectionnez une carte a " + action + "\n");
+            int saisie = Salle.saisieEntier();
             if (saisie <= listeCarte.size()){
                 return(listeCarte.get(saisie - 1));
             }
