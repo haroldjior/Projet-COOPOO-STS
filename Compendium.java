@@ -1,9 +1,15 @@
-/** @author Acélie
- * @author Thomas
+/**
+ * @author Acélie et Thomas
+ * Permet de créer un compendium qui contient toutes les cartes du jeu
  */
+
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Constructeur de la classe Compendium
+ * Permet de créer un compendium qui contient toutes les cartes du jeu
+ */
 class Compendium {
     private static List<Carte> cartes; /** répertoire de l'ensemble des cartes du jeu,
  *  elle permet de stocker les cartes pour la boutique ou les récompenses */
@@ -17,6 +23,10 @@ class Compendium {
         return cartes;
     }
 
+/**
+ * Permet de générer le compendium en instanciant toutes les cartes du jeu et en les ajoutant à la liste fournie
+ * @param cartes
+ */
     public static void genererCompendium(List<Carte> cartes) { /** instancie les cartes du jeu et les ajoute a la liste fournie */
         Carte musculation = new Musculation();
         cartes.add(musculation);

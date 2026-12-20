@@ -1,6 +1,14 @@
-//Bélinda et Marc
+/**
+ * @author Acélie et Marc
+ * Permet de créer une salle de repos qui permet au joueur de récupérer des points de vie
+ */
 public class Repos extends Salle{
     private int soin;
+
+/**
+ * Constructeur de la classe Repos
+ * Initialise le soin à 20
+ */
 
     public Repos(){
         super();
@@ -15,6 +23,11 @@ public class Repos extends Salle{
         this.soin = p_soin;
     }
 
+    /**
+     * Permet au joueur de récupérer des points de vie égale au soin de la salle de repos
+     * @param joueur
+     */
+    
     public void gainVie(Joueur joueur) {
         System.out.println("palier " + Salle.palier + "!\n");
         System.out.println("étage " + Salle.etage + "!\n");
