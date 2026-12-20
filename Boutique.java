@@ -1,4 +1,7 @@
-//Acélie et Thomas et Ilan et Nathan
+/**
+ * @author Acélie et Nathan et Thomas
+ * Permet de créer une boutique où le joueur peut acheter, retirer ou améliorer des cartes de son deck
+ */
 
 import java.util.List;
 import java.util.Random;
