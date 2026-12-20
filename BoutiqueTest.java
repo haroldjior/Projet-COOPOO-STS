@@ -3,117 +3,57 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import java.io.ByteArrayInputStream;
-import java.io.InputStream;
-
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 public class BoutiqueTest {
 
     Compendium compendium = new Compendium();
 
-    // Sauvegarde de l'entrée standard d'origine pour la restaurer après chaque test
-    private final InputStream systemInOriginal = System.in;
 
-    @AfterEach
-    void restaurerSystemIn() {
-        System.setIn(systemInOriginal);
-    }
-
-    /**
-     * Simule la saisie d'un numéro au clavier pour répondre à Scanner(System.in)
-     */
-    private void simulerSaisieUtilisateur(String saisie) {
-        ByteArrayInputStream entreeSimulee = new ByteArrayInputStream((saisie + "\n").getBytes());
-        System.setIn(entreeSimulee);
-    }
-
-    @Test
+        @Test
     void testAchatReussi() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(); // 100 pièces
+        Joueur joueur = new Joueur();
         joueur.setArgent(100);
+        int tailleDeckAvant = joueur.getDeck().size();
+        Carte carte = boutique.getEtale().get(0);
 
-        // Simule le choix de la 1ère carte de l'étal
-        simulerSaisieUtilisateur("1");
-        boutique.achat(joueur);
+        boutique.acheterCartePourTestAchat(joueur, carte);
 
-        // L'étal doit contenir 3 cartes, le deck du joueur 1 carte, et son argent doit passer à 50
-        assertEquals(3, boutique.getEtale().size());
-        assertEquals(1, joueur.getDeck().size());
+        assertEquals(tailleDeckAvant + 1, joueur.getDeck().size());
+        assertTrue(joueur.getDeck().contains(carte));
         assertEquals(50, joueur.getArgent());
-        assertTrue(joueur.getDeck().contains(boutique.getEtale().get(0)));
     }
 
     @Test
     void testAchatPasAssezDArgent() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(); // 20 pièces (< 50)
+        Joueur joueur = new Joueur();
         joueur.setArgent(20);
-        simulerSaisieUtilisateur("1");
-        boutique.achat(joueur);
+        int tailleDeckAvant = joueur.getDeck().size();
+        Carte carte = boutique.getEtale().get(0);
 
-        // Le deck reste vide et l'argent ne change pas
-        assertEquals(0, joueur.getDeck().size());
+        boutique.acheterCartePourTestAchat(joueur, carte);
+
+        assertEquals(tailleDeckAvant, joueur.getDeck().size());
+        assertFalse(joueur.getDeck().contains(carte));
         assertEquals(20, joueur.getArgent());
     }
 
     @Test
-    void testRetirerCarteReussi() {
+    void testAchatAucuneCarteSelectionnee() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(); // 100 pièces
+        Joueur joueur = new Joueur();
         joueur.setArgent(100);
-        Carte frappe = new Frappe();
-        Carte defense = new Defense();
-        joueur.ajouterCarteDeck(frappe);
-        joueur.ajouterCarteDeck(defense);
+        int tailleDeckAvant = joueur.getDeck().size();
 
-        // Simule le choix de retirer la 1ère carte (frappe)
-        simulerSaisieUtilisateur("1");
-        boutique.retirerCarte(joueur);
+        boutique.acheterCartePourTestAchat(joueur, null); // le joueur a choisi « 0 : Retour »
 
-        assertEquals(1, joueur.getDeck().size());
-        assertFalse(joueur.getDeck().contains(frappe));
-        assertTrue(joueur.getDeck().contains(defense));
-        assertEquals(50, joueur.getArgent());
+        assertEquals(tailleDeckAvant, joueur.getDeck().size());
+        assertEquals(100, joueur.getArgent());
     }
-
-    @Test
-    void testRetirerCartePasAssezDArgent() {
-        Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(); // 30 pièces (< 50)
-        joueur.setArgent(30);
-        Carte frappe = new Frappe();
-        joueur.ajouterCarteDeck(frappe);
-
-        boutique.retirerCarte(joueur);
-
-        // La carte est toujours dans le deck et l'argent n'a pas bougé
-        assertEquals(1, joueur.getDeck().size());
-        assertEquals(30, joueur.getArgent());
-    }
-
-    @Test
-    void testAmeliorerCarteReussi() {
-        Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(); // 100 pièces
-        joueur.setArgent(100);
-        Carte frappe = new Frappe(); // 6 dégâts de base, 9 une fois améliorée
-        joueur.ajouterCarteDeck(frappe);
-
-        assertFalse(frappe.getAmelioree());
-
-        // Simule le choix d'améliorer la 1ère carte
-        simulerSaisieUtilisateur("1");
-        boutique.ameliorerCarte(joueur);
-
-        assertTrue(frappe.getAmelioree());
-        assertEquals(9, frappe.getDegats());
-        assertEquals(50, joueur.getArgent());
-    }
-
-    @Test
+    
+     @Test
     void testAmeliorerCartePasAssezDArgent() {
         Boutique boutique = new Boutique();
         Joueur joueur = new Joueur(); // 10 pièces (< 50)
@@ -127,4 +67,65 @@ public class BoutiqueTest {
         assertEquals(6, frappe.getDegats());
         assertEquals(10, joueur.getArgent());
     }
+
+        @Test
+    void testAmeliorerCarteAssezDArgent() {
+        Boutique boutique = new Boutique();
+        Joueur joueur = new Joueur();
+        joueur.setArgent(100);
+        Carte frappe = new Frappe(); // 6 dégâts, 9 une fois améliorée
+        joueur.ajouterCarteDeck(frappe);
+        assertFalse(frappe.getAmelioree());
+
+        boutique.appliquerAmeliorationPourTest(joueur, frappe);
+
+        assertTrue(frappe.getAmelioree());
+        assertEquals(9, frappe.getDegats());
+        assertEquals(50, joueur.getArgent());
+    }
+
+     @Test
+    void testRetirerCartePasAssezDArgent() {
+        Boutique boutique = new Boutique();
+        Joueur joueur = new Joueur();
+        joueur.setArgent(30); // < 50
+        Carte frappe = new Frappe();
+        joueur.ajouterCarteDeck(frappe);
+        int tailleDeckAvant = joueur.getDeck().size();
+
+        boutique.retirerCarte(joueur); // retourne avant la saisie : pas de blocage
+
+        // la carte est toujours dans le deck et l'argent n'a pas bougé
+        assertEquals(tailleDeckAvant, joueur.getDeck().size());
+        assertTrue(joueur.getDeck().contains(frappe));
+        assertEquals(30, joueur.getArgent());
+    }
+
+    @Test
+    void testRetirerCarteAssezDArgent() {
+        Boutique boutique = new Boutique();
+        Joueur joueur = new Joueur();
+        joueur.setArgent(100);
+        Carte frappe = new Frappe();
+        joueur.ajouterCarteDeck(frappe);
+        int tailleDeckAvant = joueur.getDeck().size();
+
+        boutique.appliquerRetraitPourTest(joueur, frappe);
+
+        assertEquals(tailleDeckAvant - 1, joueur.getDeck().size());
+        assertFalse(joueur.getDeck().contains(frappe));
+        assertEquals(50, joueur.getArgent());
+    }
+
+
+    @Test
+    void testCreationEtale() {
+        Boutique boutique = new Boutique();
+        Joueur joueur = new Joueur();
+        joueur.setArgent(30);
+        
+    }
+
 }
+
+

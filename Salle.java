@@ -2,7 +2,7 @@
  * Classe mère de toutes les salles du jeu
  * Comprend les salles : Combat, Boutique et Repos
  * 
- * @author Ilan GUERIZEC & Thomas Mayoral
+ * @author Ilan GUERIZEC & Thomas Mayoral & Nathan MENANTEAU-PION
  */
 
 import java.util.Scanner;
