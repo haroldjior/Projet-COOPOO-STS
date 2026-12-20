@@ -3,14 +3,12 @@
 import java.util.List;
 import java.util.Random;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Boutique extends Salle {
     private List<Carte> etale;
     private static final int PRIX_CARTE = 50;
     private static final int NB_CARTES_ETALE = 3;
     Carte carteChoisie = new Carte();
-    Scanner scanner = new Scanner(System.in);
     private boolean acheter = false;
     private boolean retirer = false;
     private boolean ameliorer = false;
@@ -70,8 +68,8 @@ public class Boutique extends Salle {
             }
             System.out.println("4 : Quitter la boutique");
             
-            System.out.print("Votre choix : ");
-            saisie = scanner.nextInt();
+            saisie = Salle.saisieEntier();
+
             System.out.println();
 
             switch (saisie) {
@@ -202,7 +200,13 @@ public class Boutique extends Salle {
      */
     public void ameliorerCarte(Joueur joueur) { // jouer choisi une carte de son deck a ameliorer appele methode amélioration
         if(joueur.getArgent() >= PRIX_CARTE){
-            Carte carteAAmeliorer = joueur.getDeck().get(0).choixCarte(joueur.getDeck(), "ameliorer");
+            List<Carte> cartesNonAmeliorees = new ArrayList<>();
+            for (Carte carte : joueur.getDeck()) {
+                if (!carte.getAmelioree()){
+                    cartesNonAmeliorees.add(carte);
+                }
+            }
+            Carte carteAAmeliorer = cartesNonAmeliorees.get(0).choixCarte(joueur.getDeck(), "ameliorer");
             carteAAmeliorer.amelioration();
             joueur.setArgent(joueur.getArgent() - PRIX_CARTE);
             this.ameliorer = true;

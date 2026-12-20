@@ -163,7 +163,7 @@ public class Ennemi extends Personnage {
     public void attaquer(Personnage cible) {
         switch (actionCourante) {
             case ATTAQUE:
-                int degatsReels = this.degats;
+                int degatsReels = this.degats + getForce();
                 if (this.getAffaibli()==true){
                     degatsReels = (int) Math.round(degatsReels*0.75);
                 }

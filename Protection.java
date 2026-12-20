@@ -36,9 +36,10 @@ public class Protection extends Carte {
     @Override
     public void effet(List<Personnage> personnages){
         for (Personnage personnage : personnages) {
-            if (personnage instanceof Joueur)
+            if (personnage instanceof Joueur) {
                 personnage.setBouclier(personnage.getBouclier() + this.bouclier + personnage.getDexterite());
                 System.out.println("Vous avez gagné " + (this.bouclier + personnage.getDexterite()) + " de bouclier");
+            }
         }
     }
 
