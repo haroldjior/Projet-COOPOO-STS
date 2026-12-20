@@ -398,7 +398,7 @@ public class Combat extends Salle {
             Carte selection = carteChoisie.choixCarte(listeCartes, "ajouter à votre deck : ");
 
             if (selection != null) {
-                joueur.ajouterCarteDeck(selection);
+                joueur.ajouterCarteDeck(selection.copier());
                 System.out.println("Vous avez choisi la carte:\n " + selection.toString());
             } else {
                 System.out.println("Aucune carte sélectionnée.");
@@ -433,7 +433,7 @@ public class Combat extends Salle {
     public boolean abandon () {
         while (true){   
             System.err.println("Vous êtes à bout de souffle...Souhaitez vous tout de même continuer ? ");
-            System.err.println("Rentrez : 1 pour continuer / 2 pour abandonner ...\n");
+            System.err.println("Rentrez : 1 pour continuer / 2 pour abandonner ...");
             int ent = Salle.saisieEntier();
             if (ent==1){
                 joueur.setPv(joueur.getPvMax());

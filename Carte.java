@@ -57,6 +57,15 @@ public class Carte {
      */
     public void amelioration(){}
 
+    public Carte copier(){
+        try {
+            return this.getClass().getDeclaredConstructor().newInstance();
+        }
+        catch (Exception e){
+            return null;
+        }
+    }
+
     /**
      * Applique l'effet de la carte sur un ou plusieurs personnages selon la carte
      * Chaque classe fille redéfinit cette méthode spécifiquement
@@ -79,7 +88,7 @@ public class Carte {
             }
             System.out.println("Selectionnez une carte a " + action + "\n");
             int saisie = Salle.saisieEntier();
-            if (saisie <= listeCarte.size()){
+            if (saisie > 0 && saisie <= listeCarte.size()){
                 return(listeCarte.get(saisie - 1));
             }
             System.out.println("Aucune carte ne correspond à ce numero");
