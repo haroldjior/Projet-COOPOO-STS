@@ -17,6 +17,10 @@ public class Boutique extends Salle {
     private boolean retirer = false;
     private boolean ameliorer = false;
 
+/**
+ * Constructeur de la classe Boutique
+ * Initialise l'étalage avec un nombre fixe de cartes aléatoires du compendium
+ */
     public Boutique() {
         super();
         this.etale = new ArrayList<>();
@@ -27,6 +31,10 @@ public class Boutique extends Salle {
         return etale;
     }
 
+    /**
+     * Permet de créer l'étalage avec de nouvelles cartes aléatoires du compendium
+     */
+
     public void creationEtale(){
         for (int i = 0; i < NB_CARTES_ETALE; i++) {
             Random random = new Random();
@@ -34,6 +42,11 @@ public class Boutique extends Salle {
             etale.add(Compendium.getCartes().get(index).copier());
         }
     }
+
+    /**
+     * Permet d'afficher la boutique et de gérer les actions du joueur
+     * @param joueur
+     */
 
     public void afficherBoutique(Joueur joueur){
         
@@ -97,6 +110,10 @@ public class Boutique extends Salle {
     }
 
 
+    /**
+     * Permet au joueur d'acheter une carte parmi celles disponibles à l'étalage s'il a assez de pièces
+     * @param joueur
+     */
     public void achat(Joueur joueur) { // choisise une carte parmi les 3 ajoute a son deck et soustrait le prix de la carte a son nombre de piece
         Carte selection = carteChoisie.choixCarte(etale, "acheter");
 
@@ -114,6 +131,33 @@ public class Boutique extends Salle {
         }
     }   
 
+    
+    /**
+     * Applique l'achat d'une carte déjà choisie (séparé de la saisie pour pouvoir être testé)
+     * Ajoute la carte au deck et soustrait le prix si le joueur a assez de pièces
+     * @param joueur le joueur qui achète
+     * @param selection la carte choisie, null si le joueur est revenu en arrière
+     */
+    public void acheterCartePourTestAchat(Joueur joueur, Carte selection) {
+        if (selection != null) {
+            if (joueur.getArgent() >= PRIX_CARTE) {
+                joueur.ajouterCarteDeck(selection);
+                joueur.setArgent(joueur.getArgent() - PRIX_CARTE);
+                System.out.println("Vous avez acheté la carte: \n" + selection.toString());
+                this.acheter = true;
+            } else {
+                System.out.println("Vous n'avez pas assez de pièces pour acheter cette carte.\n");
+            }
+        } else {
+            System.out.println("Retour au menu de la boutique.\n");
+        }
+    }
+
+    /**
+     * Permet au joueur de retirer une carte de son deck s'il a assez de pièces
+     * @param joueur
+     */
+
     public void retirerCarte(Joueur joueur) { // joueur choisi une carte de son deck a retirer et sousrat le prix de la carte a son nombre de piece
         if (joueur.getArgent() < PRIX_CARTE){
             System.out.println("Pas assez de pièces\n");
@@ -126,6 +170,38 @@ public class Boutique extends Salle {
        this.retirer = true;
     }
 
+    /**
+     * Vérifie que le joueur a assez de pièces pour payer une action de la boutique
+     * @param joueur le joueur
+     * @return true si le joueur peut payer, false sinon
+     */
+    public boolean peutPayer(Joueur joueur) {
+    if (joueur.getArgent() >= PRIX_CARTE) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+    /**
+     * Applique le retrait d'une carte déjà choisie (séparé de la saisie pour pouvoir être testé)
+     * @param joueur le joueur
+     * @param carteARetirer la carte choisie, null si le joueur est revenu en arrière
+     */
+    public void appliquerRetraitPourTest(Joueur joueur, Carte carteARetirer) {
+        if (!peutPayer(joueur)) {
+            System.out.println("Pas assez de pièces\n");
+            return;
+        }
+        joueur.retirerCarteDeck(carteARetirer);
+        joueur.setArgent(joueur.getArgent() - PRIX_CARTE);
+        this.retirer = true;
+    }
+
+    /**
+     * Permet au joueur d'améliorer une carte de son deck s'il a assez de pièces
+     * @param joueur
+     */
     public void ameliorerCarte(Joueur joueur) { // jouer choisi une carte de son deck a ameliorer appele methode amélioration
         if(joueur.getArgent() >= PRIX_CARTE){
             List<Carte> cartesNonAmeliorees = new ArrayList<>();
@@ -144,4 +220,26 @@ public class Boutique extends Salle {
             
         }
     }
+
+     /**
+     * Applique l'amélioration d'une carte déjà choisie (séparé de la saisie pour pouvoir être testé)
+     * @param joueur le joueur
+     * @param carteAAmeliorer la carte choisie, null si le joueur est revenu en arrière
+     */
+    public void appliquerAmeliorationPourTest(Joueur joueur, Carte carteAAmeliorer) {
+        if (carteAAmeliorer == null) {
+            System.out.println("Retour au menu de la boutique.\n");
+            return;
+        }
+        if (!peutPayer(joueur)) {
+            System.out.println("Pas assez de pièces\n");
+            return;
+        }
+        carteAAmeliorer.amelioration();
+        joueur.setArgent(joueur.getArgent() - PRIX_CARTE);
+        this.ameliorer = true;
+        System.out.println("La carte à été améliorée :\n" + carteAAmeliorer.toString());
+    }
+
+
 }
