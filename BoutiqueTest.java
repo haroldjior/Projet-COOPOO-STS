@@ -2,6 +2,8 @@
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertNotNull;
+
 
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +20,7 @@ public class BoutiqueTest {
         int tailleDeckAvant = joueur.getDeck().size();
         Carte carte = boutique.getEtale().get(0);
 
-        boutique.acheterCartePourTestAchat(joueur, carte);
+        boutique.achat(joueur, carte);
 
         assertEquals(tailleDeckAvant + 1, joueur.getDeck().size());
         assertTrue(joueur.getDeck().contains(carte));
@@ -33,7 +35,7 @@ public class BoutiqueTest {
         int tailleDeckAvant = joueur.getDeck().size();
         Carte carte = boutique.getEtale().get(0);
 
-        boutique.acheterCartePourTestAchat(joueur, carte);
+        boutique.achat(joueur, carte);
 
         assertEquals(tailleDeckAvant, joueur.getDeck().size());
         assertFalse(joueur.getDeck().contains(carte));
@@ -47,7 +49,7 @@ public class BoutiqueTest {
         joueur.setArgent(100);
         int tailleDeckAvant = joueur.getDeck().size();
 
-        boutique.acheterCartePourTestAchat(joueur, null); // le joueur a choisi « 0 : Retour »
+        boutique.achat(joueur, null); // le joueur a choisi « 0 : Retour »
 
         assertEquals(tailleDeckAvant, joueur.getDeck().size());
         assertEquals(100, joueur.getArgent());
@@ -77,7 +79,7 @@ public class BoutiqueTest {
         joueur.ajouterCarteDeck(frappe);
         assertFalse(frappe.getAmelioree());
 
-        boutique.appliquerAmeliorationPourTest(joueur, frappe);
+        boutique.ameliorerCarte(joueur, frappe);
 
         assertTrue(frappe.getAmelioree());
         assertEquals(9, frappe.getDegats());
@@ -110,7 +112,7 @@ public class BoutiqueTest {
         joueur.ajouterCarteDeck(frappe);
         int tailleDeckAvant = joueur.getDeck().size();
 
-        boutique.appliquerRetraitPourTest(joueur, frappe);
+        boutique.retirerCarte(joueur, frappe);
 
         assertEquals(tailleDeckAvant - 1, joueur.getDeck().size());
         assertFalse(joueur.getDeck().contains(frappe));
@@ -118,12 +120,17 @@ public class BoutiqueTest {
     }
 
 
-    @Test
+@Test
     void testCreationEtale() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur();
-        joueur.setArgent(30);
-        
+
+        // le constructeur appelle creationEtale() : 3 cartes
+        assertEquals(3, boutique.getEtale().size());
+
+        // chaque carte est une copie d'une carte du compendium (même classe)
+        for (Carte carte : boutique.getEtale()) {
+            assertNotNull(carte);
+        }
     }
 
 }

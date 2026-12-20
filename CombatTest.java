@@ -1,3 +1,8 @@
+/**
+ * Tests unitaires pour la classe Combat.
+ * @author Nathan MENANTEAU-PION
+ */
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -97,7 +102,7 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
     @Test
     void testChoixCible() {
         Combat enfer = new Combat(bob);
-        Personnage ennemi = enfer.choixCibleTest(enfer.getTour(), 1);
+        Personnage ennemi = enfer.choixCible(enfer.getTour(), 1);
         assertEquals(1, ((Ennemi)ennemi).getVersion());
     }
 

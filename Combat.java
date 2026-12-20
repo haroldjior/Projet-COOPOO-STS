@@ -25,6 +25,7 @@ public class Combat extends Salle {
      * Permet de générer un combat aléatoire selon l'étage du joueur
      * Le combat est généré avec un nombre d'ennemis aléatoire, et selon l'étage du joueur, le type d'ennemi est choisi aléatoirement
      * La récompense est calculé en fonction du type d'ennemi et du nombre d'ennemis
+     * @author Nathan MENANTEAU-PION
      * @param joueur
      */
     public Combat (Joueur joueur){
@@ -86,6 +87,7 @@ public class Combat extends Salle {
 
     /**
      * Permet de générer un nombre aléatoire d'ennemis pour cette salle
+     * @author Nathan MENANTEAU-PION
      * @return un nombre aléatoire d'ennemis entre 1 et 3
      */
     public static int randomNbEnnemi() {
@@ -96,6 +98,7 @@ public class Combat extends Salle {
 
     /**
      * Permet de générer un type d'ennemi aléatoire pour cette salle
+     * @author Nathan MENANTEAU-PION
      * @return un nombre aléatoire entre 1 et 100
      */
     public static int randomEnnemiType() {
@@ -111,6 +114,7 @@ public class Combat extends Salle {
     /**
      * Permet d'ajouter un ennemi simple à la liste des personnages présents dans le combat
      * Ajout un nombre d'ennemi simple correspondant à l'attribut NbEnnemi
+     * @author Nathan MENANTEAU-PION
      */
     public void ajoutEnnemiSimple(){
         for (int i = 0; i < nbEnnemi ; i++){
@@ -121,6 +125,7 @@ public class Combat extends Salle {
 
     /**
      * Permet d'ajouter un ennemi élite à la liste des personnages présents dans le combat
+     * @author Nathan MENANTEAU-PION
      */
     public void ajoutEnnemiElite(){
         this.tour.add(new EnnemiElite());
@@ -128,6 +133,7 @@ public class Combat extends Salle {
 
     /**
      * Permet d'ajouter un ennemi boss à la liste des personnages présents dans le combat
+     * @author Nathan MENANTEAU-PION
      */
     public void ajoutEnnemiBoss(){
         this.tour.add(new EnnemiBoss());
@@ -141,6 +147,7 @@ public class Combat extends Salle {
      * Si l'identifiant rentré ne correspond à aucun ennemi présent dans le combat, la méthode affiche un message d'erreur et redemande à l'utilisateur de rentrer un identifiant valide
      * @param tour étantla liste des personnages présent dans le combat
      * @return l'ennemi choisi par l'utilisateur
+     * @author Nathan MENANTEAU-PION
      */
     public static Personnage choixCible(List<Personnage> tour) {
         while (true) {
@@ -170,12 +177,13 @@ public class Combat extends Salle {
      * Permet de choisir une cible parmi les ennemis présents dans le combat pour les tests unitaires
      * La méthode vérifie que l'identifiant rentré correspond à un ennemi présent dans le combat et retourne l'ennemi correspondant
      * Si l'identifiant rentré ne correspond à aucun ennemi présent dans le combat, la méthode retourne null
+     * @author Nathan MENANTEAU-PION
      * @param tour qui est la liste des personnages présent dans la salle
      * @param id qui est l'id de l'ennemi que l'on souhaite attaquer
      * @return l'ennemi choisi par l'utilisateur ou null si l'identifiant ne correspond à aucun ennemi présent dans le combat
      */
 
-    public static Personnage choixCibleTest(List<Personnage> tour, int id) {
+    public static Personnage choixCible(List<Personnage> tour, int id) {
         for (Personnage perso : tour) {
             if (perso instanceof Ennemi) {
                 Ennemi ennemi = (Ennemi) perso;
@@ -194,6 +202,7 @@ public class Combat extends Salle {
      * Au début du combat il y a un appel pour définir le deck du joueur
      * Le combat se termine lorsque le joueur a perdu tous ses points de vie, ou lorsque tous les ennemis ont été vaincus, ou lorsque le joueur décide d'abandonner le combat
      * A la fin du combat, le joueur récupère les récompenses
+     * @author Nathan MENANTEAU-PION
      */
     public void deroulementCombat() {
         
@@ -230,6 +239,7 @@ public class Combat extends Salle {
      * Ensuite l'ennemi charge sa prochaine action et il y a remise a zero si il est affaibli, car affaibli réduit les dégats qu'il peut mettre
      * @param ennemi qui est l'ennemi qui doit jouer
      * @param joueur qui est la cible de l'ennemi pour l'attaque 
+     * @author Nathan MENANTEAU-PION
      */
     public void tourEnnemi(Ennemi ennemi, Personnage joueur){
         ennemi.remiseAZero();
@@ -262,6 +272,7 @@ public class Combat extends Salle {
      * Il y a une vérification à chaque fois que le joueur joue une carte pour voir si un ennemi est mort 
      * ensuite il perd les cartes restente dans sa main
      * @param joueur qui rentre dans le combat
+     * @author Nathan MENANTEAU-PION
      */
     public void tourJoueur(Joueur joueur){
         joueur.remiseAZero();
@@ -295,6 +306,7 @@ public class Combat extends Salle {
      * Si le joueur est mort, il peut choisir d'abandonner ou de continuer le combat
      * Si un ennemi est mort, il est retiré de la liste des personnages présents dans le combat et le nombre d'ennemis est décrémenté
      * Si le joueur a gagné le combat, la méthode combatGagne() est appelée pour mettre à jour l'attribut victoire
+     * @author Nathan MENANTEAU-PION
      */
     public void checkIfDead() {
         if (joueur.getPv() <= 0) {
@@ -329,6 +341,7 @@ public class Combat extends Salle {
      * Permet de vérifier si le joueur ou un ennemi est mort pour les tests unitaires
      * Si le joueur est mort, il récupère tous ses points de vie et le combat continue
      * Si un ennemi est mort, il est retiré de la liste des personnages présents
+     * @author Nathan MENANTEAU-PION
      */
     public void checkIfDeadAbandonFalsePourTest() {
         if (joueur.getPv() <= 0) {
@@ -376,6 +389,7 @@ public class Combat extends Salle {
      * Permet de donner la récompense au joueur à la fin du combat
      * Le joueur gagne de l'argent et peut choisir une carte parmi 2 cartes aléatoires
      * Si le joueur a perdu le combat techniquement il le devrait pas avoir de récompense, mais si le joueur décide de ne pas abandonner alors il gagne qaund même les récompenses
+     * @author Nathan MENANTEAU-PION
      */
     public void recompense (){
         if (this.victoire == true){
@@ -404,6 +418,7 @@ public class Combat extends Salle {
 
     /**
      * Permet de donner la récompense au joueur à la fin du combat pour les tests unitaires
+     * @author Nathan MENANTEAU-PION
      */
      public void recompenseTest() {
         if (this.victoire == true) {
@@ -424,6 +439,7 @@ public class Combat extends Salle {
     /**
      * Demande au joueur si il veut abandonner, si oui le combat se termine, si non le joueur récupère tous ses points de vie mais passe le combat
      * Il gagnera quand même les récompenses 
+     * @author Nathan MENANTEAU-PION
      * @return true si le joueur veut continuer, false si il veut abandonner
      */
     public boolean abandon () {
@@ -448,6 +464,7 @@ public class Combat extends Salle {
  * Permet de tester la méthode abandon pour les tests unitaires
  * Le joueur récupère tous ses points de vie et le combat continue
  * Le joueur gagne quand même les récompenses
+ * @author Nathan MENANTEAU-PION
  * @return true si le joueur veut continuer
  */
     public boolean testAbandonTrue() {

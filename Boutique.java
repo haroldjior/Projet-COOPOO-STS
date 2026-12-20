@@ -1,4 +1,7 @@
-//Acélie et Thomas et Ilan et Nathan
+/**
+ * @author Acélie et Nathan et Thomas
+ * Permet de créer une boutique où le joueur peut acheter, retirer ou améliorer des cartes de son deck
+ */
 
 import java.util.List;
 import java.util.Random;
@@ -131,10 +134,11 @@ public class Boutique extends Salle {
     /**
      * Applique l'achat d'une carte déjà choisie (séparé de la saisie pour pouvoir être testé)
      * Ajoute la carte au deck et soustrait le prix si le joueur a assez de pièces
+     * @author Nathan
      * @param joueur le joueur qui achète
      * @param selection la carte choisie, null si le joueur est revenu en arrière
      */
-    public void acheterCartePourTestAchat(Joueur joueur, Carte selection) {
+    public void achat(Joueur joueur, Carte selection) {
         if (selection != null) {
             if (joueur.getArgent() >= PRIX_CARTE) {
                 joueur.ajouterCarteDeck(selection);
@@ -168,6 +172,7 @@ public class Boutique extends Salle {
 
     /**
      * Vérifie que le joueur a assez de pièces pour payer une action de la boutique
+     * @author Nathan
      * @param joueur le joueur
      * @return true si le joueur peut payer, false sinon
      */
@@ -181,10 +186,11 @@ public class Boutique extends Salle {
 
     /**
      * Applique le retrait d'une carte déjà choisie (séparé de la saisie pour pouvoir être testé)
+     * @author Nathan
      * @param joueur le joueur
      * @param carteARetirer la carte choisie, null si le joueur est revenu en arrière
      */
-    public void appliquerRetraitPourTest(Joueur joueur, Carte carteARetirer) {
+    public void retirerCarte(Joueur joueur, Carte carteARetirer) {
         if (!peutPayer(joueur)) {
             System.out.println("Pas assez de pièces\n");
             return;
@@ -219,14 +225,11 @@ public class Boutique extends Salle {
 
      /**
      * Applique l'amélioration d'une carte déjà choisie (séparé de la saisie pour pouvoir être testé)
+     * @author Nathan
      * @param joueur le joueur
      * @param carteAAmeliorer la carte choisie, null si le joueur est revenu en arrière
      */
-    public void appliquerAmeliorationPourTest(Joueur joueur, Carte carteAAmeliorer) {
-        if (carteAAmeliorer == null) {
-            System.out.println("Retour au menu de la boutique.\n");
-            return;
-        }
+    public void ameliorerCarte(Joueur joueur, Carte carteAAmeliorer) {
         if (!peutPayer(joueur)) {
             System.out.println("Pas assez de pièces\n");
             return;

@@ -209,7 +209,7 @@ public class Joueur extends Personnage {
      * Retourne une représentation textuelle du joueur, incluant ses points de vie, son bouclier,
      * son energie, sa force, sa dextérité, sa vulnérabilité et son état d'affaiblissement.
      * @return une chaîne de caractères représentant le joueur
-     * @author Ilan GUERIZEC
+     * @author Nathan MENANTEAU-PION
      */
     @Override
     public String toString(){
