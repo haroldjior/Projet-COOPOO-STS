@@ -36,7 +36,7 @@ public class Defense extends Carte {
         for (Personnage personnage : personnages) {
             if (personnage instanceof Joueur){
                 personnage.setBouclier(personnage.getBouclier() + this.bouclier + personnage.getDexterite());
-                System.out.println("Vous avez gagné " + (this.bouclier + personnage.getBouclier()) + " de bouclier");
+                System.out.println("Vous avez gagné " + (this.bouclier + personnage.getDexterite()) + " de bouclier");
             }
         }
     }

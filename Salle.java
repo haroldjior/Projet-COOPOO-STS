@@ -8,8 +8,8 @@
 import java.util.Scanner;
 
 public class Salle {
-    protected static int palier = 0;
-    protected static int etage = 0;
+    protected static int palier = 1;
+    protected static int etage = 1;
     private static Scanner scanner = new Scanner(System.in);
 
     public Salle(){
@@ -52,11 +52,10 @@ public class Salle {
     public Salle choixSalle(Joueur joueur){
 
         while (true) {
-            if (Salle.etage == 10) {
+            if (Salle.etage == 9) {
                 System.out.println("C'est l'heure du boss !");
+                setEtage(10);
                 Salle combat = new Combat(joueur);
-                setEtage(1);
-                setPalier(Salle.palier + 1);
                 return combat;
             }
             else{
