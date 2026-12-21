@@ -19,6 +19,7 @@ public class Percee extends Carte {
     /**
      * Version spécialisée de {@link Carte#amelioration()}
      * @see Carte#amelioration()
+     * @author Marc BONNIN
      */
     public void amelioration(){
         this.degats = 12;
@@ -32,6 +33,7 @@ public class Percee extends Carte {
      * Puis inflige les dégâts à TOUS les ennemis en prenant en compte
      * la force du joueur, réduits de 25 % si le joueur est affaibli
      * @see Carte#effet(List)
+     * @author Marc BONNIN
      */
     @Override
     public void effet(List<Personnage> personnages){
@@ -66,6 +68,11 @@ public class Percee extends Carte {
         System.out.println("Vous avez infligé " + degatsInfliges + " dégâts à TOUS les ennemis.");
     }
 
+    /** 
+     * redifinition de toString pour afficher les informations de la carte
+     * @see java.lang.Object#toString()
+     * @author Marc BONNIN
+     */
     @Override
     public String toString(){
         return "========================\n"

@@ -3,7 +3,7 @@
  * Chaque personnage est définit par son UUID, son nombre de PV et PV Max,
  * son bouclier, sa force, sa dexterité, son etat affaiblit et vulnérable et si il est mort ou non
  * 
- * @author Marc BONNIN
+ * @author Marc BONNIN (tout le fichier)
  */
 import java.util.UUID;
 

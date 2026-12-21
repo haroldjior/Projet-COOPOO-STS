@@ -1,5 +1,5 @@
 /**
- * @author Acélie et Nathan et Thomas
+ * @author Acélie et Nathan et Thomas et Ilan
  * Permet de créer une boutique où le joueur peut acheter, retirer ou améliorer des cartes de son deck
  */
 

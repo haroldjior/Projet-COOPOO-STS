@@ -3,7 +3,7 @@
  * une liste d'actions possibles, ainsi qu'un état de bouclier, de force, de dextérité, de vulnérabilité et d'affaiblissement.
  *
  * @author Acélie
- * @author Marc
+ * @author Marc BONNIN
  * @author Bélinda
  * @author Ilan
  */
@@ -45,7 +45,14 @@ public class Ennemi extends Personnage {
         COMMON_COUNTER = COMMON_COUNTER +1;
     }
 
-        //version du constructeur pour les tests avec une liste d'actions dans un ordre connu
+    /**
+     * //version du constructeur pour les tests avec une liste d'actions dans un ordre connu
+     * @param p_pvMax
+     * @param p_degats
+     * @param actions 
+     * @author Marc BONNIN
+     */  
+    
        public Ennemi(int p_pvMax, int p_degats, List<Action> actions) {
         super(p_pvMax);
         this.degats = p_degats;

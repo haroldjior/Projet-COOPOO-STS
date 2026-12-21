@@ -3,7 +3,7 @@
  * Attaque qui coûte 2 et qui inflige 10 dégâts à un ennemi et donne 10 de bouclier au joueur
  * Améliorée : inflige 15 dégâts à l'ennemi choisi et donne 15 de bouclier au joueur
  * 
- * @author Marc BONNIN
+ * @author Marc BONNIN (tout le fichier)
 */
 
 import java.util.List;
@@ -22,6 +22,7 @@ public class Avancee extends Carte{
     /**
      * Version spécialisée de {@link Carte#amelioration()}
      * @see Carte#amelioration()
+     * @author Marc BONNIN
      */
     public void amelioration(){
         this.degats = 15;
@@ -36,6 +37,7 @@ public class Avancee extends Carte{
      * Trouve le joueur dans la liste de personnages et lui donne le bouclier
      * @see Combat#choixCible
      * @see Carte#effet(List)
+     * @author Marc BONNIN
      */
     @Override
     public void effet(List<Personnage> personnages){
@@ -46,6 +48,7 @@ public class Avancee extends Carte{
     /**
      * Version spécialisée de {@link Carte#effet(List)}
      * Réécriture de la méthode sans les saisies pour pouvoir faire les tests unitaires
+     * @author Marc BONNIN
      */
     public void effet(List<Personnage> personnages, int simulChoix){
         appliquer(personnages.get(simulChoix), recupereJoueur(personnages));
@@ -75,6 +78,11 @@ public class Avancee extends Carte{
         System.out.println("Vous avez gagné " + bouclierGagne + " de bouclier.");
     }
 
+    /** 
+     * redifinition de toString pour afficher les informations de la carte
+     * @see java.lang.Object#toString()
+     * @author Marc BONNIN
+     */
     @Override 
     public String toString(){
         return "========================\n"

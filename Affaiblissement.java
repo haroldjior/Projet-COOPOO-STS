@@ -3,7 +3,7 @@
  * Compétence qui coûte 0 et qui applique Affaiblit à 1 ennemi au choix
  * Améliorée : inflige 3 dégâts à l'ennemi choisi
  * 
- * @author Marc BONNIN
+ * @author Marc BONNIN (tout le fichier)
 */
 
 import java.util.List;
@@ -20,6 +20,7 @@ public class Affaiblissement extends Carte{
     /**
      * Version spécialisée de {@link Carte#amelioration()}
      * @see Carte#amelioration()
+     * @author Marc BONNIN
      */
     public void amelioration(){
         this.degats = 3;
@@ -32,6 +33,7 @@ public class Affaiblissement extends Carte{
      * Si la carte est améliorée, inflige aussi des dégâts en prenant en compte
      * la force du joueur, réduits de 25 % si le joueur est affaibli.
      * @see Carte#effet(List)
+     * @author Marc BONNIN
      */
     @Override
     public void effet(List<Personnage> personnages){
@@ -68,6 +70,12 @@ public class Affaiblissement extends Carte{
         }
     }
 
+
+    /** 
+     * redifinition de toString pour afficher les informations de la carte
+     * @see java.lang.Object#toString()
+     * @author Marc BONNIN
+     */
     @Override
     public String toString(){
         if (!this.amelioree){

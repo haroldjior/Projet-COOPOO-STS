@@ -19,6 +19,7 @@ public class CoupDeTonnerre extends Carte {
     /**
      * Version spécialisée de {@link Carte#amelioration()}
      * @see Carte#amelioration()
+     * @author Marc BONNIN
      */
     public void amelioration(){
         this.degats = 8;
@@ -32,6 +33,7 @@ public class CoupDeTonnerre extends Carte {
      * réduits de 25 % si le joueur est affaibli
      * Puis applique Vulnérable à tous les ennemis
      * @see Carte#effet(List)
+     * @author Marc BONNIN
      */
     @Override 
     public void effet(List<Personnage> personnages){
@@ -62,6 +64,11 @@ public class CoupDeTonnerre extends Carte {
         System.out.println("Vous avez appliqué vulnérable à TOUS les ennemis.");
     }
 
+    /** 
+     * redifinition de toString pour afficher les informations de la carte
+     * @see java.lang.Object#toString()
+     * @author Marc BONNIN
+     */
     @Override
     public String toString(){
         return "========================\n"

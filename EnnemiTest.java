@@ -94,6 +94,7 @@ public class EnnemiTest {
 
     
 
+    //Marc BONNIN
     @Test
     void testSetDegats() {
         // Crée un ennemi simple (qui possède 10 dégâts par défaut)
@@ -106,6 +107,7 @@ public class EnnemiTest {
 
     }
 
+    //Marc BONNIN
         @Test
     void testAttaquerEnnemiAffaibli() {
         // Boss : 20 dégâts, liste d'actions connue (ATTAQUE en premier)
@@ -121,6 +123,7 @@ public class EnnemiTest {
         assertEquals(85, cible.getPv());
     }
 
+    //Marc BONNIN
     @Test
     void testAttaquerEnnemiAffaibliArrondi() {
         // Ennemi simple : 10 dégâts par défaut
@@ -135,6 +138,7 @@ public class EnnemiTest {
         assertEquals(92, cible.getPv());
     }
 
+    //Marc BONNIN
     @Test
     void testAttaquerEliteAffaibliArrondi() {
         // Ennemi élite : 15 dégâts
@@ -149,6 +153,7 @@ public class EnnemiTest {
         assertEquals(89, cible.getPv());
     }
 
+    //Marc BONNIN
     @Test
     void testAttaquerEnnemiNonAffaibli() {
         // Sans affaiblissement, les dégâts ne sont pas réduits
@@ -161,6 +166,7 @@ public class EnnemiTest {
         assertEquals(80, cible.getPv());
     }
 
+    //Marc BONNIN
     @Test
     void testAttaquerCibleAffaibliePasDeReduction() {
         // C'est l'état de l'attaquant qui compte, pas celui de la cible
@@ -175,6 +181,7 @@ public class EnnemiTest {
         assertEquals(80, cible.getPv());
     }
 
+    //Marc BONNIN
     @Test
     void testAffaiblissementSansEffetSurAutresActions() {
         EnnemiBoss boss = new EnnemiBoss();
