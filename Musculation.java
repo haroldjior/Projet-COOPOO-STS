@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Musculation est un des 2 pouvoirs disponibles dans le jeu
  * Pouvoir qui coûte 2 et donne 2 de force au joueur
@@ -5,8 +7,6 @@
  * 
  * @author Ilan GUERIZEC (tout le fichier)
  */
-import java.util.List;
-
 public class Musculation extends Carte {
     
     public Musculation(){

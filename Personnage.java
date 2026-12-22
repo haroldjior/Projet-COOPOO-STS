@@ -1,3 +1,5 @@
+import java.util.UUID;
+
 /**
  * Classe mère de tous les personnages (Joueur et Ennemis)
  * Chaque personnage est définit par son UUID, son nombre de PV et PV Max,
@@ -5,8 +7,6 @@
  * 
  * @author Marc BONNIN (tout le fichier)
  */
-import java.util.UUID;
-
 public class Personnage{
     private final UUID id;
     protected int pv;

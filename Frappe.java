@@ -1,3 +1,5 @@
+import java.util.List;
+
 /** 
  * Frappe est une des cartes de bases du jeu
  * Attaque qui coûte 1 energie et qui inflige 6 dégâts à 1 ennemi au choix
@@ -5,9 +7,6 @@
  * 
  * @author Ilan GUERIZEC (Tout le fichier)
  */
-
-import java.util.List;
-
 public class Frappe extends Carte{
     
     public Frappe(){

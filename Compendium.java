@@ -1,13 +1,8 @@
-/**
- * @author Acélie et Thomas
- * Permet de créer un compendium qui contient toutes les cartes du jeu
- */
-
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Constructeur de la classe Compendium
+ * @author Acélie et Thomas
  * Permet de créer un compendium qui contient toutes les cartes du jeu
  */
 class Compendium {

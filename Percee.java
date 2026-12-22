@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Percée est une des cartes disponibles dans les récompenses de cartes
  * Attaque qui coûte 1 et qui fait perdre 1 PV au joueur puis inflige 9 dégâts à TOUS les ennemis
@@ -5,8 +7,6 @@
  * 
  * @author Marc BONNIN
  */
-import java.util.List;
-
 public class Percee extends Carte {
     
     public Percee(){

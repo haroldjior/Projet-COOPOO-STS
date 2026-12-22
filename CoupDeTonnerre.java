@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Coup de Tonnerre est une des cartes disponibles dans les récompenses de cartes
  * Attaque qui coûte 1 et qui inflige 4 dégâts et applique Vulnérable à TOUS les ennemis
@@ -5,8 +7,6 @@
  * 
  * @author Marc BONNIN
  */
-import java.util.List;
-
 public class CoupDeTonnerre extends Carte {
     
     public CoupDeTonnerre(){

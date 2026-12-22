@@ -1,3 +1,8 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
+
 /**
  * Joueur est une classe fille de personnage
  * un joueur a 4 listes de cartes associées : une pioche, un deck (comprennant toutes ses cartes), une main avec les cartes jouables pendant le tour et une défausse
@@ -6,13 +11,8 @@
  * 
  * @author Thomas MAYORAL
  * @author Ilan GUERIZEC
+ * @author Nathan MENANTEAU-PION
  */
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Random;
-
 public class Joueur extends Personnage {
     private int argent;
     private int energie;
@@ -107,6 +107,7 @@ public class Joueur extends Personnage {
     /**
      * pioche une carte aléatoire de la liste pioche
      * recréé une pioche à partir de la défausse mélangée si la pioche est vide
+     * @author Thomas MAYORAL
      */
     public void piocher(){
         if (!pioche.isEmpty()) {
@@ -137,6 +138,7 @@ public class Joueur extends Personnage {
 
     /**
      * crée la main du joueur, doit être utilisée au début du tour
+     * @auhtor Thomas MAYORAL
      */
     public void piocherMain() {
         for (int i = 0; i < 5; i++) {
@@ -147,6 +149,7 @@ public class Joueur extends Personnage {
     /**
      * permet de faire passer une carte de la main à la défausse
      * @param carte
+     * @author Thomas MAYORAL
      */
     public void defausserCarte(Carte carte) {
         defausse.add(carte);
@@ -155,22 +158,33 @@ public class Joueur extends Personnage {
 
     /**
      * permet de défausser toute la main, à utiliser à la fin du tour
+     * @auhtor Thomas MAYORAL
      */
     public void defausserMain() {
         defausse.addAll(main);
         main.clear();
     }
 
+    /** 
+     * permet d'afficher toutes les cartes de la main du joueur
+     * @author Ilan GUERIZEC
+    */
     public void afficherMain(){
         for (Carte carte : main) {
             System.out.println((main.indexOf(carte) + 1) + " -\n" + carte.toString());
         }
     }
 
+    /**
+     * @auhtor Thomas MAYORAL
+     */
     public void viderPioche(){
         pioche.clear();
     }
 
+    /**
+     * @author Thomas MAYORAL
+     */
     public void viderDefausse(){
         defausse.clear();
     }
@@ -182,6 +196,7 @@ public class Joueur extends Personnage {
      * défausse la carte jouée
      * @param joueur
      * @return carte
+     * @author Thomas MAYORAL
      */
     public Carte jouerCarte(Joueur joueur) {
         List<Carte> main = joueur.getMain();

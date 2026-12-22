@@ -1,3 +1,7 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 /**
  * Classe fille de salle
  * Permet de gérer le combat entre le joueur et les ennemis
@@ -7,11 +11,6 @@
  * 
  * @author Nathan MENANTEAU-PION
  */
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-
 public class Combat extends Salle {
     private int nbEnnemi;
     private boolean termine = false; // true si le combat est terminé, false sinon

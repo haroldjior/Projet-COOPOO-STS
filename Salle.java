@@ -1,12 +1,13 @@
+import java.util.Scanner;
+
 /**
  * Classe mère de toutes les salles du jeu
  * Comprend les salles : Combat, Boutique et Repos
  * 
- * @author Ilan GUERIZEC & Thomas Mayoral & Nathan MENANTEAU-PION
+ * @author Ilan GUERIZEC
+ * @auhtor Thomas MAYORAL
+ * @author Nathan MENANTEAU-PION
  */
-
-import java.util.Scanner;
-
 public class Salle {
     protected static int palier = 1;
     protected static int etage = 1;

@@ -1,3 +1,7 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Collections;
+
 /**
  * Représente un ennemi dans le jeu. Chaque ennemi possède un nombre de points de vie, un nombre de dégâts,
  * une liste d'actions possibles, ainsi qu'un état de bouclier, de force, de dextérité, de vulnérabilité et d'affaiblissement.
@@ -6,15 +10,6 @@
  * @author Marc BONNIN
  * @author Bélinda
  * @author Ilan
- */
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Collections;
-
-/**
- * Représente un ennemi dans le jeu. Chaque ennemi possède un nombre de points de vie, un nombre de dégâts,
- * une liste d'actions possibles, ainsi qu'un état de bouclier, de force, de dextérité, de vulnérabilité et d'affaiblissement.
  */
 public class Ennemi extends Personnage {
     protected List <Action> actions = new ArrayList<>();
@@ -33,8 +28,7 @@ public class Ennemi extends Personnage {
      * @param p_pvMax  le nombre maximal de points de vie
      * @param p_degats la valeur de dégâts de base de l'ennemi
      */
-
-   public Ennemi(int p_pvMax, int p_degats) {
+    public Ennemi(int p_pvMax, int p_degats) {
         super(p_pvMax);
         this.degats = p_degats;
         this.actions = creationListeAction(actions);
@@ -51,24 +45,41 @@ public class Ennemi extends Personnage {
      * @param p_degats
      * @param actions 
      * @author Marc BONNIN
-     */  
-    
-       public Ennemi(int p_pvMax, int p_degats, List<Action> actions) {
-        super(p_pvMax);
-        this.degats = p_degats;
-        this.indexAction = 0;
-        this.actions = actions;
-        this.actionCourante = this.actions.get(0);
-        this.version = COMMON_COUNTER ;
-        COMMON_COUNTER = COMMON_COUNTER +1;
+    */  
+   public Ennemi(int p_pvMax, int p_degats, List<Action> actions) {
+       super(p_pvMax);
+       this.degats = p_degats;
+       this.indexAction = 0;
+       this.actions = actions;
+       this.actionCourante = this.actions.get(0);
+       this.version = COMMON_COUNTER ;
+       COMMON_COUNTER = COMMON_COUNTER +1;
     }
+
+    // GETTER ==========================
+    public int getDegats(){
+        return degats;
+    }
+    
+    public static int getBonusDegats(){
+        return BONUS_DEGATS;
+    }
+    
+    public static int getBouclierDefense(){
+        return BOUCLIER_DEFENSE;
+    }
+    
+    // SETTER ==========================
+    public void setDegats (int d){
+        this.degats = d;
+    }
+
     /**
      * Ajoute les actions de base à la liste donnée et mélange leur ordre.
      *
      * @param listeActions la liste à remplir et mélanger
      * @return la liste d'actions mélangée
      */
-
     public List<Action> creationListeAction(List<Action> listeActions){
         listeActions.add(Action.ATTAQUE);
         listeActions.add(Action.DEFENSE);
@@ -100,22 +111,6 @@ public class Ennemi extends Personnage {
         return actionCourante;
     }
 
-    public int getDegats(){
-        return degats;
-    }
-
-    public static int getBonusDegats(){
-        return BONUS_DEGATS;
-    }
-
-    public static int getBouclierDefense(){
-        return BOUCLIER_DEFENSE;
-    }
-
-    public void setDegats (int d){
-        this.degats = d;
-    
-    }
 
     /**
      * Retourne l'action suivante de l'ennemi sans la mettre à jour.

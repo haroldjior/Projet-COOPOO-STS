@@ -1,12 +1,11 @@
-/**
- * @author Acélie et Nathan et Thomas et Ilan
- * Permet de créer une boutique où le joueur peut acheter, retirer ou améliorer des cartes de son deck
- */
-
 import java.util.List;
 import java.util.Random;
 import java.util.ArrayList;
 
+/**
+ * @author Acélie et Nathan et Thomas et Ilan
+ * Permet de créer une boutique où le joueur peut acheter, retirer ou améliorer des cartes de son deck
+ */
 public class Boutique extends Salle {
     private List<Carte> etale;
     private static final int PRIX_CARTE = 50;

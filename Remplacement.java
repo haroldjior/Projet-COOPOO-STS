@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Remplacement est une des cartes disponibles dans les récompenses de cartes
  * Compétence qui coûte 1 et qui permet au joueur de piocher 1 carte et défausser 1 carte de sa main
@@ -5,8 +7,6 @@
  * 
  * @author Ilan GUERIZEC (Tout le fichier)
  */
-import java.util.List;
-
 public class Remplacement extends Carte{
     
     public Remplacement(){

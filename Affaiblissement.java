@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Affaiblissement est une des cartes disponibles dans les récompenses de cartes
  * Compétence qui coûte 0 et qui applique Affaiblit à 1 ennemi au choix
@@ -5,9 +7,6 @@
  * 
  * @author Marc BONNIN (tout le fichier)
 */
-
-import java.util.List;
-
 public class Affaiblissement extends Carte{
     
     public Affaiblissement(){

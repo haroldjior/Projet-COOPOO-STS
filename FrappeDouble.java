@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Frappe double est une des cartes disponibles dans les récompenses de cartes
  * Attaque qui coûte 1 et qui inflige 6 dégâts 2 fois à 1 ennemi au choix
@@ -5,8 +7,6 @@
  * 
  * @author Ilan GUERIZEC (Tour le fichier)
  */
-import java.util.List;
-
 public class FrappeDouble extends Carte {
     
     public FrappeDouble(){

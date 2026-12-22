@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Protection est une des cartes disponibles dans les récompenses de cartes
  * Compétence qui coûte 0 et qui donne 3 de bouclier au joueur
@@ -5,9 +7,6 @@
  * 
  * @author Ilan GUERIZEC (Tout le fichier)
  */
-
-import java.util.List;
-
 public class Protection extends Carte {
     
     public Protection(){

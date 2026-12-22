@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Blindage est un des 2 pouvoirs disponibles dans le jeu
  * Pouvoir qui coûte 2 et qui donne 2 de dextérité au joueur
@@ -5,8 +7,6 @@
  * 
  * @author Ilan GUERIZEC (Tout le fichier)
  */
-import java.util.List;
-
 public class Blindage extends Carte {
     
     public Blindage(){

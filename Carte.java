@@ -1,3 +1,6 @@
+import java.util.List;
+import java.util.UUID;
+
 /**
  * Classe mère de toutes les cartes du jeu
  * Définit tous les attributs nécessaire à toutes les cartes
@@ -8,10 +11,6 @@
  * @author Ilan GUERIZEC (Tout le fichier)
  * 
 */
-
-import java.util.List;
-import java.util.UUID;
-
 public class Carte {
     private final UUID id;
     protected int degats = 0;

@@ -2,7 +2,6 @@
  * Permet de créer une salle de repos qui permet au joueur de récupérer des points de vie
  * @author Acélie et Marc
  */
-
 public class Repos extends Salle{
     private int soin;
 
@@ -40,5 +39,4 @@ public class Repos extends Salle{
             System.out.println("Vous avez récupéré " + pvRecuperes + " PV. Votre vie actuelle est de " + joueur.pv + " PV.");
         }
     }
-
 }

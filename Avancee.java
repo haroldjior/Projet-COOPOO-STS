@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Avancée est une des cartes disponibles dans les récompenses de cartes
  * Attaque qui coûte 2 et qui inflige 10 dégâts à un ennemi et donne 10 de bouclier au joueur
@@ -5,9 +7,6 @@
  * 
  * @author Marc BONNIN (tout le fichier)
 */
-
-import java.util.List;
-
 public class Avancee extends Carte{
 
     public Avancee(){

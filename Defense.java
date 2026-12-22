@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Défense est une des cartes de bases du jeu
  * Compétence qui coûte 1 et qui donne 5 de bouclier au joueur
@@ -5,8 +7,6 @@
  * 
  * @author Ilan GUERIZEC (Tout le fichier)
  */
-import java.util.List;
-
 public class Defense extends Carte {
 
     public Defense(){

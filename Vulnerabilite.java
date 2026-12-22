@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Vulnerabilité est une des cartes disponibles dans les récompenses de cartes
  * Compétence qui applique Vulnérable à 1 ennemi au choix
@@ -5,8 +7,6 @@
  * 
  * @author MARC BONNIN
 */
-import java.util.List;
-
 public class Vulnerabilite extends Carte {
     
     public Vulnerabilite(){

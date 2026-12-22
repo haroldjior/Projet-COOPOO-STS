@@ -8,9 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class CombatTest {
 
     Compendium compendium = new Compendium();
@@ -102,7 +99,7 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
     @Test
     void testChoixCible() {
         Combat enfer = new Combat(bob);
-        Personnage ennemi = enfer.choixCible(enfer.getTour(), 1);
+        Personnage ennemi = Combat.choixCible(enfer.getTour(), 1);
         assertEquals(1, ((Ennemi)ennemi).getVersion());
     }
 
@@ -141,15 +138,13 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
 
     @Test
     void testRandomEnnemiType() {
-        Combat enfer = new Combat(bob);
-        int num = enfer.randomEnnemiType();
+        int num = Combat.randomEnnemiType();
         assertTrue(num <=100 && num >=0);
     }
 
     @Test
     void testRandomNbEnnemi() {
-        Combat enfer = new Combat(bob);
-        int num = enfer.randomNbEnnemi();
+        int num = Combat.randomNbEnnemi();
         assertTrue(num <=3 && num >=1);
     }
 
