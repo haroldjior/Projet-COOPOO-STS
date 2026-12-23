@@ -6,6 +6,7 @@ import java.util.List;
  * Améliorée : inflige 3 dégâts à l'ennemi choisi
  * 
  * @author Marc BONNIN (tout le fichier)
+ * @author Bélinda KUBICKI (que la méthode toString)
 */
 public class Affaiblissement extends Carte{
     
@@ -74,6 +75,7 @@ public class Affaiblissement extends Carte{
      * redifinition de toString pour afficher les informations de la carte
      * @see java.lang.Object#toString()
      * @author Marc BONNIN
+     * @author Bélinda KUBICKI
      */
     @Override
     public String toString(){

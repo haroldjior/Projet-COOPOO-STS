@@ -8,14 +8,14 @@
 public class Main {
     public static void main(String[] args) {
 
-        // =============================================
-        // Création de tout ce qui est nécessaire
+   
+        // Création de tout ce qui est nécessaire pour le jeu, fait par Bélinda
         Compendium compendium = new Compendium(); // création du compendium
         System.out.println("Le compendium est créé!" );
         Joueur joueur = new Joueur(); // création du joueur
-        // =============================================
+    
 
-        // Début de la partie
+        // Début de la partie fait par Bélinda
         System.out.println("=====================================================");
         System.out.println("**************Début de la partie*********************");
         // affichage du joueur
@@ -28,7 +28,7 @@ public class Main {
         System.out.println("");
 
 
-        // création et lancement du premier combat
+        // création et lancement du premier combat, fait par Bélinda
         Combat combat = new Combat(joueur); // créez une salle de combat et fait entrer le joueur
         
         combat.deroulementCombat();

@@ -8,9 +8,12 @@ import java.util.Collections;
  *
  * @author Acélie
  * @author Marc BONNIN
- * @author Bélinda
+ * @author Bélinda KUBICKI
  * @author Ilan
+ * @author Nathan MENANTEAU-PION
  */
+
+// fait par Bélinda KUBICKI
 public class Ennemi extends Personnage {
     protected List <Action> actions = new ArrayList<>();
     protected int degats;
@@ -27,6 +30,7 @@ public class Ennemi extends Personnage {
      *
      * @param p_pvMax  le nombre maximal de points de vie
      * @param p_degats la valeur de dégâts de base de l'ennemi
+     * @author Bélinda KUBICKI
      */
     public Ennemi(int p_pvMax, int p_degats) {
         super(p_pvMax);
@@ -57,6 +61,7 @@ public class Ennemi extends Personnage {
     }
 
     // GETTER ==========================
+    // fait par Bélinda KUBICKI
     public int getDegats(){
         return degats;
     }
@@ -70,6 +75,7 @@ public class Ennemi extends Personnage {
     }
     
     // SETTER ==========================
+    // fait par Bélinda KUBICKI
     public void setDegats (int d){
         this.degats = d;
     }
@@ -105,6 +111,7 @@ public class Ennemi extends Personnage {
      * Met à jour l'action courante de l'ennemi en fonction de son index dans la liste d'actions.
      *
      * @return l'action courante de l'ennemi
+     * @author Bélinda KUBICKI
      */
     public Action getAction(){
         actionCourante = actions.get(indexAction);

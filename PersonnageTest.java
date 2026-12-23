@@ -1,4 +1,4 @@
-//Bélinda
+//Bélinda KUBICKI (tout le fichier)
 
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;

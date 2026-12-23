@@ -6,6 +6,7 @@ import java.util.List;
  * Améliorée : 8 dégâts
  * 
  * @author Marc BONNIN
+ * @author Bélinda KUBICKI (que la méthode toString)
  */
 public class CoupDeTonnerre extends Carte {
     
@@ -68,6 +69,7 @@ public class CoupDeTonnerre extends Carte {
      * redifinition de toString pour afficher les informations de la carte
      * @see java.lang.Object#toString()
      * @author Marc BONNIN
+     * @author Bélinda KUBICKI
      */
     @Override
     public String toString(){

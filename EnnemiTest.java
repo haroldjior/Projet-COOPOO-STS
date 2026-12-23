@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 public class EnnemiTest {
+    //Fait par Bélinda KUBICKI
     @Test
     void testAttaquer() {
         EnnemiBoss boss = new EnnemiBoss();
@@ -24,7 +25,7 @@ public class EnnemiTest {
         boss.prochaineAction(); boss.attaquer(cible);   // MALUS
         assertTrue(cible.getAffaibli());
 }
-
+    //Fait par Bélinda KUBICKI
     @Test
     void testGetAction() {
         EnnemiSimple simple = new EnnemiSimple();
@@ -32,7 +33,7 @@ public class EnnemiTest {
         assertEquals(Action.ATTAQUE, simple.getAction());
 
     }
-
+    //Fait par Bélinda KUBICKI
     @Test
     void testGetDegats() {
         EnnemiElite elite = new EnnemiElite();
@@ -40,7 +41,7 @@ public class EnnemiTest {
         assertEquals(15, elite.getDegats());
 
     }
-
+    //Fait par Bélinda KUBICKI
     @Test
     void testProchaineAction() {
        EnnemiSimple simple = new EnnemiSimple();
@@ -53,7 +54,7 @@ public class EnnemiTest {
         assertEquals(Action.ATTAQUE, simple.prochaineAction()); // retour au début
 
     }
-
+    //Fait par Bélinda KUBICKI
     @Test
     void testRecoitDegats() {
         // Crée un ennemi simple

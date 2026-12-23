@@ -6,6 +6,7 @@ import java.util.List;
  * Améliorée : inflige 15 dégâts à l'ennemi choisi et donne 15 de bouclier au joueur
  * 
  * @author Marc BONNIN (tout le fichier)
+ * @author Bélinda KUBICKI (que la méthode toString)
 */
 public class Avancee extends Carte{
 
@@ -81,6 +82,7 @@ public class Avancee extends Carte{
      * redifinition de toString pour afficher les informations de la carte
      * @see java.lang.Object#toString()
      * @author Marc BONNIN
+     * @author Bélinda KUBICKI
      */
     @Override 
     public String toString(){

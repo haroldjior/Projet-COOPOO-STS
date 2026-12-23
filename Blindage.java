@@ -46,7 +46,7 @@ public class Blindage extends Carte {
         joueur.setDexterite(joueur.getDexterite() + this.dexterite);
         System.out.println("Vous avez gagné " + this.dexterite + " de dexterité");
     }
-
+    
     @Override
     public String toString(){
         return "========================\n"

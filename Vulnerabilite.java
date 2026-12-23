@@ -6,6 +6,7 @@ import java.util.List;
  * Améliorée : donne 3 de bouclier au joueur
  * 
  * @author MARC BONNIN
+ * @author Bélinda KUBICKI(que la méthode toString)
 */
 public class Vulnerabilite extends Carte {
     
@@ -62,7 +63,11 @@ public class Vulnerabilite extends Carte {
             System.out.println("Vous avez gagné " + (this.bouclier + joueur.getDexterite()) + " de bouclier");
         }
     }
-
+    /**    
+     * redifinition de toString pour afficher les informations de la carte
+     * @author Marc BONNIN
+     * @author Bélinda KUBICKI
+     */
     @Override
     public String toString(){
         if (this.amelioree == false){
