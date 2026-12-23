@@ -173,7 +173,6 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
         Combat enfer = new Combat(bob);
         enfer.setRecompense(100);
 
-        // tous les ennemis sont morts mais le joueur aussi : pas de victoire
         for (Personnage perso : enfer.getTour()) {
             if (perso instanceof Ennemi) {
                 perso.setPv(0);
@@ -197,7 +196,6 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
         Combat enfer = new Combat(bob);
         enfer.setRecompense(100);
 
-        // on tue tous les ennemis pour que le joueur gagne
         for (Personnage perso : enfer.getTour()) {
             if (perso instanceof Ennemi) {
                 perso.setPv(0);
@@ -211,10 +209,8 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
 
         enfer.recompenseTest();
 
-        // le joueur a reçu l'argent et une carte
         assertEquals(argentAvant + 100, bob.getArgent());
         assertEquals(tailleDeckAvant + 1, bob.getDeck().size());
-        // la carte ajoutée vient bien du compendium
         Carte ajoutee = bob.getDeck().get(bob.getDeck().size() - 1);
         assertTrue(Compendium.getCartes().contains(ajoutee));
     }
