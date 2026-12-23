@@ -7,6 +7,7 @@
  * 
  * @author Nathan MENANTEAU-PION
  * @author Bélinda KUBICKI
+ * @author Thomas Mayoral 
  */
 
 import java.util.ArrayList;
@@ -150,6 +151,7 @@ public class Combat extends Salle {
      * @return l'ennemi choisi par l'utilisateur
      * @author Nathan MENANTEAU-PION
      * @author Bélinda KUBICKI
+     * @author Thomas Mayoral
      */
     public static Personnage choixCible(List<Personnage> tour) {
         while (true) {
@@ -346,6 +348,7 @@ public class Combat extends Salle {
      * Si un ennemi est mort, il est retiré de la liste des personnages présents
      * @author Nathan MENANTEAU-PION
      * @author Bélinda KUBICKI
+     * @author Thomas Mayoral
      */
     public void checkIfDeadAbandonFalsePourTest() {
         if (joueur.getPv() <= 0) {
@@ -372,6 +375,7 @@ public class Combat extends Salle {
      * Permet de vérifier si le joueur a gagné le combat
      * Le joueur gagne le combat si il a encore des points de vie et qu'il n'y a plus d'ennemis vivants
      * @autor Bélinda KUBICKI
+     * @author Thomas Mayoral
      */
     public void combatGagne() {
         this.victoire = (joueur.getPv() > 0 && !aEncoreDesEnnemis());
@@ -381,6 +385,7 @@ public class Combat extends Salle {
      * Permet de vérifier si il reste des ennemis vivants dans le combat
      * @return true si il reste des ennemis vivants, false sinon 
      * @author Bélinda KUBICKI
+     * @author Thomas Mayoral
      */
     public boolean aEncoreDesEnnemis() {
         for (Personnage perso : this.tour) {
