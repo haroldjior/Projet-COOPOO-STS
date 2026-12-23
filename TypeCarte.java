@@ -1,7 +1,4 @@
-/**
- * Définit la liste possible des différents types de cartes
- * @author Ilan GUERIZEC
- */
+// Ilan
 
 enum TypeCarte {
     ATTAQUE,

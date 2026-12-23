@@ -1,9 +1,11 @@
-// Acélie et Nathan
 
+// @author Acélie et Nathan
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertNotNull;
+
+
 import org.junit.jupiter.api.Test;
 
 public class BoutiqueTest {
@@ -48,7 +50,7 @@ public class BoutiqueTest {
         joueur.setArgent(100);
         int tailleDeckAvant = joueur.getDeck().size();
 
-        boutique.achat(joueur, null); // le joueur a choisi « 0 : Retour »
+        boutique.achat(joueur, null); 
 
         assertEquals(tailleDeckAvant, joueur.getDeck().size());
         assertEquals(100, joueur.getArgent());
@@ -57,7 +59,7 @@ public class BoutiqueTest {
      @Test
     void testAmeliorerCartePasAssezDArgent() {
         Boutique boutique = new Boutique();
-        Joueur joueur = new Joueur(); // 10 pièces (< 50)
+        Joueur joueur = new Joueur(); 
         joueur.setArgent(10);;
         Carte frappe = new Frappe();
         joueur.ajouterCarteDeck(frappe);
@@ -74,7 +76,7 @@ public class BoutiqueTest {
         Boutique boutique = new Boutique();
         Joueur joueur = new Joueur();
         joueur.setArgent(100);
-        Carte frappe = new Frappe(); // 6 dégâts, 9 une fois améliorée
+        Carte frappe = new Frappe(); 
         joueur.ajouterCarteDeck(frappe);
         assertFalse(frappe.getAmelioree());
 
@@ -94,9 +96,8 @@ public class BoutiqueTest {
         joueur.ajouterCarteDeck(frappe);
         int tailleDeckAvant = joueur.getDeck().size();
 
-        boutique.retirerCarte(joueur); // retourne avant la saisie : pas de blocage
+        boutique.retirerCarte(joueur); 
 
-        // la carte est toujours dans le deck et l'argent n'a pas bougé
         assertEquals(tailleDeckAvant, joueur.getDeck().size());
         assertTrue(joueur.getDeck().contains(frappe));
         assertEquals(30, joueur.getArgent());
@@ -123,10 +124,8 @@ public class BoutiqueTest {
     void testCreationEtale() {
         Boutique boutique = new Boutique();
 
-        // le constructeur appelle creationEtale() : 3 cartes
         assertEquals(3, boutique.getEtale().size());
 
-        // chaque carte est une copie d'une carte du compendium (même classe)
         for (Carte carte : boutique.getEtale()) {
             assertNotNull(carte);
         }

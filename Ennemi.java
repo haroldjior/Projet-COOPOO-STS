@@ -1,3 +1,14 @@
+// Acélie, Marc, Bélinda et Ilan
+/**
+ * Représente un ennemi dans le jeu. Chaque ennemi possède un nombre de points de vie, un nombre de dégâts,
+ * une liste d'actions possibles, ainsi qu'un état de bouclier, de force, de dextérité, de vulnérabilité et d'affaiblissement.
+ *
+ * @author Acélie
+ * @author Marc
+ * @author Bélinda
+ * @author Ilan
+ */
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Collections;
@@ -5,15 +16,7 @@ import java.util.Collections;
 /**
  * Représente un ennemi dans le jeu. Chaque ennemi possède un nombre de points de vie, un nombre de dégâts,
  * une liste d'actions possibles, ainsi qu'un état de bouclier, de force, de dextérité, de vulnérabilité et d'affaiblissement.
- *
- * @author Acélie
- * @author Marc BONNIN
- * @author Bélinda KUBICKI
- * @author Ilan
- * @author Nathan MENANTEAU-PION
  */
-
-// fait par Bélinda KUBICKI
 public class Ennemi extends Personnage {
     protected List <Action> actions = new ArrayList<>();
     protected int degats;
@@ -30,9 +33,9 @@ public class Ennemi extends Personnage {
      *
      * @param p_pvMax  le nombre maximal de points de vie
      * @param p_degats la valeur de dégâts de base de l'ennemi
-     * @author Bélinda KUBICKI
      */
-    public Ennemi(int p_pvMax, int p_degats) {
+
+   public Ennemi(int p_pvMax, int p_degats) {
         super(p_pvMax);
         this.degats = p_degats;
         this.actions = creationListeAction(actions);
@@ -43,49 +46,23 @@ public class Ennemi extends Personnage {
         COMMON_COUNTER = COMMON_COUNTER +1;
     }
 
-    /**
-     * //version du constructeur pour les tests avec une liste d'actions dans un ordre connu
-     * @param p_pvMax
-     * @param p_degats
-     * @param actions 
-     * @author Marc BONNIN
-    */  
-   public Ennemi(int p_pvMax, int p_degats, List<Action> actions) {
-       super(p_pvMax);
-       this.degats = p_degats;
-       this.indexAction = 0;
-       this.actions = actions;
-       this.actionCourante = this.actions.get(0);
-       this.version = COMMON_COUNTER ;
-       COMMON_COUNTER = COMMON_COUNTER +1;
+        //version du constructeur pour les tests avec une liste d'actions dans un ordre connu
+       public Ennemi(int p_pvMax, int p_degats, List<Action> actions) {
+        super(p_pvMax);
+        this.degats = p_degats;
+        this.indexAction = 0;
+        this.actions = actions;
+        this.actionCourante = this.actions.get(0);
+        this.version = COMMON_COUNTER ;
+        COMMON_COUNTER = COMMON_COUNTER +1;
     }
-
-    // GETTER ==========================
-    // fait par Bélinda KUBICKI
-    public int getDegats(){
-        return degats;
-    }
-    
-    public static int getBonusDegats(){
-        return BONUS_DEGATS;
-    }
-    
-    public static int getBouclierDefense(){
-        return BOUCLIER_DEFENSE;
-    }
-    
-    // SETTER ==========================
-    // fait par Bélinda KUBICKI
-    public void setDegats (int d){
-        this.degats = d;
-    }
-
     /**
      * Ajoute les actions de base à la liste donnée et mélange leur ordre.
      *
      * @param listeActions la liste à remplir et mélanger
      * @return la liste d'actions mélangée
      */
+
     public List<Action> creationListeAction(List<Action> listeActions){
         listeActions.add(Action.ATTAQUE);
         listeActions.add(Action.DEFENSE);
@@ -111,23 +88,60 @@ public class Ennemi extends Personnage {
      * Met à jour l'action courante de l'ennemi en fonction de son index dans la liste d'actions.
      *
      * @return l'action courante de l'ennemi
-     * @author Bélinda KUBICKI
      */
+
     public Action getAction(){
         actionCourante = actions.get(indexAction);
         return actionCourante;
     }
 
+    /**
+     * Retourne les dégâts de l'ennemi.
+     * @return les dégâts de l'ennemi
+     */
+    public int getDegats(){
+        return degats;
+    }
 
     /**
-     * Retourne l'action suivante de l'ennemi sans la mettre à jour.
-     * @return l'action suivante de l'ennemi
+     * Retourne le bonus de dégâts appliqué par l'ennemi lorsqu'il utilise l'action BONUS.
+     * @return le bonus de dégâts
      */
+    public static int getBonusDegats(){
+        return BONUS_DEGATS;
+    }
+
+    /**
+     * Retourne la valeur de bouclier appliquée par l'ennemi lorsqu'il utilise l'action DEFENSE.
+     * @return la valeur de bouclier
+     */
+
+    public static int getBouclierDefense(){
+        return BOUCLIER_DEFENSE;
+    }
+
+    /**
+     * Met à jour les dégâts de l'ennemi.
+     * @param d la nouvelle valeur de dégâts
+     */
+    public void setDegats (int d){
+        this.degats = d;
+    
+    }
+
+/**
+ * Retourne l'action suivante de l'ennemi sans la mettre à jour.
+ * @return l'action suivante de l'ennemi
+ */
     public Action getProchaineAction() {
         int indexTmp = (indexAction+1) % actions.size();
         return actions.get(indexTmp);
         }
 
+    /**
+     * Retourne le numéro de version de l'ennemi.
+     * @return le numéro de version de l'ennemi
+     */
     public int getVersion(){
         return this.version;
     }
@@ -141,11 +155,11 @@ public class Ennemi extends Personnage {
         actionCourante = actions.get(indexAction);
         return actionCourante;
     }
-    
     /**  
      * Applique l'action courante de l'ennemi sur la cible donnée.
      * @param cible le personnage cible de l'action de l'ennemi
      */
+
     public void attaquer(Personnage cible) {
         switch (actionCourante) {
             case ATTAQUE:

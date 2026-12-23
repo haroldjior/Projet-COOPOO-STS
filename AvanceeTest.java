@@ -1,15 +1,15 @@
-// Acélie et Marc
-
+// Acélie
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.ArrayList;
 import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 public class AvanceeTest {
 
-    //Acélie
     @Test
     void testConstructeur() {
         Avancee avancee = new Avancee();
@@ -21,7 +21,6 @@ public class AvanceeTest {
         assertFalse(avancee.getAmelioree());
     }
 
-    //Acélie
     @Test
     void testAmelioration() {
         Avancee avancee = new Avancee();
@@ -32,7 +31,6 @@ public class AvanceeTest {
         assertTrue(avancee.getAmelioree());
     }
 
-    //Acélie
     @Test
     void testEffetSansAmelioration() {
         Avancee avancee = new Avancee();
@@ -47,7 +45,6 @@ public class AvanceeTest {
         assertEquals(12, joueur.getBouclier());
     }
 
-    //Acélie
     @Test
     void testEffetAvecAmelioration() {
         Avancee avancee = new Avancee();
@@ -65,7 +62,6 @@ public class AvanceeTest {
         assertEquals(23, joueur.getBouclier());
     }
 
-    //Acélie
     @Test
     void testEffetAvecForce() {
         Avancee avancee = new Avancee();
@@ -79,7 +75,6 @@ public class AvanceeTest {
         assertEquals(38, ennemi.getPv()); // 50 - (10 + 2)
     }
 
-    //Marc
     @Test
     void testEffetJoueurAffaibli() {
         Avancee avancee = new Avancee();
@@ -107,7 +102,6 @@ public class AvanceeTest {
         assertEquals(21, ennemi.getPv()); // 33 - 12
     }
 
-    //Marc
     @Test
     void testToString() {
         Avancee avancee = new Avancee();

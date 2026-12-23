@@ -1,13 +1,12 @@
-import java.util.Scanner;
-
 /**
  * Classe mère de toutes les salles du jeu
  * Comprend les salles : Combat, Boutique et Repos
  * 
- * @author Ilan GUERIZEC
- * @auhtor Thomas MAYORAL
- * @author Nathan MENANTEAU-PION
+ * @author Ilan GUERIZEC & Thomas Mayoral & Nathan MENANTEAU-PION
  */
+
+import java.util.Scanner;
+
 public class Salle {
     protected static int palier = 1;
     protected static int etage = 1;
@@ -32,11 +31,6 @@ public class Salle {
         etage = p_etage;
     }
 
-    /**
-     * Permet la saisie sécurisée d'un entier
-     * @return l'entier choisit
-     * @author Ilan GUERIZEC
-     */
     public static int saisieEntier(){
         while (true) {
             System.out.print("Votre choix :");
@@ -54,7 +48,6 @@ public class Salle {
      * Affiche un menu pour la selection de la prochaine Salle
      * @param joueur le joueur
      * @return une nouvelle instance de la salle choisit
-     * @author Ilan GUERIZEC
      */
     public Salle choixSalle(Joueur joueur){
 

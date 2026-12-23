@@ -1,12 +1,14 @@
 // Bélinda et Marc
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Arrays;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 public class EnnemiTest {
-    //Fait par Bélinda KUBICKI
     @Test
     void testAttaquer() {
         EnnemiBoss boss = new EnnemiBoss();
@@ -25,7 +27,7 @@ public class EnnemiTest {
         boss.prochaineAction(); boss.attaquer(cible);   // MALUS
         assertTrue(cible.getAffaibli());
 }
-    //Fait par Bélinda KUBICKI
+
     @Test
     void testGetAction() {
         EnnemiSimple simple = new EnnemiSimple();
@@ -33,7 +35,7 @@ public class EnnemiTest {
         assertEquals(Action.ATTAQUE, simple.getAction());
 
     }
-    //Fait par Bélinda KUBICKI
+
     @Test
     void testGetDegats() {
         EnnemiElite elite = new EnnemiElite();
@@ -41,7 +43,7 @@ public class EnnemiTest {
         assertEquals(15, elite.getDegats());
 
     }
-    //Fait par Bélinda KUBICKI
+
     @Test
     void testProchaineAction() {
        EnnemiSimple simple = new EnnemiSimple();
@@ -54,7 +56,7 @@ public class EnnemiTest {
         assertEquals(Action.ATTAQUE, simple.prochaineAction()); // retour au début
 
     }
-    //Fait par Bélinda KUBICKI
+
     @Test
     void testRecoitDegats() {
         // Crée un ennemi simple
@@ -92,7 +94,6 @@ public class EnnemiTest {
 
     
 
-    //Marc BONNIN
     @Test
     void testSetDegats() {
         // Crée un ennemi simple (qui possède 10 dégâts par défaut)
@@ -105,7 +106,6 @@ public class EnnemiTest {
 
     }
 
-    //Marc BONNIN
         @Test
     void testAttaquerEnnemiAffaibli() {
         // Boss : 20 dégâts, liste d'actions connue (ATTAQUE en premier)
@@ -121,7 +121,6 @@ public class EnnemiTest {
         assertEquals(85, cible.getPv());
     }
 
-    //Marc BONNIN
     @Test
     void testAttaquerEnnemiAffaibliArrondi() {
         // Ennemi simple : 10 dégâts par défaut
@@ -136,7 +135,6 @@ public class EnnemiTest {
         assertEquals(92, cible.getPv());
     }
 
-    //Marc BONNIN
     @Test
     void testAttaquerEliteAffaibliArrondi() {
         // Ennemi élite : 15 dégâts
@@ -151,7 +149,6 @@ public class EnnemiTest {
         assertEquals(89, cible.getPv());
     }
 
-    //Marc BONNIN
     @Test
     void testAttaquerEnnemiNonAffaibli() {
         // Sans affaiblissement, les dégâts ne sont pas réduits
@@ -164,7 +161,6 @@ public class EnnemiTest {
         assertEquals(80, cible.getPv());
     }
 
-    //Marc BONNIN
     @Test
     void testAttaquerCibleAffaibliePasDeReduction() {
         // C'est l'état de l'attaquant qui compte, pas celui de la cible
@@ -179,7 +175,6 @@ public class EnnemiTest {
         assertEquals(80, cible.getPv());
     }
 
-    //Marc BONNIN
     @Test
     void testAffaiblissementSansEffetSurAutresActions() {
         EnnemiBoss boss = new EnnemiBoss();

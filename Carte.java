@@ -1,6 +1,3 @@
-import java.util.List;
-import java.util.UUID;
-
 /**
  * Classe mère de toutes les cartes du jeu
  * Définit tous les attributs nécessaire à toutes les cartes
@@ -8,9 +5,13 @@ import java.util.UUID;
  * un booleen cible, et un booleen amelioree
  * Chaque carte peut redéfinir ou non les attributs degats, bouclier, force, dexterite, pioche, defausse selon le type de carte
  * 
- * @author Ilan GUERIZEC (Tout le fichier)
+ * @author Ilan GUERIZEC
  * 
 */
+
+import java.util.List;
+import java.util.UUID;
+
 public class Carte {
     private final UUID id;
     protected int degats = 0;

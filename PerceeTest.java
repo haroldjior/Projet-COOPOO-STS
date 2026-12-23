@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
 import java.util.ArrayList;
+
 import org.junit.jupiter.api.Test;
 
 public class PerceeTest{
@@ -15,7 +16,7 @@ public class PerceeTest{
     Personnage ennemi2 = new Ennemi(61, 5);
     List<Personnage> listePersonnages = new ArrayList<>();
     
-    public List<Personnage> remplirListePersonnages(){
+    public List remplirListePersonnages(){
         listePersonnages.add(joueur);
         listePersonnages.add(ennemi1);
         listePersonnages.add(ennemi2);

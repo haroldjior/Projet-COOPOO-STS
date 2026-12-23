@@ -8,6 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class CombatTest {
 
     Compendium compendium = new Compendium();
@@ -99,7 +102,7 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
     @Test
     void testChoixCible() {
         Combat enfer = new Combat(bob);
-        Personnage ennemi = Combat.choixCible(enfer.getTour(), 1);
+        Personnage ennemi = enfer.choixCible(enfer.getTour(), 1);
         assertEquals(1, ((Ennemi)ennemi).getVersion());
     }
 
@@ -138,13 +141,15 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
 
     @Test
     void testRandomEnnemiType() {
-        int num = Combat.randomEnnemiType();
+        Combat enfer = new Combat(bob);
+        int num = enfer.randomEnnemiType();
         assertTrue(num <=100 && num >=0);
     }
 
     @Test
     void testRandomNbEnnemi() {
-        int num = Combat.randomNbEnnemi();
+        Combat enfer = new Combat(bob);
+        int num = enfer.randomNbEnnemi();
         assertTrue(num <=3 && num >=1);
     }
 
@@ -168,7 +173,6 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
         Combat enfer = new Combat(bob);
         enfer.setRecompense(100);
 
-        // tous les ennemis sont morts mais le joueur aussi : pas de victoire
         for (Personnage perso : enfer.getTour()) {
             if (perso instanceof Ennemi) {
                 perso.setPv(0);
@@ -192,7 +196,6 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
         Combat enfer = new Combat(bob);
         enfer.setRecompense(100);
 
-        // on tue tous les ennemis pour que le joueur gagne
         for (Personnage perso : enfer.getTour()) {
             if (perso instanceof Ennemi) {
                 perso.setPv(0);
@@ -206,10 +209,8 @@ void testCheckIfDeadAbandonFalseEnnemisMortsVictoire() {
 
         enfer.recompenseTest();
 
-        // le joueur a reçu l'argent et une carte
         assertEquals(argentAvant + 100, bob.getArgent());
         assertEquals(tailleDeckAvant + 1, bob.getDeck().size());
-        // la carte ajoutée vient bien du compendium
         Carte ajoutee = bob.getDeck().get(bob.getDeck().size() - 1);
         assertTrue(Compendium.getCartes().contains(ajoutee));
     }

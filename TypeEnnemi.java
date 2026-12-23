@@ -1,8 +1,4 @@
-/**
- * Définit la liste des différents types d'ennemis possibles
- * 
- * @author Bélinda KUBICKI
- */
+//Bélinda
 public enum TypeEnnemi {
     SIMPLE,
     ELITE,
