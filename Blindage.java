@@ -6,6 +6,7 @@ import java.util.List;
  * Améliorée : 3 de dextérité
  * 
  * @author Ilan GUERIZEC (Tout le fichier)
+ * @author Bélinda KUBICKI (que pour toString)
  */
 public class Blindage extends Carte {
     
@@ -46,8 +47,12 @@ public class Blindage extends Carte {
         joueur.setDexterite(joueur.getDexterite() + this.dexterite);
         System.out.println("Vous avez gagné " + this.dexterite + " de dexterité");
     }
-    
-    @Override
+    /** 
+     * redifinition de toString pour afficher les informations de la carte
+     * @see java.lang.Object#toString()
+     * @author Ilan GUERIZEC 
+     * @author Bélinda KUBICKI
+     */
     public String toString(){
         return "========================\n"
         +"BLINDAGE\n"

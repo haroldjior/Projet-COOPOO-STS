@@ -10,6 +10,7 @@ import java.util.Random;
  * A la fin du combat, le joueur gagne une récompense en fonction des ennemis battus
  * 
  * @author Nathan MENANTEAU-PION
+ * @author Bélinda KUBICKI
  */
 public class Combat extends Salle {
     private int nbEnnemi;
@@ -147,6 +148,7 @@ public class Combat extends Salle {
      * @param tour étantla liste des personnages présent dans le combat
      * @return l'ennemi choisi par l'utilisateur
      * @author Nathan MENANTEAU-PION
+     * @author Bélinda KUBICKI
      */
     public static Personnage choixCible(List<Personnage> tour) {
         while (true) {
@@ -202,6 +204,7 @@ public class Combat extends Salle {
      * Le combat se termine lorsque le joueur a perdu tous ses points de vie, ou lorsque tous les ennemis ont été vaincus, ou lorsque le joueur décide d'abandonner le combat
      * A la fin du combat, le joueur récupère les récompenses
      * @author Nathan MENANTEAU-PION
+     * @author Bélinda KUBICKI
      */
     public void deroulementCombat() {
         
@@ -341,6 +344,7 @@ public class Combat extends Salle {
      * Si le joueur est mort, il récupère tous ses points de vie et le combat continue
      * Si un ennemi est mort, il est retiré de la liste des personnages présents
      * @author Nathan MENANTEAU-PION
+     * @author Bélinda KUBICKI
      */
     public void checkIfDeadAbandonFalsePourTest() {
         if (joueur.getPv() <= 0) {
@@ -366,6 +370,7 @@ public class Combat extends Salle {
     /**
      * Permet de vérifier si le joueur a gagné le combat
      * Le joueur gagne le combat si il a encore des points de vie et qu'il n'y a plus d'ennemis vivants
+     * @autor Bélinda KUBICKI
      */
     public void combatGagne() {
         this.victoire = (joueur.getPv() > 0 && !aEncoreDesEnnemis());
@@ -374,6 +379,7 @@ public class Combat extends Salle {
     /**
      * Permet de vérifier si il reste des ennemis vivants dans le combat
      * @return true si il reste des ennemis vivants, false sinon 
+     * @author Bélinda KUBICKI
      */
     public boolean aEncoreDesEnnemis() {
         for (Personnage perso : this.tour) {

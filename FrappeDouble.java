@@ -6,6 +6,7 @@ import java.util.List;
  * Améliorée : 9 dégâts 2 fois
  * 
  * @author Ilan GUERIZEC (Tour le fichier)
+ * @author Bélinda KUBICKI (que pour toString)
  */
 public class FrappeDouble extends Carte {
     
@@ -68,7 +69,12 @@ public class FrappeDouble extends Carte {
         System.out.println("Vous avez infligé " + degatsParCoup + " dégâts 2 fois à l'ennemi "
             + ((Ennemi) ennemi).getVersion() + ".");
     }
-
+    /** 
+     * redifinition de toString pour afficher les informations de la carte
+     * @see java.lang.Object#toString()
+     * @author Ilan GUERIZEC 
+     * @author Bélinda KUBICKI
+     */
     @Override
     public String toString(){
         return "========================\n"

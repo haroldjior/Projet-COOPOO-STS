@@ -6,6 +6,7 @@ import java.util.List;
  * Améliorée : 5 de bouclier
  * 
  * @author Ilan GUERIZEC (Tout le fichier)
+ * @author Bélinda KUBICKI (que pour toString)
  */
 public class Protection extends Carte {
     
@@ -47,6 +48,12 @@ public class Protection extends Carte {
         System.out.println("Vous avez gagné " + (this.bouclier + joueur.getDexterite()) + " de bouclier");
     }
 
+    /** 
+     * redifinition de toString pour afficher les informations de la carte
+     * @see java.lang.Object#toString()
+     * @author Ilan GUERIZEC 
+     * @author Bélinda KUBICKI
+     */
     @Override
     public String toString(){
         return("========================\n"

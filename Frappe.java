@@ -6,6 +6,7 @@ import java.util.List;
  * Améliorée : 9 dégâts
  * 
  * @author Ilan GUERIZEC (Tout le fichier)
+ * @author Bélinda KUBICKI (que pour toString)
  */
 public class Frappe extends Carte{
     
@@ -61,7 +62,12 @@ public class Frappe extends Carte{
             + ((Ennemi) ennemi).getVersion() + ".");
         }
     }
-
+    /** 
+     * redifinition de toString pour afficher les informations de la carte
+     * @see java.lang.Object#toString()
+     * @author Ilan GUERIZEC 
+     * @author Bélinda KUBICKI
+     */
     @Override
     public String toString(){
         return "========================\n"

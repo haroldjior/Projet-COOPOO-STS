@@ -6,6 +6,7 @@ import java.util.List;
  * Améliorée : 3 de force
  * 
  * @author Ilan GUERIZEC (tout le fichier)
+ * @author Bélinda KUBICKI (que pour toString)
  */
 public class Musculation extends Carte {
     
@@ -52,7 +53,12 @@ public class Musculation extends Carte {
         joueur.setForce(joueur.getForce() + this.force);
         System.out.println("Vous avez gagné " + this.force + " de force");
     }
-
+    /** 
+     * redifinition de toString pour afficher les informations de la carte
+     * @see java.lang.Object#toString()
+     * @author Ilan GUERIZEC 
+     * @author Bélinda KUBICKI
+     */
     @Override
     public String toString(){
         return "========================\n"
